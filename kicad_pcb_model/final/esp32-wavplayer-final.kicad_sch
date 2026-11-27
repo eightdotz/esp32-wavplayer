@@ -7759,26 +7759,6 @@
 		)
 		(uuid "691359f8-6ae5-4ef9-a188-366f0d020227")
 	)
-	(text "MOSI"
-		(exclude_from_sim no)
-		(at 215.9 34.544 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "7b8c985c-6a84-43eb-b31b-770b23b506e4")
-	)
-	(text "MISO"
-		(exclude_from_sim no)
-		(at 215.9 39.624 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "8e0cdf9d-c334-47c1-89e3-d3255f8b71a3")
-	)
 	(text "Crystal"
 		(exclude_from_sim no)
 		(at 84.328 124.968 0)
@@ -7788,16 +7768,6 @@
 			)
 		)
 		(uuid "91b9a0eb-ae77-45dd-9124-97d4e432b5d6")
-	)
-	(text "SCK"
-		(exclude_from_sim no)
-		(at 215.9 37.084 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "cc4fe910-9a74-48d7-93da-7e5ae25f833b")
 	)
 	(text "Processor"
 		(exclude_from_sim no)
@@ -7818,36 +7788,6 @@
 			)
 		)
 		(uuid "d272a9f1-a6ca-4120-b719-db41070d9737")
-	)
-	(text "3v3"
-		(exclude_from_sim no)
-		(at 216.154 29.464 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d28d6d32-9a0d-498c-891a-1d827efef9f4")
-	)
-	(text "GND"
-		(exclude_from_sim no)
-		(at 215.646 42.672 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d6507238-19a9-4e3c-984b-432356bf96e7")
-	)
-	(text "CS"
-		(exclude_from_sim no)
-		(at 215.9 32.004 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d77e9dff-f93a-419e-9d37-71019f47b284")
 	)
 	(text "Input\n"
 		(exclude_from_sim no)
@@ -7908,18 +7848,6 @@
 		(uuid "1d988978-07ee-4dff-bd4b-a7c5ca723f76")
 	)
 	(junction
-		(at 209.55 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1fd08a5e-fed7-4ab7-8a70-2e225bf019ca")
-	)
-	(junction
-		(at 209.55 41.91)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "20613963-afde-4e08-b650-ba8c40a89eae")
-	)
-	(junction
 		(at 238.76 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7978,12 +7906,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3ead90be-ae29-44c9-baeb-5403f0d98c3e")
-	)
-	(junction
-		(at 209.55 24.13)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "41f71345-94dc-4163-a159-30f3c0742d88")
 	)
 	(junction
 		(at 170.18 80.01)
@@ -8050,12 +7972,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "57ce719f-1c70-4d0e-abbe-4d0e9cebc951")
-	)
-	(junction
-		(at 209.55 36.83)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "58d98d79-8375-4ec8-8de0-141dd1c1cb8e")
 	)
 	(junction
 		(at 220.98 24.13)
@@ -8382,12 +8298,6 @@
 		(uuid "b12e8790-c958-4ba1-a8ad-8ff2abda05d0")
 	)
 	(junction
-		(at 217.17 52.07)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b386e64b-ca4e-46d9-95e7-66f5521d84cc")
-	)
-	(junction
 		(at 246.38 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8452,12 +8362,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cdd032df-6fbd-43b3-b731-50a914e65b66")
-	)
-	(junction
-		(at 209.55 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d0ee3623-241e-414a-a47f-7bfc0255f22a")
 	)
 	(junction
 		(at 76.2 77.47)
@@ -8679,16 +8583,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 41.91) (xy 232.41 41.91)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0493d799-ffb9-41d0-871f-e83ea6c2142d")
-	)
-	(wire
-		(pts
 			(xy 259.08 80.01) (xy 267.97 80.01)
 		)
 		(stroke
@@ -8776,16 +8670,6 @@
 			(type default)
 		)
 		(uuid "08d1a86b-8c77-4809-ba3e-92334a038ca5")
-	)
-	(wire
-		(pts
-			(xy 209.55 31.75) (xy 209.55 24.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09d73f73-a384-4e3a-b689-f7d77fab63ce")
 	)
 	(wire
 		(pts
@@ -9059,7 +8943,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 41.91) (xy 209.55 41.91)
+			(xy 201.93 41.91) (xy 232.41 41.91)
 		)
 		(stroke
 			(width 0)
@@ -9129,7 +9013,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 34.29) (xy 238.76 34.29)
+			(xy 201.93 34.29) (xy 238.76 34.29)
 		)
 		(stroke
 			(width 0)
@@ -9449,16 +9333,6 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 36.83) (xy 238.76 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "382a5989-7d76-4855-a8ee-a98addcf8af3")
-	)
-	(wire
-		(pts
 			(xy 236.22 24.13) (xy 236.22 39.37)
 		)
 		(stroke
@@ -9469,17 +9343,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 39.37) (xy 209.55 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3895a8dd-e319-4586-a6d1-2ef36a2ea7da")
-	)
-	(wire
-		(pts
-			(xy 209.55 39.37) (xy 234.95 39.37)
+			(xy 201.93 39.37) (xy 234.95 39.37)
 		)
 		(stroke
 			(width 0)
@@ -9619,6 +9483,16 @@
 	)
 	(wire
 		(pts
+			(xy 201.93 36.83) (xy 238.76 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4162cab9-f18a-4886-8e89-0bb26f12df8a")
+	)
+	(wire
+		(pts
 			(xy 39.37 116.84) (xy 43.18 116.84)
 		)
 		(stroke
@@ -9706,16 +9580,6 @@
 			(type default)
 		)
 		(uuid "4bc23fd2-cea0-40d6-9c70-8bce0a05821e")
-	)
-	(wire
-		(pts
-			(xy 201.93 36.83) (xy 209.55 36.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cf7afd2-de4c-4d9e-a9f4-01cf9971f655")
 	)
 	(wire
 		(pts
@@ -10189,16 +10053,6 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 34.29) (xy 209.55 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "71864420-5d73-4a96-ad7f-4e3ebed16c89")
-	)
-	(wire
-		(pts
 			(xy 257.81 125.73) (xy 255.27 125.73)
 		)
 		(stroke
@@ -10436,16 +10290,6 @@
 			(type default)
 		)
 		(uuid "80773a55-544a-46ce-b344-b34d2b1dae39")
-	)
-	(wire
-		(pts
-			(xy 209.55 52.07) (xy 217.17 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80806a1e-4603-4c3d-8215-e4a3a8188fb4")
 	)
 	(wire
 		(pts
@@ -11176,16 +11020,6 @@
 			(type default)
 		)
 		(uuid "b21aab00-f946-4637-b4d1-f7b444bcba57")
-	)
-	(wire
-		(pts
-			(xy 209.55 44.45) (xy 209.55 52.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b22b1c65-6af4-453d-aa66-142ebbdb1ece")
 	)
 	(wire
 		(pts
@@ -13389,98 +13223,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "R28")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x06_Pin")
-		(at 204.47 36.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "0d52fc17-06b7-4224-b109-891680c666c0")
-		(property "Reference" "DB1"
-			(at 205.105 26.67 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MicroSDDebug"
-			(at 205.105 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
-			(at 204.47 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 204.47 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x06, script generated"
-			(at 204.47 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "6"
-			(uuid "877eae4a-c8e7-4687-ae3c-144ab64f0ccb")
-		)
-		(pin "5"
-			(uuid "0d72697d-939f-45fa-bcd5-f7a72e268887")
-		)
-		(pin "4"
-			(uuid "94d05d6e-169c-4b38-99f3-bc469ef26880")
-		)
-		(pin "2"
-			(uuid "e31053cc-d016-42fd-8fe7-febfdc5824eb")
-		)
-		(pin "1"
-			(uuid "6cf9f0ef-df55-4792-8cd5-27515063d659")
-		)
-		(pin "3"
-			(uuid "22b357ed-36f3-4baa-bb3e-ea6a1ca76297")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "DB1")
 					(unit 1)
 				)
 			)
@@ -17836,7 +17578,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
+		(property "Footprint" "Connector_Card:microSD_HC_Molex_104031-0811"
 			(at 313.69 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -22211,7 +21953,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "RST"
+		(property "Value" "BOOT"
 			(at 148.082 40.386 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24698,6 +24440,85 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 281.94 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c8a9a156-3f7b-4c79-99e4-91d71e3d30ac")
+		(property "Reference" "#PWR07"
+			(at 281.94 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 281.94 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 281.94 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 281.94 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f5d92010-53d3-4615-a17e-b1421edab245")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
