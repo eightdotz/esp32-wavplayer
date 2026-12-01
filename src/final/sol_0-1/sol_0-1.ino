@@ -91,6 +91,7 @@ struct ConfigInfo {
   char working_directory[1024] = "/";
   char playing[128] = {0};
   int brightness = 2;
+  volatile uint8_t volume = 50;
 };
 
 
@@ -213,6 +214,23 @@ void audio_task(void *) {
       Song.active = false;
       continue;
     }
+    //volume adjustment
+    int16_t *samples = (int16_t *)audio_buffer;
+    size_t samples_count = push_i2s / sizeof(int16_t);
+    float gain = volume / 100.0f;
+
+    for (size_t i = 0; i < sample_count; i++) {
+      samples[i] = (int16_t)(samples[i] * gain);
+    }
+  /* when 32bit is ready
+    int32_t *samples = (int32_t *)audio_buffer;
+    float gain = volume / 100.0f;
+    
+    for (size_t i = 0; i < push_i2s / 4; i++) {
+      samples[i] = (int32_t)((double)samples[i] * gain);
+    }
+  */
+
     i2s.write(audio_buffer, push_i2s);
     Song.position += bytes_read;
   }
@@ -357,6 +375,8 @@ bool play(const char *path) {
 /*
 Input operations
 */
+
+
 
 void wait() {
   delay(100);

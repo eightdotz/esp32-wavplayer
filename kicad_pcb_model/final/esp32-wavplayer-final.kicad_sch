@@ -2521,6 +2521,265 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Custom:Thumbwheel_Switch_WS-001"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "SW6"
+				(at 1.27 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Hanbo WS-001"
+				(at 1.27 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Three Pin Push Rotating Thumb Switch SMD, should work for ALL 3 pin Thumb Switches. 12v"
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "thumb, wheel, switch, dial"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*2Rows*Pins__* *FCC*2Rows*Pins__*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Thumbwheel_Switch_WS-001_0_1"
+				(circle
+					(center 0 2.54)
+					(radius 0.4184)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.4184)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.4184)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 0)
+					(radius 0.4184)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Thumbwheel_Switch_WS-001_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 3.81 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 0.6292 1.9748)
+					)
+					(stroke
+						(width 0.2032)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 6.35 2.54 180)
+					(length 3.81)
+					(name "0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 6.35 0 180)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 2.54 0)
+					(length 3.81)
+					(name "B_Forward_Position"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 0 0)
+					(length 3.81)
+					(name "C_PRESS_POSITION"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 -2.54 0)
+					(length 3.81)
+					(name "D_REAR_POSITION"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -3554,24 +3813,26 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "DS"
-				(at -10.16 38.1 0)
+			(property "Reference" "DS1"
+				(at 11.176 1.016 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "OLED-128O064D"
-				(at 12.7 38.1 0)
+			(property "Value" "Wisevision X096-2864KSWPG01-H30"
+				(at 12.954 -17.272 90)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Footprint" "Display:OLED-128O064D"
@@ -3664,7 +3925,7 @@
 				(pin passive line
 					(at -12.7 33.02 0)
 					(length 2.54)
-					(name "C2N"
+					(name "C2P"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3682,7 +3943,7 @@
 				(pin passive line
 					(at -12.7 30.48 0)
 					(length 2.54)
-					(name "C2P"
+					(name "C2N"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7281,8 +7542,8 @@
 		(uuid "fa6d76b1-8a84-4b70-906c-362747a63f57")
 	)
 	(rectangle
-		(start 130.81 15.24)
-		(end 191.77 48.26)
+		(start 116.84 15.24)
+		(end 191.77 60.96)
 		(stroke
 			(width 0.254)
 			(type solid)
@@ -7311,6 +7572,17 @@
 			)
 		)
 		(uuid "43867f4d-1c6d-46df-af23-e248ef55cdd0")
+	)
+	(text "0R resistors translate to: \"FIGURE IT OUT LATER\""
+		(exclude_from_sim no)
+		(at 90.678 13.462 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 5 0 1)
+			)
+		)
+		(uuid "45450f32-f53a-4568-9421-59ac096d5eab")
 	)
 	(text "Looking for 3.7v out\n"
 		(exclude_from_sim no)
@@ -7372,6 +7644,28 @@
 		)
 		(uuid "e1d15d39-e40f-4f1a-b4d5-f75cd110729a")
 	)
+	(text "Using thumbswitch in reverse"
+		(exclude_from_sim no)
+		(at 141.478 60.452 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+				(color 255 2 5 1)
+			)
+		)
+		(uuid "e9a69bae-3474-4989-bc20-689559ec86b0")
+	)
+	(text "Run thicker traces for longer runs pwr and gnd"
+		(exclude_from_sim no)
+		(at 90.678 15.748 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 5 0 1)
+			)
+		)
+		(uuid "f39c11b4-fb05-4f1d-8b98-e5a12603be68")
+	)
 	(junction
 		(at 76.2 82.55)
 		(diameter 0)
@@ -7421,6 +7715,12 @@
 		(uuid "1d988978-07ee-4dff-bd4b-a7c5ca723f76")
 	)
 	(junction
+		(at 127 46.99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "22b803b2-d1aa-46be-a723-e0128e3e7c43")
+	)
+	(junction
 		(at 238.76 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7461,6 +7761,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2c30149a-ef2a-45b9-a539-390edf9fd9af")
+	)
+	(junction
+		(at 127 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3cc5b21d-88f1-4392-b53b-17e3a0a65b4b")
 	)
 	(junction
 		(at 35.56 25.4)
@@ -8080,6 +8386,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 55.88) (xy 135.89 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01a4b299-d979-47c7-9f0e-8e12dc66feca")
+	)
+	(wire
+		(pts
 			(xy 96.52 62.23) (xy 96.52 72.39)
 		)
 		(stroke
@@ -8600,6 +8916,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 53.34) (xy 127 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25ed9e83-9359-44c0-835a-c5927d0b734e")
+	)
+	(wire
+		(pts
 			(xy 76.2 72.39) (xy 76.2 82.55)
 		)
 		(stroke
@@ -8717,6 +9043,16 @@
 			(type default)
 		)
 		(uuid "2c89cb66-22e8-4a68-b6ef-619dc0719c18")
+	)
+	(wire
+		(pts
+			(xy 127 46.99) (xy 127 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ce55e56-f178-41f6-b265-2ce00232d923")
 	)
 	(wire
 		(pts
@@ -9130,6 +9466,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 53.34) (xy 134.62 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ca7d4bb-a630-40d0-b936-7d98543f0853")
+	)
+	(wire
+		(pts
 			(xy 63.5 74.93) (xy 60.96 74.93)
 		)
 		(stroke
@@ -9530,6 +9876,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 55.88) (xy 151.13 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ea81e5b-ffce-4afd-b13d-95e16ea6c21d")
+	)
+	(wire
+		(pts
 			(xy 173.99 119.38) (xy 173.99 114.3)
 		)
 		(stroke
@@ -9840,6 +10196,16 @@
 	)
 	(wire
 		(pts
+			(xy 135.89 57.15) (xy 135.89 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8234f516-4c82-44ab-9e47-1ffd3757f536")
+	)
+	(wire
+		(pts
 			(xy 146.05 111.76) (xy 147.32 111.76)
 		)
 		(stroke
@@ -9967,6 +10333,16 @@
 			(type default)
 		)
 		(uuid "88fe8f7c-1633-44d5-ab33-ec99ce6fe378")
+	)
+	(wire
+		(pts
+			(xy 127 44.45) (xy 127 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8952cd5e-caf3-4b78-9bfd-8c2ce9425954")
 	)
 	(wire
 		(pts
@@ -10610,6 +10986,16 @@
 	)
 	(wire
 		(pts
+			(xy 134.62 57.15) (xy 135.89 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7ef677d-bdba-4220-8d49-ee05bad8efd6")
+	)
+	(wire
+		(pts
 			(xy 223.52 104.14) (xy 246.38 104.14)
 		)
 		(stroke
@@ -10797,6 +11183,16 @@
 			(type default)
 		)
 		(uuid "c4cd3655-da58-4eb8-a647-570e589efa04")
+	)
+	(wire
+		(pts
+			(xy 134.62 46.99) (xy 135.89 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5311c52-3bb2-48f9-8ce7-a49675c5927d")
 	)
 	(wire
 		(pts
@@ -11480,6 +11876,16 @@
 	)
 	(wire
 		(pts
+			(xy 135.89 46.99) (xy 135.89 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb3912ab-c58d-4472-83ab-87601797dbdc")
+	)
+	(wire
+		(pts
 			(xy 93.98 58.42) (xy 107.95 58.42)
 		)
 		(stroke
@@ -11637,6 +12043,16 @@
 			(justify right bottom)
 		)
 		(uuid "24c3c4b9-7292-47d6-99f4-fb3b89574e41")
+	)
+	(label "A_INP"
+		(at 147.32 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "28280d6a-6021-46a5-a5c9-31d1b3d22513")
 	)
 	(label "GPIO19{slash}USB_D+"
 		(at 80.01 138.43 0)
@@ -13544,6 +13960,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 53.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "174d037e-4365-406a-aa65-c3ea7c53d9ec")
+		(property "Reference" "R36"
+			(at 129.794 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 132.334 52.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 130.81 55.118 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b4e70335-7343-4bf7-b5a1-4c5db591bab8")
+		)
+		(pin "1"
+			(uuid "62590620-7ce2-48f7-bcfd-e40ff759acbe")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -17473,6 +17970,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 151.13 55.88 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5b3df29f-d664-4f48-9249-4b62a2461c1c")
+		(property "Reference" "#PWR056"
+			(at 157.48 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 156.21 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 151.13 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 151.13 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "de8bc711-b170-4f1a-89ac-6c3e4d5ea684")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:L")
 		(at 226.06 132.08 90)
 		(unit 1)
@@ -18605,6 +19181,95 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Custom:Thumbwheel_Switch_WS-001")
+		(at 139.7 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "70ef8cb3-4ddd-42e0-ad03-401f1e0c6bc3")
+		(property "Reference" "SW6"
+			(at 140.97 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Hanbo WS-001"
+			(at 140.97 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Custom:Thumbswitch dial 3-pin SMD WS-001"
+			(at 139.7 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Three Pin Push Rotating Thumb Switch SMD, should work for ALL 3 pin Thumb Switches. 12v"
+			(at 139.7 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "B"
+			(uuid "67570232-fcb2-461f-8c2a-862483900e6d")
+		)
+		(pin "A"
+			(uuid "ff3df90d-ac0c-497d-9cf0-61cec31244c9")
+		)
+		(pin "D"
+			(uuid "32d7c582-ebcd-4a11-9998-5711b45e1cfb")
+		)
+		(pin "0"
+			(uuid "a2d22888-281f-48da-8ff4-100fdd02c07d")
+		)
+		(pin "C"
+			(uuid "9795ded2-2428-4aae-b602-497b5ba00ef8")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "SW6")
 					(unit 1)
 				)
 			)
@@ -23703,6 +24368,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 127 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c77b3fea-6f63-4c5c-8c79-9ad29b14ca4a")
+		(property "Reference" "#PWR043"
+			(at 127 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 127 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 127 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b1999538-4d83-4bf1-9e48-d3b752eb783d")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 281.94 54.61 0)
 		(unit 1)
@@ -24978,6 +25721,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 57.15 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e861aa56-e184-4a0f-aedf-7c75a1ea9ad9")
+		(property "Reference" "R37"
+			(at 129.286 62.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 132.08 61.722 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 130.81 58.928 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b4ab7d40-540f-4652-be19-d6eb8521528c")
+		)
+		(pin "1"
+			(uuid "41f5011f-c029-40da-b328-1800f8dc1e1e")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -26762,6 +27586,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 130.81 46.99 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ffc45fbb-ccf7-4094-93e5-fa32814857c2")
+		(property "Reference" "R35"
+			(at 129.794 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 132.334 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 130.81 48.768 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "e315d031-5ea6-441f-bd1a-16bc5bcac492")
+		)
+		(pin "1"
+			(uuid "b1c99c7f-d54f-41dc-9b7d-e76ff8270a69")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R35")
 					(unit 1)
 				)
 			)
