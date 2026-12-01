@@ -217,9 +217,9 @@ void audio_task(void *) {
     //volume adjustment
     int16_t *samples = (int16_t *)audio_buffer;
     size_t samples_count = push_i2s / sizeof(int16_t);
-    float gain = volume / 100.0f;
+    float gain = User.volume / 100.0f;
 
-    for (size_t i = 0; i < sample_count; i++) {
+    for (size_t i = 0; i < samples_count; i++) {
       samples[i] = (int16_t)(samples[i] * gain);
     }
   /* when 32bit is ready
@@ -453,16 +453,14 @@ Display
 void display_menu() {
   memset(on_screen_menu, 0, sizeof(on_screen_menu));
   display.clearDisplay();
-  menu_size = 0;
   int lines = SCREEN_HEIGHT / CHAR_H;
-  for (int i = 0; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
+  for (int i = 0 + offset; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
     strcpy(on_screen_menu[i], menu[i + cursor_offset]);
   }
-  for (int i = 0; i < lines; i++) {
+  for (int i = 0 + offset; i < lines; i++) {
     Serial.printf("%d. %s\n", i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
-    menu_size++;
   }
   display.display();
 }
@@ -496,6 +494,7 @@ void list_directory() {
     list_directory();
     return;
   }
+  menu_size = 0;
   File file = directory.openNextFile();
   while (file) {
     char name[128];
@@ -503,6 +502,7 @@ void list_directory() {
     file.close();
     add_entry(name);
     file = directory.openNextFile();
+    menu_size++;
   }
   directory.close();
   if (menu[0][0] == '\0') {
@@ -548,13 +548,13 @@ void update_working_directory(const char *name) {
         }
       }
     }
-    Serial.printf("Counted slashes: %d\n", slashes);
+    Serial.printf("size of wd %d\n", pos);
+
     if (pos > 1) {
-      if (User.working_directory[pos] != '/'){
-        User.working_directory[pos] = '/';
-      }
+      directory[pos] = '/';
     }
-    directory[pos++] = '\0';
+    directory[pos + 1] = '\0';
+    Serial.printf("Counted slashes: %d\nPost count: %s\n", slashes, directory);
     strcpy(User.working_directory, directory);
   } else {
     Serial.printf("Extending working directory\n");
@@ -563,11 +563,16 @@ void update_working_directory(const char *name) {
       User.working_directory[pos] = '/';
       pos++;
     }
+    Serial.printf("Size of WD %d\n", pos);
     
     for (i = 0; name[i] != '\0'; i++) {
       User.working_directory[pos + i] = name[i];
     }
+    Serial.printf("New slash position %d\n", pos + i + 1);
+    User.working_directory[pos + i] = '/';
     User.working_directory[pos + i + 1] = '\0';
+    Serial.printf("Dir check: %s\n", User.working_directory);
+
   }
 }
 
@@ -675,6 +680,8 @@ void write_config() {
   char value_to_write[1024];
   sprintf(value_to_write, "Brightness: %d\n", User.brightness);
   config_file.println(value_to_write);
+  sprintf(value_to_write, "Volume: %d\n", User.volume);
+  config_file.println(value_to_write);
   config_file.close();
   xSemaphoreGive(sd_mutex);
 }
@@ -715,10 +722,19 @@ void update_config(const char *entry) {
     j++;
     i++;
   }
+  //split name and value for comparison and conversion, idk why i used I and J here
   value[j] = '\0';
-  //compare name
-  //statically match names to config entries
-  //assign value
+  Serial.printf("Value isolated from config: %s\n", value);
+  int config_value;
+  if (!strcmp(name, "Volume")) {
+    config_value = atoi(value);
+    Serial.printf("Assigning value to Volume\n");
+    User.volume = config_value;
+  } else if (!strcmp(name, "Brightness")) {
+    config_value = atoi(value);
+    Serial.printf("Assigning value to Brightness\n");
+    User.brightness = config_value;
+  }
 }
 
 void navigate(int input) {
@@ -731,8 +747,14 @@ void navigate(int input) {
   display.print(">");
   display.setTextColor(1);
   if (input == -1) {
-    if (cursor_position < menu_size) {
-      cursor_position++;
+    if (cursor_position < menu_size - 1) {
+      if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
+        offset++;
+        display_menu();
+      } else {
+        offset = 0;
+        cursor_position++;
+      }
       display.setCursor(0, cursor_position *  CHAR_H);
       display.print(">");
       display.display();

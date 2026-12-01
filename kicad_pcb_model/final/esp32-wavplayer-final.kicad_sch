@@ -7413,6 +7413,16 @@
 		)
 		(uuid "ff85db8b-d266-4ee4-8e8f-56f1a623b11f")
 	)
+	(text "Volume DOWN\n"
+		(exclude_from_sim no)
+		(at 180.34 29.464 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+		)
+		(uuid "213199d4-f55c-4ffc-bd31-54f760b6b573")
+	)
 	(text "Display"
 		(exclude_from_sim no)
 		(at 226.06 67.564 0)
@@ -7444,6 +7454,16 @@
 		)
 		(uuid "45450f32-f53a-4568-9421-59ac096d5eab")
 	)
+	(text "PAUSE\n"
+		(exclude_from_sim no)
+		(at 175.514 32.004 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+		)
+		(uuid "5246d2e3-bb56-4fda-b766-cf52219931b7")
+	)
 	(text "Looking for 3.7v out\n"
 		(exclude_from_sim no)
 		(at 240.03 136.906 0)
@@ -7473,6 +7493,16 @@
 			)
 		)
 		(uuid "91b9a0eb-ae77-45dd-9124-97d4e432b5d6")
+	)
+	(text "Volume UP"
+		(exclude_from_sim no)
+		(at 170.434 30.226 0)
+		(effects
+			(font
+				(size 0.635 0.635)
+			)
+		)
+		(uuid "a7de5eb1-91a1-4fd9-b6a9-60ad458a97b2")
 	)
 	(text "Processor"
 		(exclude_from_sim no)
@@ -7534,16 +7564,16 @@
 		(uuid "04da5255-f7c6-4495-98a3-e8a630db5f0b")
 	)
 	(junction
-		(at 158.75 20.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0dd2cf3d-2fe6-4e3e-beda-fd3ee906df2b")
-	)
-	(junction
 		(at 77.47 22.86)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0e6eb006-fa3e-4a2e-9867-de8d502becb2")
+	)
+	(junction
+		(at 175.26 41.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ff4af00-023e-4196-905d-fbdb26e6a3ba")
 	)
 	(junction
 		(at 241.3 123.19)
@@ -7558,16 +7588,10 @@
 		(uuid "146bfebc-7b42-41ad-bdc4-1172a37a4d08")
 	)
 	(junction
-		(at 176.53 20.32)
+		(at 167.64 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1d988978-07ee-4dff-bd4b-a7c5ca723f76")
-	)
-	(junction
-		(at 124.46 46.99)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "22b803b2-d1aa-46be-a723-e0128e3e7c43")
+		(uuid "1c4a61f2-6ec2-47f2-8e36-6b072c1c4425")
 	)
 	(junction
 		(at 238.76 139.7)
@@ -7576,10 +7600,10 @@
 		(uuid "24c55356-05fc-422b-b0d8-7c6802d9b852")
 	)
 	(junction
-		(at 140.97 30.48)
+		(at 156.21 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "27b9e55a-c684-4088-ae46-e48b0b5d8c10")
+		(uuid "26d4df0e-87de-462a-a96a-69754f4810c5")
 	)
 	(junction
 		(at 177.8 158.75)
@@ -7612,10 +7636,10 @@
 		(uuid "2c30149a-ef2a-45b9-a539-390edf9fd9af")
 	)
 	(junction
-		(at 124.46 53.34)
+		(at 162.56 41.91)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "3cc5b21d-88f1-4392-b53b-17e3a0a65b4b")
+		(uuid "3127ad50-851b-4863-bc4c-303357e22237")
 	)
 	(junction
 		(at 35.56 25.4)
@@ -7634,6 +7658,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4741b41a-5c17-441c-9449-ab1e6effe950")
+	)
+	(junction
+		(at 149.86 41.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "494fded8-27bd-4144-9b95-9e67d94cd965")
 	)
 	(junction
 		(at 205.74 138.43)
@@ -7708,6 +7738,12 @@
 		(uuid "5e602ffe-33d5-4d4d-8a5e-a172d784a334")
 	)
 	(junction
+		(at 162.56 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "60abc436-bea5-4d96-a104-d0d637ecdae7")
+	)
+	(junction
 		(at 237.49 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7742,6 +7778,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6a9ff8cf-0a21-4da3-b401-caac81d1c89c")
+	)
+	(junction
+		(at 167.64 41.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6adc9b1b-2a13-4db0-9917-d9f699d2e34f")
 	)
 	(junction
 		(at 49.53 102.87)
@@ -7814,6 +7856,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7926843b-09dd-4826-ae8f-089be99b3a6b")
+	)
+	(junction
+		(at 130.81 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "79877934-301b-4823-ab7d-25457a6d86ff")
 	)
 	(junction
 		(at 179.07 124.46)
@@ -7894,10 +7942,10 @@
 		(uuid "93638ad7-1e78-44ce-a66c-cd55032b9777")
 	)
 	(junction
-		(at 140.97 20.32)
+		(at 156.21 20.32)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "94404947-2316-4dd0-b67a-209e6838a7ff")
+		(uuid "94dbacbf-e8ee-4f11-9864-83f04e648e2c")
 	)
 	(junction
 		(at 133.35 129.54)
@@ -7930,10 +7978,10 @@
 		(uuid "a1605bf1-0453-49f3-87d4-5f3115724e11")
 	)
 	(junction
-		(at 149.86 20.32)
+		(at 143.51 20.32)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a24e976e-9394-4c8f-8692-63b05e163c1a")
+		(uuid "a5a7d5e1-e065-4d5c-ad6b-927f42eb5f7b")
 	)
 	(junction
 		(at 34.29 25.4)
@@ -7946,12 +7994,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a61506ee-088b-4ab9-a289-6ea51db4d7ba")
-	)
-	(junction
-		(at 158.75 31.75)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a6b740b6-6619-4825-8fe8-354e2392aa30")
 	)
 	(junction
 		(at 63.5 82.55)
@@ -8050,12 +8092,6 @@
 		(uuid "cca8e932-6ec6-49f2-9403-bdcb45c77e78")
 	)
 	(junction
-		(at 167.64 20.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cdd032df-6fbd-43b3-b731-50a914e65b66")
-	)
-	(junction
 		(at 76.2 77.47)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8072,6 +8108,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dabc3684-0572-4270-83f4-32e548bfdf1d")
+	)
+	(junction
+		(at 149.86 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dbc3169c-7a3e-4158-a9e9-e64e76d1cfde")
 	)
 	(junction
 		(at 67.31 67.31)
@@ -8116,6 +8158,12 @@
 		(uuid "f082c07e-993c-4e48-bb00-70d6cbb32784")
 	)
 	(junction
+		(at 137.16 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f684b444-da87-431e-8dd0-0d028667ddc4")
+	)
+	(junction
 		(at 237.49 82.55)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8126,6 +8174,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f71aa694-82bf-4d90-96be-1b65509134e7")
+	)
+	(junction
+		(at 168.91 41.91)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f7ac9f37-b306-4618-a260-84de511e3017")
 	)
 	(junction
 		(at 246.38 138.43)
@@ -8145,6 +8199,12 @@
 		(color 0 0 0 0)
 		(uuid "fc9c8d5a-0a6d-4090-b95f-b7165d280fd6")
 	)
+	(junction
+		(at 130.81 20.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fcb5a4b7-02c3-48d6-8c51-5e934551443d")
+	)
 	(no_connect
 		(at 24.13 130.81)
 		(uuid "0682f85b-95f5-4b09-992c-bbfc1de96f82")
@@ -8160,6 +8220,10 @@
 	(no_connect
 		(at 24.13 184.15)
 		(uuid "287ccde8-512f-4c26-94af-551b8472d101")
+	)
+	(no_connect
+		(at 172.72 20.32)
+		(uuid "43c0fa3e-4060-4718-b844-560fce439859")
 	)
 	(no_connect
 		(at 87.63 52.07)
@@ -8226,16 +8290,6 @@
 			(type default)
 		)
 		(uuid "019895f8-f987-4c67-8a4b-f63cd1cd6a42")
-	)
-	(wire
-		(pts
-			(xy 132.08 55.88) (xy 135.89 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "01a4b299-d979-47c7-9f0e-8e12dc66feca")
 	)
 	(wire
 		(pts
@@ -8389,6 +8443,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 49.53) (xy 137.16 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a3dff32-b9b0-462d-b270-71b765d0c1ae")
+	)
+	(wire
+		(pts
 			(xy 250.19 120.65) (xy 241.3 120.65)
 		)
 		(stroke
@@ -8406,16 +8470,6 @@
 			(type default)
 		)
 		(uuid "0ae8e911-01cb-43f2-8922-e32fe5108465")
-	)
-	(wire
-		(pts
-			(xy 132.08 57.15) (xy 135.89 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ca8395c-8b45-4158-9673-31149efb8b1d")
 	)
 	(wire
 		(pts
@@ -8439,6 +8493,16 @@
 	)
 	(wire
 		(pts
+			(xy 137.16 20.32) (xy 137.16 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fd8f572-c794-4389-bd06-dcbc95730bb5")
+	)
+	(wire
+		(pts
 			(xy 236.22 52.07) (xy 236.22 44.45)
 		)
 		(stroke
@@ -8449,7 +8513,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 27.94) (xy 167.64 31.75)
+			(xy 149.86 20.32) (xy 149.86 24.13)
 		)
 		(stroke
 			(width 0)
@@ -8509,7 +8573,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 40.64) (xy 134.62 38.1)
+			(xy 121.92 43.18) (xy 121.92 40.64)
 		)
 		(stroke
 			(width 0)
@@ -8779,6 +8843,16 @@
 	)
 	(wire
 		(pts
+			(xy 156.21 41.91) (xy 162.56 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "261e178e-070f-45b7-8b5a-c095c1ecd148")
+	)
+	(wire
+		(pts
 			(xy 60.96 82.55) (xy 76.2 82.55)
 		)
 		(stroke
@@ -8819,7 +8893,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 27.94) (xy 185.42 31.75)
+			(xy 162.56 20.32) (xy 162.56 24.13)
 		)
 		(stroke
 			(width 0)
@@ -8849,26 +8923,6 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 30.48) (xy 140.97 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2a7ee3b7-762c-406d-bb78-f04ba0e1a61e")
-	)
-	(wire
-		(pts
-			(xy 134.62 30.48) (xy 140.97 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2b6a17c7-a027-4eda-8563-8138ca3832ab")
-	)
-	(wire
-		(pts
 			(xy 254 146.05) (xy 257.81 146.05)
 		)
 		(stroke
@@ -8879,23 +8933,13 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 27.94) (xy 140.97 30.48)
+			(xy 130.81 20.32) (xy 130.81 22.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "2c89cb66-22e8-4a68-b6ef-619dc0719c18")
-	)
-	(wire
-		(pts
-			(xy 124.46 46.99) (xy 124.46 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ce55e56-f178-41f6-b265-2ce00232d923")
 	)
 	(wire
 		(pts
@@ -8929,6 +8973,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 20.32) (xy 162.56 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ffc8f14-db30-4fc9-85d4-2064a2a78dc5")
+	)
+	(wire
+		(pts
 			(xy 142.24 114.3) (xy 142.24 87.63)
 		)
 		(stroke
@@ -8946,6 +9000,16 @@
 			(type default)
 		)
 		(uuid "30979ec6-587e-41d2-a7c6-a872f609e6b1")
+	)
+	(wire
+		(pts
+			(xy 170.18 45.72) (xy 167.64 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "311ffff3-3814-4c84-aeda-f6da7b968d7d")
 	)
 	(wire
 		(pts
@@ -9056,6 +9120,16 @@
 			(type default)
 		)
 		(uuid "37555f61-b9ac-4c7a-911f-c392cfed924c")
+	)
+	(wire
+		(pts
+			(xy 175.26 19.05) (xy 167.64 19.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "379f5504-b1b0-4c3f-87ae-931d0b4ce3a8")
 	)
 	(wire
 		(pts
@@ -9189,6 +9263,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 33.02) (xy 130.81 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40567fba-a45d-4526-a099-3289b5563dea")
+	)
+	(wire
+		(pts
 			(xy 257.81 118.11) (xy 246.38 118.11)
 		)
 		(stroke
@@ -9259,6 +9343,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 41.91) (xy 167.64 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46b42301-89e6-477d-b595-a543ffe0b6b0")
+	)
+	(wire
+		(pts
 			(xy 241.3 109.22) (xy 241.3 111.76)
 		)
 		(stroke
@@ -9289,6 +9383,16 @@
 	)
 	(wire
 		(pts
+			(xy 162.56 41.91) (xy 167.64 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "49d1df83-d44e-4b4e-9280-2943720ea2dd")
+	)
+	(wire
+		(pts
 			(xy 220.98 31.75) (xy 220.98 36.83)
 		)
 		(stroke
@@ -9306,16 +9410,6 @@
 			(type default)
 		)
 		(uuid "4bc23fd2-cea0-40d6-9c70-8bce0a05821e")
-	)
-	(wire
-		(pts
-			(xy 132.08 53.34) (xy 132.08 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ca7d4bb-a630-40d0-b936-7d98543f0853")
 	)
 	(wire
 		(pts
@@ -9346,16 +9440,6 @@
 			(type default)
 		)
 		(uuid "4f115228-8922-45ac-8f5f-08fea2c9017d")
-	)
-	(wire
-		(pts
-			(xy 149.86 41.91) (xy 149.86 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5032fed3-689c-4c5b-8c84-15ddaa4064ed")
 	)
 	(wire
 		(pts
@@ -9429,16 +9513,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 41.91) (xy 158.75 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "57d1abcd-7987-486f-b6c8-fb281e1fbb95")
-	)
-	(wire
-		(pts
 			(xy 48.26 69.85) (xy 58.42 69.85)
 		)
 		(stroke
@@ -9456,6 +9530,16 @@
 			(type default)
 		)
 		(uuid "5aebb518-7cb6-4009-a36e-a42ba8f84013")
+	)
+	(wire
+		(pts
+			(xy 167.64 45.72) (xy 167.64 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b02b6c4-ff7a-4bc7-8d93-e61dc539c62a")
 	)
 	(wire
 		(pts
@@ -9509,13 +9593,13 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 27.94) (xy 149.86 31.75)
+			(xy 168.91 31.75) (xy 168.91 34.29)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5e1a3a4c-f941-47e6-8b57-dd65fd3c32d1")
+		(uuid "5e627bf4-e089-4549-92cd-858b59ed3027")
 	)
 	(wire
 		(pts
@@ -9526,6 +9610,16 @@
 			(type default)
 		)
 		(uuid "5ff78800-e88a-4c6b-b959-5506d488f699")
+	)
+	(wire
+		(pts
+			(xy 130.81 30.48) (xy 130.81 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fff35b4-f666-4183-9be1-2d52b388d5d9")
 	)
 	(wire
 		(pts
@@ -9689,7 +9783,7 @@
 	)
 	(wire
 		(pts
-			(xy 176.53 27.94) (xy 176.53 31.75)
+			(xy 156.21 20.32) (xy 156.21 24.13)
 		)
 		(stroke
 			(width 0)
@@ -9716,16 +9810,6 @@
 			(type default)
 		)
 		(uuid "6d26176a-0f56-4073-8c68-1974a43e74a7")
-	)
-	(wire
-		(pts
-			(xy 146.05 55.88) (xy 151.13 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6ea81e5b-ffce-4afd-b13d-95e16ea6c21d")
 	)
 	(wire
 		(pts
@@ -9789,13 +9873,13 @@
 	)
 	(wire
 		(pts
-			(xy 140.97 20.32) (xy 149.86 20.32)
+			(xy 168.91 41.91) (xy 175.26 41.91)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "71545428-e77b-4d08-b2ae-d110f0d7875b")
+		(uuid "720caf50-526c-4a03-9487-506f2b9b222a")
 	)
 	(wire
 		(pts
@@ -9839,13 +9923,13 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 41.91) (xy 185.42 44.45)
+			(xy 167.64 19.05) (xy 167.64 20.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "79baf5aa-d6db-4bcb-975f-6eade8edb739")
+		(uuid "79c394a0-a0de-4cce-8656-987e0db10d6c")
 	)
 	(wire
 		(pts
@@ -9919,16 +10003,6 @@
 	)
 	(wire
 		(pts
-			(xy 138.43 20.32) (xy 140.97 20.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c71d852-f34d-4e07-9358-36fa8144f7ec")
-	)
-	(wire
-		(pts
 			(xy 20.32 168.91) (xy 22.86 168.91)
 		)
 		(stroke
@@ -9936,16 +10010,6 @@
 			(type default)
 		)
 		(uuid "7c88ee4e-8d6b-4f8a-b740-1f395fb5f54e")
-	)
-	(wire
-		(pts
-			(xy 140.97 41.91) (xy 140.97 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cbb4a85-a358-40ac-908d-6e67bfb95a7c")
 	)
 	(wire
 		(pts
@@ -10019,6 +10083,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 41.91) (xy 156.21 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "804a6ef9-d1ce-4ca9-b97e-0257afec2fdf")
+	)
+	(wire
+		(pts
 			(xy 246.38 104.14) (xy 246.38 107.95)
 		)
 		(stroke
@@ -10026,16 +10100,6 @@
 			(type default)
 		)
 		(uuid "80ec11c1-3dfe-4410-9712-8876cc7422a9")
-	)
-	(wire
-		(pts
-			(xy 135.89 57.15) (xy 135.89 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8234f516-4c82-44ab-9e47-1ffd3757f536")
 	)
 	(wire
 		(pts
@@ -10096,6 +10160,16 @@
 			(type default)
 		)
 		(uuid "869041b0-dbca-4edc-98b6-9f0538ad4d3a")
+	)
+	(wire
+		(pts
+			(xy 167.64 41.91) (xy 168.91 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8717876e-6ff1-4714-839b-40767b5291ad")
 	)
 	(wire
 		(pts
@@ -10169,16 +10243,6 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 44.45) (xy 124.46 46.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8952cd5e-caf3-4b78-9bfd-8c2ce9425954")
-	)
-	(wire
-		(pts
 			(xy 176.53 88.9) (xy 177.8 88.9)
 		)
 		(stroke
@@ -10226,6 +10290,26 @@
 			(type default)
 		)
 		(uuid "8bb3edb5-c100-469a-b7b6-338d96ce009e")
+	)
+	(wire
+		(pts
+			(xy 181.61 30.48) (xy 181.61 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bcb23e8-edf0-4cd2-92d8-c75f75828d0b")
+	)
+	(wire
+		(pts
+			(xy 137.16 30.48) (xy 137.16 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cd0fd57-0ae1-4f92-8354-97dfb120bca9")
 	)
 	(wire
 		(pts
@@ -10359,6 +10443,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 41.91) (xy 181.61 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95afc6ab-3760-4270-bf2c-6803e7dcd80e")
+	)
+	(wire
+		(pts
 			(xy 223.52 96.52) (xy 224.79 96.52)
 		)
 		(stroke
@@ -10489,6 +10583,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 20.32) (xy 175.26 19.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a14149f8-d1e9-4bd4-ab2d-b712dc5f0480")
+	)
+	(wire
+		(pts
 			(xy 34.29 21.59) (xy 34.29 25.4)
 		)
 		(stroke
@@ -10579,6 +10683,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 30.48) (xy 172.72 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8335ceb-11b6-4701-9a0a-d19447c3c21a")
+	)
+	(wire
+		(pts
 			(xy 83.82 77.47) (xy 83.82 80.01)
 		)
 		(stroke
@@ -10646,16 +10760,6 @@
 			(type default)
 		)
 		(uuid "ac492204-92a3-4053-af49-e8fead29b6be")
-	)
-	(wire
-		(pts
-			(xy 176.53 41.91) (xy 176.53 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aca604cb-0b59-4c78-923d-fefba3338046")
 	)
 	(wire
 		(pts
@@ -10729,6 +10833,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 20.32) (xy 162.56 20.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1911788-d7d2-4471-8fef-d326d895101b")
+	)
+	(wire
+		(pts
 			(xy 243.84 73.66) (xy 257.81 73.66)
 		)
 		(stroke
@@ -10756,6 +10870,16 @@
 			(type default)
 		)
 		(uuid "b21aab00-f946-4637-b4d1-f7b444bcba57")
+	)
+	(wire
+		(pts
+			(xy 130.81 44.45) (xy 130.81 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3437d4c-fe38-4e20-b0a8-bbf61a5800b0")
 	)
 	(wire
 		(pts
@@ -10816,6 +10940,16 @@
 			(type default)
 		)
 		(uuid "b7a4b488-37e8-45ca-87f3-999de386c676")
+	)
+	(wire
+		(pts
+			(xy 175.26 30.48) (xy 175.26 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7e26ffc-e832-4fa6-b9fe-de536bc94cb8")
 	)
 	(wire
 		(pts
@@ -10949,6 +11083,16 @@
 	)
 	(wire
 		(pts
+			(xy 177.8 30.48) (xy 181.61 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c296f9b5-c935-4108-966b-f8b81dffbc80")
+	)
+	(wire
+		(pts
 			(xy 39.37 39.37) (xy 39.37 40.64)
 		)
 		(stroke
@@ -11006,16 +11150,6 @@
 			(type default)
 		)
 		(uuid "c4cd3655-da58-4eb8-a647-570e589efa04")
-	)
-	(wire
-		(pts
-			(xy 132.08 46.99) (xy 135.89 46.99)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5311c52-3bb2-48f9-8ce7-a49675c5927d")
 	)
 	(wire
 		(pts
@@ -11099,6 +11233,16 @@
 	)
 	(wire
 		(pts
+			(xy 143.51 41.91) (xy 149.86 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc19fb3d-3e6b-4ee6-b4fa-5feaa3c424df")
+	)
+	(wire
+		(pts
 			(xy 236.22 44.45) (xy 238.76 44.45)
 		)
 		(stroke
@@ -11169,23 +11313,13 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 53.34) (xy 124.46 57.15)
+			(xy 143.51 20.32) (xy 143.51 24.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d1c5e323-17b8-4895-b4c3-e27f493a0754")
-	)
-	(wire
-		(pts
-			(xy 167.64 41.91) (xy 167.64 44.45)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2d585f8-86ec-4e4b-8076-ddf4467e69bb")
+		(uuid "d1c7be84-f66e-4439-8c7b-70419aa9eb2b")
 	)
 	(wire
 		(pts
@@ -11239,7 +11373,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 20.32) (xy 167.64 20.32)
+			(xy 128.27 20.32) (xy 130.81 20.32)
 		)
 		(stroke
 			(width 0)
@@ -11399,6 +11533,16 @@
 	)
 	(wire
 		(pts
+			(xy 172.72 31.75) (xy 168.91 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df46c3e9-41bc-422d-9b6c-1412c512d25b")
+	)
+	(wire
+		(pts
 			(xy 259.08 76.2) (xy 259.08 80.01)
 		)
 		(stroke
@@ -11469,16 +11613,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 27.94) (xy 158.75 34.29)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e631dcf7-dbce-41f3-a8da-7525f0dae6c8")
-	)
-	(wire
-		(pts
 			(xy 232.41 24.13) (xy 236.22 24.13)
 		)
 		(stroke
@@ -11519,6 +11653,16 @@
 	)
 	(wire
 		(pts
+			(xy 167.64 55.88) (xy 167.64 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e948e405-d816-46b9-a4a8-06069e6ceb05")
+	)
+	(wire
+		(pts
 			(xy 162.56 140.97) (xy 157.48 140.97)
 		)
 		(stroke
@@ -11529,6 +11673,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 33.02) (xy 130.81 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eab593ba-38b7-4c9f-9a3c-7a05cd0c5213")
+	)
+	(wire
+		(pts
 			(xy 101.6 54.61) (xy 101.6 53.34)
 		)
 		(stroke
@@ -11536,16 +11690,6 @@
 			(type default)
 		)
 		(uuid "ead090f0-fb48-46c4-a8a2-88180ba7a2f7")
-	)
-	(wire
-		(pts
-			(xy 167.64 20.32) (xy 185.42 20.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ead29004-cd9c-430d-9421-cedea5668f70")
 	)
 	(wire
 		(pts
@@ -11709,16 +11853,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 46.99) (xy 135.89 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb3912ab-c58d-4472-83ab-87601797dbdc")
-	)
-	(wire
-		(pts
 			(xy 93.98 58.42) (xy 107.95 58.42)
 		)
 		(stroke
@@ -11827,16 +11961,6 @@
 		)
 		(uuid "06f96b23-0855-49ce-89f5-30cced78eda4")
 	)
-	(label "A_INP"
-		(at 132.08 57.15 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "07670c7b-c883-4826-b3d6-743b49c2dabf")
-	)
 	(label "GPIO"
 		(at 209.55 104.14 180)
 		(effects
@@ -11856,6 +11980,16 @@
 			(justify right bottom)
 		)
 		(uuid "0e8485d6-ea13-4ca8-a2d9-00404164eaae")
+	)
+	(label "A_INP"
+		(at 170.18 45.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f4b6fc2-e599-4b3e-a1b6-0cbcb3100455")
 	)
 	(label "UARTRX"
 		(at 80.01 133.35 0)
@@ -11897,45 +12031,15 @@
 		)
 		(uuid "36769819-996d-45b3-92fd-4dc2d5ba07fe")
 	)
-	(label "A_INP"
-		(at 132.08 54.61 0)
+	(label "EN"
+		(at 125.73 33.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "376d32f9-7202-4abf-ad87-56421ae86f0a")
-	)
-	(label "A_INP"
-		(at 185.42 29.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "37873557-57a9-44d8-b5df-da610a898a3b")
-	)
-	(label "A_INP"
-		(at 158.75 29.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "39da1a77-fbe7-4203-9342-eff626fdab06")
-	)
-	(label "A_INP"
-		(at 176.53 29.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3e271a2d-95f0-4116-96f5-96f1f1382810")
+		(uuid "3b7c3406-5cd1-4d67-b3bd-e357846f81dc")
 	)
 	(label "GPIO4"
 		(at 22.86 156.21 180)
@@ -12037,16 +12141,6 @@
 		)
 		(uuid "7a5549f3-c1ca-4baf-950e-2e471d133740")
 	)
-	(label "A_INP"
-		(at 167.64 29.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bb1b8d4-c740-4b63-af6f-7680ca08e085")
-	)
 	(label "XTAL_N"
 		(at 24.13 148.59 180)
 		(effects
@@ -12087,16 +12181,6 @@
 		)
 		(uuid "830348be-6702-441c-b69a-c1c1943a603e")
 	)
-	(label "GPIO9"
-		(at 149.86 30.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8496ba32-b544-46f1-8b00-5ad4d18a6f18")
-	)
 	(label "GPIO1"
 		(at 187.96 129.54 0)
 		(effects
@@ -12116,6 +12200,16 @@
 			(justify left bottom)
 		)
 		(uuid "8d15a9c6-2ada-4a1a-b77f-5586fc16cf58")
+	)
+	(label "GPIO9"
+		(at 137.16 31.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8d8cae57-da3c-4354-8411-d71e4985c29c")
 	)
 	(label "GPIO9"
 		(at 214.63 123.19 180)
@@ -12187,16 +12281,6 @@
 		)
 		(uuid "c8223780-57dd-4439-bed0-8074cf7cd5c3")
 	)
-	(label "EN"
-		(at 134.62 30.48 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ceb3f7ed-7c09-437a-a506-9e794cd69eea")
-	)
 	(label "GPIO3"
 		(at 187.96 134.62 0)
 		(effects
@@ -12257,16 +12341,6 @@
 		)
 		(uuid "d9eca5d7-c5ad-4a7f-a74e-d1d658269b0a")
 	)
-	(label "A_INP"
-		(at 133.35 46.99 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ded89a21-3a53-447e-b362-a98f088ec1de")
-	)
 	(label "GPIO5"
 		(at 201.93 41.91 180)
 		(effects
@@ -12276,85 +12350,6 @@
 			(justify right bottom)
 		)
 		(uuid "ed338af8-84a4-4cea-859b-f8e9c192fffe")
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 158.75 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "018e6349-4bc4-4002-bf0c-a06eca44b664")
-		(property "Reference" "#PWR040"
-			(at 158.75 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 158.75 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 158.75 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 158.75 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "737d0a63-3882-43a3-9343-9d5f0c0a9af8")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR040")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -12754,6 +12749,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 175.26 38.1 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0656590d-a235-4897-bd0a-6908f2fe2684")
+		(property "Reference" "R36"
+			(at 176.53 37.084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0R"
+			(at 176.784 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 177.038 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 175.26 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "bc6df286-2925-4a57-8f0f-cf5eac9a5b64")
+		)
+		(pin "1"
+			(uuid "61d56cfb-13e6-4dd7-9013-d9babfc3a3cf")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 90.17 53.34 0)
 		(unit 1)
@@ -12908,87 +12984,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C40")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 167.64 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0b0f3b23-f262-4d0c-bcba-efe87ed91a1b")
-		(property "Reference" "R28"
-			(at 168.91 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 168.91 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 165.862 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 167.64 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "285b5564-6bb6-411c-a6f2-a2609031f61d")
-		)
-		(pin "1"
-			(uuid "bb94e737-6af4-4466-835b-f61fe940c70d")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -13251,87 +13246,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "V1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 140.97 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "118f35d7-5960-4ca4-b59a-36842a648dae")
-		(property "Reference" "R30"
-			(at 142.24 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 142.24 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 139.192 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 140.97 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 140.97 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "184c839a-38b1-49fa-a56c-4c24d1980fe8")
-		)
-		(pin "1"
-			(uuid "6e68f7bc-50a8-43e8-abe6-b02c70f71bc2")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R30")
 					(unit 1)
 				)
 			)
@@ -13662,7 +13576,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 176.53 36.83 90)
+		(at 156.21 29.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13672,7 +13586,7 @@
 		(dnp no)
 		(uuid "155dccd8-feb6-4f49-9f76-59ccd6989ed0")
 		(property "Reference" "SW4"
-			(at 174.498 33.528 90)
+			(at 154.178 25.908 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13683,7 +13597,7 @@
 			)
 		)
 		(property "Value" "LEFT"
-			(at 173.99 40.386 90)
+			(at 153.67 32.766 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13694,7 +13608,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 171.45 36.83 0)
+			(at 151.13 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13705,7 +13619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 171.45 36.83 0)
+			(at 151.13 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13716,7 +13630,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 176.53 36.83 0)
+			(at 156.21 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13813,87 +13727,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 128.27 53.34 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "174d037e-4365-406a-aa65-c3ea7c53d9ec")
-		(property "Reference" "R36"
-			(at 127 49.784 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "0R"
-			(at 127 51.308 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 128.27 55.118 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 128.27 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "b4e70335-7343-4bf7-b5a1-4c5db591bab8")
-		)
-		(pin "1"
-			(uuid "62590620-7ce2-48f7-bcfd-e40ff759acbe")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R36")
 					(unit 1)
 				)
 			)
@@ -14050,6 +13883,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 181.61 38.1 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1b097af3-588a-4a6c-8359-b24d0fd8f82d")
+		(property "Reference" "R37"
+			(at 186.944 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 185.674 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 183.388 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 181.61 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 181.61 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "8a9e9d92-2f82-4363-8a5f-d9b7cf738ee6")
+		)
+		(pin "1"
+			(uuid "dd445021-3480-4621-bb01-61fefdc08f0e")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -14295,6 +14209,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 130.81 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1eaa0862-4693-494e-9213-05e3147617a6")
+		(property "Reference" "R30"
+			(at 125.73 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 125.73 28.194 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 129.032 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 130.81 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "c70cd932-a188-4660-9c8f-9868325f5f00")
+		)
+		(pin "1"
+			(uuid "33949c8c-1d9d-45fe-be04-944d9eaff49a")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 232.41 156.21 0)
 		(unit 1)
@@ -14368,6 +14363,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR076")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 162.56 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "20b73a64-17c6-408c-b668-31f0a95d6923")
+		(property "Reference" "R26"
+			(at 163.83 37.084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 163.83 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 160.782 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 162.56 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "76c1678a-913c-4bd9-be2a-78aeef5875f0")
+		)
+		(pin "1"
+			(uuid "b3abd502-6a2a-4175-86e4-8778baae9dc3")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -16513,87 +16589,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 158.75 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "43c6cf9c-cab4-405c-9c83-07b0ccd991ad")
-		(property "Reference" "R29"
-			(at 160.02 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 160.02 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 156.972 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 158.75 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "6323decc-cca3-4c64-b05f-6d0cfe96538a")
-		)
-		(pin "1"
-			(uuid "cfa3c14d-2db2-4b91-b09c-92398ea4b186")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R29")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 241.3 115.57 0)
 		(unit 1)
 		(body_style 1)
@@ -16668,6 +16663,94 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Custom:Thumbwheel_Switch_WS-001")
+		(at 175.26 26.67 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4769eb7e-a5dd-46a9-8cec-142add6f23a2")
+		(property "Reference" "SW6"
+			(at 175.26 18.288 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Hanbo WS-001"
+			(at 175.26 16.51 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Custom:Elongated Thumbswitch dial 3-pin SMD WS-001"
+			(at 175.26 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Three Pin Push Rotating Thumb Switch SMD, should work for ALL 3 pin Thumb Switches. 12v"
+			(at 176.53 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "B"
+			(uuid "3d4ad1bb-1393-44f1-88ac-adb6da03c2a7")
+		)
+		(pin "A"
+			(uuid "e47a4ebb-6c34-4d7c-9dc4-620af97096fd")
+		)
+		(pin "D"
+			(uuid "2d6b1ce0-cb37-4462-8351-73ec78543648")
+		)
+		(pin "0"
+			(uuid "0044d310-801a-4cf9-ab61-45f9f2da6a98")
+		)
+		(pin "C"
+			(uuid "74fe9fcd-a859-49d4-9ad7-f2bcf573a5a6")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "SW6")
 					(unit 1)
 				)
 			)
@@ -17345,8 +17428,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:Earth")
-		(at 140.97 44.45 0)
+		(lib_id "Device:R")
+		(at 143.51 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17354,32 +17437,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "50c55645-6d4b-4dd6-90d0-69387198e34b")
-		(property "Reference" "#PWR041"
-			(at 140.97 50.8 0)
-			(hide yes)
+		(uuid "560c7588-5c05-4807-be3b-60f34905cc05")
+		(property "Reference" "R29"
+			(at 144.78 37.084 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "Earth"
-			(at 140.97 49.53 0)
-			(hide yes)
+		(property "Value" "0R"
+			(at 144.78 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 140.97 44.45 0)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 141.732 38.1 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17390,7 +17472,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 140.97 44.45 0)
+			(at 143.51 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17400,8 +17482,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 140.97 44.45 0)
+		(property "Description" "Resistor"
+			(at 143.51 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17410,14 +17492,17 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(pin "2"
+			(uuid "625de8ba-65e6-47bc-8e3d-4113961550fd")
 		)
 		(pin "1"
-			(uuid "dbf634f1-adca-48cb-b700-1c11f43c28eb")
+			(uuid "8801691f-d53e-4e1e-9929-81e8ecc976fb")
 		)
 		(instances
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR041")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -17425,7 +17510,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 134.62 34.29 0)
+		(at 121.92 36.83 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17435,7 +17520,7 @@
 		(dnp no)
 		(uuid "56a124d0-c9c7-4f47-af50-89704707e5bf")
 		(property "Reference" "C41"
-			(at 132.842 32.512 0)
+			(at 120.142 35.052 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17446,7 +17531,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 132.334 36.322 0)
+			(at 119.634 38.862 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17457,7 +17542,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric_Pad0.74x0.62mm_HandSolder"
-			(at 135.5852 38.1 0)
+			(at 122.8852 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17468,7 +17553,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 34.29 0)
+			(at 121.92 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17479,7 +17564,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 134.62 34.29 0)
+			(at 121.92 36.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17585,87 +17670,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 149.86 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "59cf1da9-f9ca-4562-9b38-7db836431f1c")
-		(property "Reference" "R32"
-			(at 151.13 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 151.13 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 148.082 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "1188ba49-a6c7-42b6-8d66-e84461e44b74")
-		)
-		(pin "1"
-			(uuid "5291ff11-d6a8-4e16-8d48-5f2f34dba869")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R32")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 41.91 106.68 0)
 		(unit 1)
@@ -17741,85 +17745,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 151.13 55.88 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5b3df29f-d664-4f48-9249-4b62a2461c1c")
-		(property "Reference" "#PWR056"
-			(at 157.48 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 156.21 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 151.13 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 151.13 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "de8bc711-b170-4f1a-89ac-6c3e4d5ea684")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -18058,85 +17983,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR039")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 149.86 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "61700129-6267-4359-b9f2-5e3bb2ac0da1")
-		(property "Reference" "#PWR078"
-			(at 149.86 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 149.86 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 149.86 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6dd5972b-36d0-4b60-8134-55f22ecfedb7")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -18964,94 +18810,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Custom:Thumbwheel_Switch_WS-001")
-		(at 139.7 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "70ef8cb3-4ddd-42e0-ad03-401f1e0c6bc3")
-		(property "Reference" "SW6"
-			(at 143.002 48.768 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Hanbo WS-001"
-			(at 143.002 50.546 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Custom:Thumbswitch dial 3-pin SMD WS-001"
-			(at 139.7 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Three Pin Push Rotating Thumb Switch SMD, should work for ALL 3 pin Thumb Switches. 12v"
-			(at 139.7 57.15 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "B"
-			(uuid "67570232-fcb2-461f-8c2a-862483900e6d")
-		)
-		(pin "A"
-			(uuid "ff3df90d-ac0c-497d-9cf0-61cec31244c9")
-		)
-		(pin "D"
-			(uuid "32d7c582-ebcd-4a11-9998-5711b45e1cfb")
-		)
-		(pin "0"
-			(uuid "a2d22888-281f-48da-8ff4-100fdd02c07d")
-		)
-		(pin "C"
-			(uuid "9795ded2-2428-4aae-b602-497b5ba00ef8")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "SW6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:Earth")
 		(at 34.29 34.29 0)
 		(unit 1)
@@ -19547,7 +19305,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 158.75 36.83 90)
+		(at 143.51 29.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19557,7 +19315,7 @@
 		(dnp no)
 		(uuid "7b6e6dc1-39d4-4cf8-b35a-d5d86b967b45")
 		(property "Reference" "SW2"
-			(at 156.718 33.528 90)
+			(at 141.478 25.908 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19568,7 +19326,7 @@
 			)
 		)
 		(property "Value" "UP"
-			(at 154.178 40.64 90)
+			(at 142.24 33.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19579,7 +19337,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 153.67 36.83 0)
+			(at 138.43 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19590,7 +19348,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 36.83 0)
+			(at 138.43 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19601,7 +19359,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 158.75 36.83 0)
+			(at 143.51 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20509,6 +20267,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 168.91 38.1 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "87634a00-b47f-4d35-b72f-eb82a38075af")
+		(property "Reference" "R35"
+			(at 170.18 37.084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0R"
+			(at 170.18 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 170.688 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 168.91 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 168.91 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3fa90912-883c-4902-bf6c-e5f39b001ff8")
+		)
+		(pin "1"
+			(uuid "15855c74-2c52-46fc-8463-1d392316efc3")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R35")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 241.3 76.2 90)
 		(unit 1)
@@ -20668,7 +20507,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 185.42 36.83 90)
+		(at 162.56 29.21 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20678,7 +20517,7 @@
 		(dnp no)
 		(uuid "8965c2cc-a4f5-433e-bc16-d09fee239a79")
 		(property "Reference" "SW5"
-			(at 183.388 33.528 90)
+			(at 160.528 25.908 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20689,7 +20528,7 @@
 			)
 		)
 		(property "Value" "DOWN"
-			(at 182.88 40.386 90)
+			(at 160.02 32.766 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20700,7 +20539,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 180.34 36.83 0)
+			(at 157.48 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20711,7 +20550,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 36.83 0)
+			(at 157.48 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20722,7 +20561,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 185.42 36.83 0)
+			(at 162.56 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20821,85 +20660,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR045")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 167.64 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8b8a27fb-fed1-4080-a51b-9d47b02ec13a")
-		(property "Reference" "#PWR057"
-			(at 167.64 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 167.64 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 167.64 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 167.64 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c1e3cc73-0b31-4430-b64b-6e03bf9b7234")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -21146,87 +20906,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 185.42 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8d3862b7-52e8-455b-bf2f-a4fcb4093dea")
-		(property "Reference" "R26"
-			(at 186.69 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "15k"
-			(at 186.69 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 183.642 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 185.42 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "6a8952c1-c394-4718-bb2e-490a2aad115c")
-		)
-		(pin "1"
-			(uuid "841b4223-df26-45c0-bf0c-ba3980f128c8")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 261.62 73.66 90)
 		(unit 1)
 		(body_style 1)
@@ -21386,8 +21065,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_Push")
-		(at 167.64 36.83 90)
+		(lib_id "Device:R")
+		(at 149.86 38.1 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21395,31 +21074,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8e501ee6-1daa-400e-9a27-dbb10f4150b2")
-		(property "Reference" "SW3"
-			(at 165.608 33.528 90)
+		(uuid "8e06d2a0-5364-4dcc-ae0c-c2db9a874b2f")
+		(property "Reference" "R28"
+			(at 151.13 37.084 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "RIGHT"
-			(at 165.1 40.386 90)
+		(property "Value" "0R"
+			(at 151.13 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 162.56 36.83 0)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 148.082 38.1 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21430,7 +21109,88 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 36.83 0)
+			(at 149.86 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "5b674208-4142-4fe4-8c67-93201b5bb530")
+		)
+		(pin "1"
+			(uuid "508db9bf-84d8-419a-ad79-28d9512af339")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R28")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_Push")
+		(at 149.86 29.21 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8e501ee6-1daa-400e-9a27-dbb10f4150b2")
+		(property "Reference" "SW3"
+			(at 147.828 25.908 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "RIGHT"
+			(at 147.32 32.766 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
+			(at 144.78 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21441,7 +21201,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 167.64 36.83 0)
+			(at 149.86 29.21 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21707,7 +21467,7 @@
 	)
 	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 149.86 36.83 90)
+		(at 137.16 39.37 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21717,7 +21477,7 @@
 		(dnp no)
 		(uuid "9c9fde9e-abb7-49de-8c47-bfb54d26ff49")
 		(property "Reference" "SW1"
-			(at 147.828 33.528 90)
+			(at 135.128 36.068 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21728,7 +21488,7 @@
 			)
 		)
 		(property "Value" "BOOT"
-			(at 148.082 40.386 90)
+			(at 135.382 42.926 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21739,7 +21499,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 144.78 36.83 0)
+			(at 132.08 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21750,7 +21510,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 36.83 0)
+			(at 132.08 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21761,7 +21521,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 149.86 36.83 0)
+			(at 137.16 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21946,7 +21706,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 138.43 20.32 90)
+		(at 128.27 20.32 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21957,7 +21717,7 @@
 		(fields_autoplaced yes)
 		(uuid "a4423527-b626-4f48-9300-c7e64da7b953")
 		(property "Reference" "#PWR026"
-			(at 142.24 20.32 0)
+			(at 132.08 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21968,7 +21728,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 137.16 17.78 90)
+			(at 127 17.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21978,7 +21738,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 138.43 20.32 0)
+			(at 128.27 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21989,7 +21749,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 138.43 20.32 0)
+			(at 128.27 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22000,7 +21760,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 138.43 20.32 0)
+			(at 128.27 20.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22023,89 +21783,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 176.53 24.13 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a54f304a-dd37-4954-92a6-3a260fe7e282")
-		(property "Reference" "R27"
-			(at 177.8 23.114 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "6.8k"
-			(at 177.8 25.654 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 174.752 24.13 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 176.53 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 176.53 24.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "3bf375ed-d06c-4b97-a80c-a92887369931")
-		)
-		(pin "1"
-			(uuid "8ed25bab-8e01-4b71-885c-bac9257813bc")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R27")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_Push")
-		(at 140.97 36.83 90)
+		(at 130.81 39.37 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22115,7 +21794,7 @@
 		(dnp no)
 		(uuid "a6c18638-b110-49ce-a226-7340e33ab55a")
 		(property "Reference" "SW0"
-			(at 138.938 33.528 90)
+			(at 128.778 36.068 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22126,7 +21805,7 @@
 			)
 		)
 		(property "Value" "RST"
-			(at 139.192 40.386 90)
+			(at 129.032 42.926 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22137,7 +21816,7 @@
 			)
 		)
 		(property "Footprint" "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
-			(at 135.89 36.83 0)
+			(at 125.73 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22148,7 +21827,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 135.89 36.83 0)
+			(at 125.73 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22159,7 +21838,7 @@
 			)
 		)
 		(property "Description" "Push button switch, generic, two pins"
-			(at 140.97 36.83 0)
+			(at 130.81 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22503,6 +22182,85 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
+		(at 130.81 49.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "adc16546-c5ab-41b3-b413-8ccd4acf97e8")
+		(property "Reference" "#PWR059"
+			(at 130.81 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 130.81 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 130.81 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 130.81 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 130.81 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "48b8e617-51bb-442d-97bb-9c708b7e3f4c")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR059")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
 		(at 152.4 151.13 180)
 		(unit 1)
 		(body_style 1)
@@ -22752,6 +22510,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 167.64 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b13d9450-3b6a-4ca4-993a-bb64a0e2ddb5")
+		(property "Reference" "#PWR057"
+			(at 167.64 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 167.64 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 167.64 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "424ff1b5-699b-4462-89c8-e530c2c85843")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR057")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 21.59 116.84 90)
 		(unit 1)
@@ -22991,85 +22828,6 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 176.53 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b3d1c075-e5f4-4d93-a08d-87163754004c")
-		(property "Reference" "#PWR058"
-			(at 176.53 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 176.53 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 176.53 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 176.53 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 176.53 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "078b128d-cf6e-4221-834b-635f2c27c87b")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR058")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
 		(at 107.95 59.69 90)
 		(unit 1)
 		(body_style 1)
@@ -23143,6 +22901,87 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR055")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 137.16 26.67 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b4568af1-329d-40fe-a7b2-36d27528bcf3")
+		(property "Reference" "R32"
+			(at 132.08 25.654 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 132.08 28.194 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 135.382 26.67 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 137.16 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "4a5879d6-35d1-42c0-94b5-1e684239964d")
+		)
+		(pin "1"
+			(uuid "ee04e0e3-714d-44b8-b904-a4f9ffe50758")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R32")
 					(unit 1)
 				)
 			)
@@ -24144,84 +23983,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 124.46 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c77b3fea-6f63-4c5c-8c79-9ad29b14ca4a")
-		(property "Reference" "#PWR043"
-			(at 124.46 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 124.46 39.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 124.46 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 124.46 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 124.46 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b1999538-4d83-4bf1-9e48-d3b752eb783d")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR043")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:Earth")
 		(at 281.94 54.61 0)
 		(unit 1)
@@ -24295,85 +24056,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR07")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:Earth")
-		(at 185.42 44.45 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "cbe22864-e25f-4c08-80d0-de20dd75bc9f")
-		(property "Reference" "#PWR059"
-			(at 185.42 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Earth"
-			(at 185.42 49.53 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 185.42 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "65fc5275-7245-479e-bdca-096efc087baa")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -24626,7 +24308,7 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 134.62 40.64 0)
+		(at 121.92 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24637,7 +24319,7 @@
 		(fields_autoplaced yes)
 		(uuid "d72c40fe-2792-4a9a-80fe-e03bed07ac06")
 		(property "Reference" "#PWR042"
-			(at 134.62 46.99 0)
+			(at 121.92 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24648,7 +24330,7 @@
 			)
 		)
 		(property "Value" "Earth"
-			(at 134.62 45.72 0)
+			(at 121.92 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24659,7 +24341,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 134.62 40.64 0)
+			(at 121.92 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24670,7 +24352,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 134.62 40.64 0)
+			(at 121.92 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24681,7 +24363,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 134.62 40.64 0)
+			(at 121.92 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25102,6 +24784,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 137.16 49.53 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "dcc09aaa-7b8d-4867-ae4f-bee79440ba7b")
+		(property "Reference" "#PWR058"
+			(at 137.16 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Earth"
+			(at 137.16 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 137.16 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "280aa1f1-d4da-4296-93c3-010e8f0a296b")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "#PWR058")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 232.41 27.94 0)
 		(unit 1)
@@ -25422,6 +25183,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 156.21 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e7fb67d3-d753-4a1c-aecf-d20f8356b840")
+		(property "Reference" "R27"
+			(at 157.48 37.084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 157.48 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
+			(at 154.432 38.1 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 156.21 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 156.21 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "ebc5fcc5-da7a-493e-9f21-c8ba3df6c25c")
+		)
+		(pin "1"
+			(uuid "cf3094e8-0c6b-4150-a105-13d5aced4b09")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 73.66 115.57 0)
 		(unit 1)
@@ -25504,7 +25346,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 128.27 57.15 90)
+		(at 167.64 50.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25512,9 +25354,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e861aa56-e184-4a0f-aedf-7c75a1ea9ad9")
-		(property "Reference" "R37"
-			(at 130.048 55.372 90)
+		(uuid "e99b6bf2-fff9-489d-b118-896c9291594c")
+		(property "Reference" "R38"
+			(at 168.91 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25524,8 +25366,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "0R"
-			(at 129.286 59.182 90)
+		(property "Value" "10k"
+			(at 168.91 52.324 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25536,7 +25378,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 128.27 58.928 90)
+			(at 165.862 50.8 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25547,7 +25389,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 57.15 0)
+			(at 167.64 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25558,7 +25400,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 128.27 57.15 0)
+			(at 167.64 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25569,15 +25411,15 @@
 			)
 		)
 		(pin "2"
-			(uuid "b4ab7d40-540f-4652-be19-d6eb8521528c")
+			(uuid "a33c6e74-2aa9-4138-b334-53bca175ffc6")
 		)
 		(pin "1"
-			(uuid "41f5011f-c029-40da-b328-1800f8dc1e1e")
+			(uuid "1354ca3c-9fce-4f7e-94d6-0d6109df3d5b")
 		)
 		(instances
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R37")
+					(reference "R38")
 					(unit 1)
 				)
 			)
@@ -27362,87 +27204,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 128.27 46.99 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffc45fbb-ccf7-4094-93e5-fa32814857c2")
-		(property "Reference" "R35"
-			(at 127 43.688 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "0R"
-			(at 127 45.212 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 128.27 48.768 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 128.27 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "e315d031-5ea6-441f-bd1a-16bc5bcac492")
-		)
-		(pin "1"
-			(uuid "b1c99c7f-d54f-41dc-9b7d-e76ff8270a69")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "R35")
 					(unit 1)
 				)
 			)
