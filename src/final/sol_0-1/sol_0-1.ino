@@ -96,12 +96,6 @@ struct ConfigInfo {
 
 
 /*
-Hardware setup for audio
-*/
-I2SStream i2s;
-AudioInfo info(44100, 2, 16);
-
-/*
 Misc
 */
 uint8_t brightness_value = 0x7F;
@@ -120,8 +114,8 @@ Using volatile for most up to date song status
 struct SongInfo {
   File file;
   char title[128];
-  uint32_t sample_rate = 0;
-  int byte_arrangement = 0;
+  uint32_t sample_rate = 44100;
+  int byte_arrangement = 16;
   volatile bool paused = false;
   volatile bool active = false;
   volatile bool ended = false;
@@ -136,7 +130,11 @@ struct SongInfo {
 struct SongInfo Song;
 struct ConfigInfo User;
 
-
+/*
+Hardware setup for audio
+*/
+I2SStream i2s;
+AudioInfo info(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
 
 void print(const char *text, int x = 0, int y = 0, int clr = 0) {
   if (clr) display.clearDisplay();
@@ -355,7 +353,7 @@ bool open_audio(const char *path) {
     }
     Song.file.seek(Song.file.position() + skip_size);
   }
-
+  info = AudioInfo(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
   return true;
 }
 
@@ -454,10 +452,10 @@ void display_menu() {
   memset(on_screen_menu, 0, sizeof(on_screen_menu));
   display.clearDisplay();
   int lines = SCREEN_HEIGHT / CHAR_H;
-  for (int i = 0 + offset; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
+  for (int i = 0 + cursor_offset; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
     strcpy(on_screen_menu[i], menu[i + cursor_offset]);
   }
-  for (int i = 0 + offset; i < lines; i++) {
+  for (int i = 0 + cursor_offset; i < lines; i++) {
     Serial.printf("%d. %s\n", i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
@@ -666,6 +664,7 @@ void reset_menu() {
     touch(path, files[i]);
  }
   xSemaphoreGive(sd_mutex);
+  write_config();
 
 }
 
@@ -673,6 +672,10 @@ void reset_menu() {
 /*
 Utility
 */
+
+struct Execute Funcs[] = {
+  {"Reset Menu", reset_menu},
+};
 
 void write_config() {
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -737,6 +740,21 @@ void update_config(const char *entry) {
   }
 }
 
+bool is_executable(const char *entry) {
+  for (size_t i = 0; i < sizeof(Funcs) / sizeof(Funcs[0]); i++) {
+    if (!strcmp(entry, Funcs[i].name)) {
+      Serial.printf("Entry is executable");
+      return true;
+    }
+  }
+  Serial.printf("Entry is NOT executable\n");
+  return false;
+}
+
+void execute(const char *executable) {
+
+}
+
 void navigate(int input) {
   //up 1, down -1, enter 3, back 2
   if (!input) {
@@ -749,10 +767,10 @@ void navigate(int input) {
   if (input == -1) {
     if (cursor_position < menu_size - 1) {
       if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
-        offset++;
+        cursor_offset++;
         display_menu();
       } else {
-        offset = 0;
+        cursor_offset = 0;
         cursor_position++;
       }
       display.setCursor(0, cursor_position *  CHAR_H);
@@ -762,7 +780,12 @@ void navigate(int input) {
     }
   } else if (input == 1) {
     if (cursor_position - 1 > -1) {
-      cursor_position--;
+      if (cursor_offset) {
+        cursor_offset--;
+
+      } else {
+        cursor_position--;
+      }
       display.setCursor(0, cursor_position *  CHAR_H);
       display.print(">");
       display.display();
@@ -776,13 +799,24 @@ void navigate(int input) {
     list_directory();
     display_menu();
   } else if (input == 3) {
-    Serial.printf("Moving forward before: %s\n", User.working_directory);
-    update_working_directory(menu[cursor_position]);
-    Serial.printf("Moving forward after: %s\n", User.working_directory);
-    list_directory();
+    if (strstr(menu[cursor_position], ".wav")) {
+      char file_path[2048];
+      sprintf(file_path, "%s%s", User.working_directory, menu[cursor_position]);
+      Serial.printf("Playing %s\n", file_path);
+      play(file_path);
+      return;
+    }
+    if (is_executable(menu[cursor_position])) {
+      Serial.printf("Executing: %s\n", menu[cursor_position]);
+      execute(menu[cursor_position]);
+    } else {
+      Serial.printf("Moving forward before: %s\n", User.working_directory);
+      update_working_directory(menu[cursor_position]);
+      Serial.printf("Moving forward after: %s\n", User.working_directory);
+      list_directory();
+    }
     display_menu();
   }
-  //display_menu();
 }
 
 void setup() {
@@ -882,18 +916,3 @@ void loop() {
     sleepy(1);
   }
 }
-
-/*struct Execute Funcs[] = {
-  {"Current Song", check_song},
-  {"Play Random", play_random},
-  {"Song Selection", select_songs},
-  {"Settings", settings},
-  {"Remount Card", remount},
-  {"Unmount Card", umount},
-  {"Poweroff", poweroff},
-  {"Brightness", set_brightness},
-  {"Sleep Interval", set_sleep},
-  {"Check Battery", battery_info},
-  {"Create Folders", format},
-  {"Diagnostics", diag}
-};*/

@@ -2155,14 +2155,14 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Audio:AudioPlug3"
+		(symbol "Connector_Audio:AudioJack4"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 1.27 6.35 0)
+				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2171,8 +2171,8 @@
 					)
 				)
 			)
-			(property "Value" "AudioPlug3"
-				(at 1.27 -6.35 0)
+			(property "Value" "AudioJack4"
+				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -2182,7 +2182,7 @@
 				)
 			)
 			(property "Footprint" ""
-				(at 2.54 -1.27 0)
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -2193,17 +2193,6 @@
 				)
 			)
 			(property "Datasheet" ""
-				(at 2.54 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2214,7 +2203,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "audio jack plug stereo headphones TRRS connector 2.5mm 3.5mm 6.35mm"
+			(property "Description" "Audio Jack, 4 Poles (TRRS)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2225,7 +2214,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Plug*"
+			(property "ki_keywords" "audio jack receptacle stereo headphones TRRS connector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2236,20 +2225,57 @@
 					)
 				)
 			)
-			(symbol "AudioPlug3_0_0"
-				(text "R"
-					(at -2.54 0 900)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
+			(property "ki_fp_filters" "Jack*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
 					)
 				)
 			)
-			(symbol "AudioPlug3_0_1"
+			(symbol "AudioJack4_0_1"
 				(rectangle
-					(start -3.81 3.81)
-					(end -1.27 -3.81)
+					(start -6.35 -5.08)
+					(end -7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.715 -5.08) (xy -5.08 -5.715) (xy -4.445 -5.08) (xy -4.445 2.54) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.905 -5.08) (xy -1.27 -5.715) (xy -0.635 -5.08) (xy -0.635 -2.54) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 0.635 -5.715) (xy 1.27 -5.08) (xy 2.54 -5.08)
+					)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2259,39 +2285,8 @@
 					)
 				)
 				(rectangle
-					(start -1.27 -1.27)
-					(end -1.27 -1.27)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "AudioPlug3_1_0"
-				(text "T"
-					(at -8.89 0 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "S"
-					(at 3.81 0 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(symbol "AudioPlug3_1_1"
-				(rectangle
-					(start -3.81 3.81)
-					(end 8.89 -3.81)
+					(start 2.54 3.81)
+					(end -6.35 -7.62)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -2302,30 +2297,20 @@
 				)
 				(polyline
 					(pts
-						(xy -3.81 3.81) (xy -5.08 3.81) (xy -6.35 2.54) (xy -10.16 3.81) (xy -12.7 1.27) (xy -12.7 -1.27)
-						(xy -10.16 -3.81) (xy -6.35 -2.54) (xy -5.08 -3.81) (xy -3.81 -3.81) (xy -3.81 3.81)
+						(xy 2.54 0) (xy -2.54 0) (xy -2.54 -5.08) (xy -3.175 -5.715) (xy -3.81 -5.08)
 					)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
-						(type background)
+						(type none)
 					)
 				)
-				(rectangle
-					(start 12.7 5.08)
-					(end 8.89 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
+			)
+			(symbol "AudioJack4_1_1"
 				(pin passive line
-					(at 15.24 0 180)
+					(at 5.08 -2.54 180)
 					(length 2.54)
 					(name ""
 						(effects
@@ -2334,7 +2319,7 @@
 							)
 						)
 					)
-					(number "R"
+					(number "R1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2343,7 +2328,25 @@
 					)
 				)
 				(pin passive line
-					(at 15.24 2.54 180)
+					(at 5.08 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "R2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
 					(length 2.54)
 					(name ""
 						(effects
@@ -2361,7 +2364,7 @@
 					)
 				)
 				(pin passive line
-					(at 15.24 -2.54 180)
+					(at 5.08 -5.08 180)
 					(length 2.54)
 					(name ""
 						(effects
@@ -3502,7 +3505,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:PESD5V0L1ULD"
+		(symbol "Diode:PESD5V0L1UL"
 			(pin_numbers
 				(hide yes)
 			)
@@ -3524,7 +3527,7 @@
 					)
 				)
 			)
-			(property "Value" "PESD5V0L1ULD"
+			(property "Value" "PESD5V0L1UL"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3534,7 +3537,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SOD-882D"
+			(property "Footprint" "Diode_SMD:D_SOD-882"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3545,7 +3548,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "\"https://assets.nexperia.com/documents/data-sheet/PESD5V0L1ULD.pdf"
+			(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0L1UL.pdf"
 				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3556,7 +3559,7 @@
 					)
 				)
 			)
-			(property "Description" "Low capacitance unidirectional ESD protection diode, 5V, SOD-882D"
+			(property "Description" "Low capacitance unidirectional ESD protection diode, 5V, SOD-882"
 				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3578,7 +3581,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "D*SOD?882D*"
+			(property "ki_fp_filters" "D*SOD?882"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3589,7 +3592,7 @@
 					)
 				)
 			)
-			(symbol "PESD5V0L1ULD_0_1"
+			(symbol "PESD5V0L1UL_0_1"
 				(polyline
 					(pts
 						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
@@ -3627,7 +3630,7 @@
 					)
 				)
 			)
-			(symbol "PESD5V0L1ULD_1_1"
+			(symbol "PESD5V0L1UL_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
@@ -7714,6 +7717,12 @@
 		(uuid "57ce719f-1c70-4d0e-abbe-4d0e9cebc951")
 	)
 	(junction
+		(at 50.8 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58d2fb46-cf1f-4d25-9252-7b7b05220cb7")
+	)
+	(junction
 		(at 220.98 24.13)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8128,12 +8137,6 @@
 		(uuid "e2c407ec-08f1-4fa3-b348-bf59a84b820d")
 	)
 	(junction
-		(at 50.8 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e3f8ee5f-dc4d-4b1c-a232-53bd72f6fead")
-	)
-	(junction
 		(at 246.38 102.87)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8258,6 +8261,10 @@
 		(uuid "d1cf2aae-0dc2-4b7c-a911-e4e6fcd8853b")
 	)
 	(no_connect
+		(at 125.73 134.62)
+		(uuid "d968c76b-6983-4b96-b2d0-29c497916734")
+	)
+	(no_connect
 		(at 238.76 54.61)
 		(uuid "e377ebea-a1f9-4df9-8809-3ad3bdb11892")
 	)
@@ -8333,7 +8340,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 129.54) (xy 133.35 129.54)
+			(xy 130.81 129.54) (xy 133.35 129.54)
 		)
 		(stroke
 			(width 0)
@@ -9233,16 +9240,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 39.37) (xy 50.8 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ed6bc3b-1783-4008-a05b-d0632a3b4143")
-	)
-	(wire
-		(pts
 			(xy 273.05 162.56) (xy 270.51 162.56)
 		)
 		(stroke
@@ -9460,6 +9457,16 @@
 			(type default)
 		)
 		(uuid "51eb6012-6098-4ad0-9b60-469d91359429")
+	)
+	(wire
+		(pts
+			(xy 123.19 128.27) (xy 123.19 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5261e804-039c-4f4c-97da-1701371ebb92")
 	)
 	(wire
 		(pts
@@ -10053,7 +10060,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 39.37) (xy 58.42 39.37)
+			(xy 39.37 39.37) (xy 50.8 39.37)
 		)
 		(stroke
 			(width 0)
@@ -10553,16 +10560,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 125.73) (xy 127 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9eab0ee2-24f0-4ab8-94aa-69e06076ca80")
-	)
-	(wire
-		(pts
 			(xy 257.81 97.79) (xy 246.38 97.79)
 		)
 		(stroke
@@ -11013,7 +11010,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 125.73) (xy 127 125.73)
+			(xy 128.27 125.73) (xy 139.7 125.73)
 		)
 		(stroke
 			(width 0)
@@ -11120,16 +11117,6 @@
 			(type default)
 		)
 		(uuid "c38d2603-1583-4418-a89c-6ace631a2bd0")
-	)
-	(wire
-		(pts
-			(xy 124.46 128.27) (xy 124.46 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c3b8c601-c735-4505-a3b4-e32586665cfa")
 	)
 	(wire
 		(pts
@@ -11303,6 +11290,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 129.54) (xy 130.81 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1235e83-d807-4be4-ae6c-c89a0c1d2aeb")
+	)
+	(wire
+		(pts
 			(xy 67.31 77.47) (xy 76.2 77.47)
 		)
 		(stroke
@@ -11440,6 +11437,16 @@
 			(type default)
 		)
 		(uuid "dace5f5d-d112-4593-851f-2223e22433e4")
+	)
+	(wire
+		(pts
+			(xy 50.8 39.37) (xy 58.42 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dad6ccdb-7bbf-40ec-8fa0-7a00a9a029ab")
 	)
 	(wire
 		(pts
@@ -11790,6 +11797,16 @@
 			(type default)
 		)
 		(uuid "f39f7d21-7a30-4bf7-9a29-ec139f5a56fb")
+	)
+	(wire
+		(pts
+			(xy 128.27 125.73) (xy 128.27 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f43b944b-01b5-457b-a93f-2a058cbd467a")
 	)
 	(wire
 		(pts
@@ -13325,90 +13342,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Audio:AudioPlug3")
-		(at 127 144.78 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "12ee5eb6-7747-4f0c-981a-a678c4ba74c6")
-		(property "Reference" "A1"
-			(at 121.412 140.716 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "3.5mmAudioJack"
-			(at 119.888 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal"
-			(at 128.27 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 128.27 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Audio Jack, 3 Poles (Stereo / TRS)"
-			(at 127 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "R"
-			(uuid "9d290633-04c0-4ad5-b6ee-3c6774ca8be5")
-		)
-		(pin "T"
-			(uuid "240fdf68-bf89-4f0b-848c-50f0b1f69367")
-		)
-		(pin "S"
-			(uuid "0c4753cf-881a-42f3-9cd8-65e0f74c8cb2")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "A1")
 					(unit 1)
 				)
 			)
@@ -15368,6 +15301,94 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Audio:AudioJack4")
+		(at 125.73 139.7 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30b9340e-87c4-44e1-9b1e-d34361279d0a")
+		(property "Reference" "A1"
+			(at 134.62 140.9699 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "AudioJack4"
+			(at 134.62 143.5099 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_Audio:Jack_3.5mm_KoreanHropartsElec_PJ-320D-4A_Horizontal"
+			(at 125.73 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 125.73 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Audio Jack, 4 Poles (TRRS)"
+			(at 125.73 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "R1"
+			(uuid "e22318ef-a7eb-4ee4-bc42-94527ac526d9")
+		)
+		(pin "S"
+			(uuid "48e572e4-a285-4079-8dde-ebf831f11227")
+		)
+		(pin "T"
+			(uuid "d3abe08b-bfa0-4e75-8233-d26202a8c11f")
+		)
+		(pin "R2"
+			(uuid "42deb953-7a00-4cb1-af7c-23c1be64fdf1")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "A1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 80.01 175.26 180)
 		(unit 1)
@@ -16582,6 +16603,88 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:PESD5V0L1UL")
+		(at 50.8 43.18 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "42d376f7-dd5c-490e-a34d-156b2488e86d")
+		(property "Reference" "D1"
+			(at 53.34 41.9099 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PESD5V0L1UL"
+			(at 53.34 44.4499 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-882"
+			(at 45.72 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0L1UL.pdf"
+			(at 55.88 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Low capacitance unidirectional ESD protection diode, 5V, SOD-882"
+			(at 58.42 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "63d48845-606c-41c2-bfce-61187df35ab6")
+		)
+		(pin "1"
+			(uuid "962ea191-0605-494c-bf27-98683622a955")
+		)
+		(instances
+			(project "esp32-wavplayer-final"
+				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -18240,7 +18343,7 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 124.46 128.27 180)
+		(at 123.19 128.27 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18250,7 +18353,7 @@
 		(dnp no)
 		(uuid "676f6048-03f2-4971-bffe-018cf6662684")
 		(property "Reference" "#PWR027"
-			(at 124.46 121.92 0)
+			(at 123.19 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18261,7 +18364,7 @@
 			)
 		)
 		(property "Value" "Earth"
-			(at 124.46 124.714 0)
+			(at 123.19 124.714 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18272,7 +18375,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 124.46 128.27 0)
+			(at 123.19 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18283,7 +18386,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 124.46 128.27 0)
+			(at 123.19 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18294,7 +18397,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"Earth\""
-			(at 124.46 128.27 0)
+			(at 123.19 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26165,87 +26268,6 @@
 			(project "esp32-wavplayer-final"
 				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
 					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:PESD5V0L1ULD")
-		(at 50.8 43.18 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f51560b4-5daa-460e-8a46-deff7bb32137")
-		(property "Reference" "D1"
-			(at 41.91 42.418 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PESD5V0L1ULD"
-			(at 41.402 45.212 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-882D"
-			(at 45.72 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "\"https://assets.nexperia.com/documents/data-sheet/PESD5V0L1ULD.pdf"
-			(at 55.88 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Low capacitance unidirectional ESD protection diode, 5V, SOD-882D"
-			(at 58.42 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f9894eae-e991-4184-85d5-45155aca22d2")
-		)
-		(pin "2"
-			(uuid "8cb8da01-0437-463a-895b-a33b291ef03d")
-		)
-		(instances
-			(project "esp32-wavplayer-final"
-				(path "/e8fbce24-19e4-4fd2-98dc-690d4768f544"
-					(reference "D1")
 					(unit 1)
 				)
 			)
