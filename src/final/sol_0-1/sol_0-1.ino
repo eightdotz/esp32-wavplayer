@@ -250,9 +250,14 @@ void end_audio() {
 Audio Operations
 */
 
+void print_song_info() {
+  printf("Name: %s\n%uHz\nBytes: %d\nChannels: %d\n", Song.title, Song.sample_rate, Song.byte_arrangement, Song.audio_channels);
+}
+
 bool open_audio(const char *path) {
   Song.file = SD.open(path);
   if (!Song.file) {
+    Serial.printf("Failed to open %s", path);
     return false;
   }
   uint8_t header[12];
@@ -260,12 +265,15 @@ bool open_audio(const char *path) {
   size_t bytes_read = Song.file.read(header, 12);
   
   if (bytes_read < 12) {
+    Serial.printf("Failed to read 12 bytes\n");
     return false; //invalid header, total file size < 12 bytes
   }
   if (memcmp(header, "RIFF", 4) != 0) {
+    Serial.printf("Invalid to chunkID\n");
     return false; //invalid ChunkID
   }
   if (memcmp(&header[8], "WAVE", 4) != 0) {
+    Serial.printf("Invalid to WaveID\n");
     return false; //invalid WaveID
   }
   bool found = false;
@@ -275,7 +283,8 @@ bool open_audio(const char *path) {
       bytes_read = Song.file.read(chunk_header, 8);
 
       if (bytes_read != 8) {
-          return false; //too small again
+        Serial.printf("Failed to read 8 bytes\n");
+        return false; //too small again
       }
 
       uint32_t chunk_size =
@@ -358,11 +367,16 @@ bool open_audio(const char *path) {
 }
 
 bool play(const char *path) {
+  Serial.printf("Stopping any current audio\n");
   end_audio();
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  Serial.printf("Opening file\n");
   if (!open_audio(path)) {
+    Serial.printf("Audio failed to open\n");
     return false;
   }
+  Serial.printf("Printing song info\n");
+  print_song_info();
   xSemaphoreGive(sd_mutex);
   Song.paused = false;
   Song.ended = false;
@@ -460,6 +474,11 @@ void display_menu() {
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
   }
+  if (on_screen_menu[0][0] != '\0') {
+    cursor_position = 0;
+    display.setCursor(0, cursor_position *  CHAR_H);
+    display.print(">");
+  }
   display.display();
 }
 
@@ -478,8 +497,23 @@ void add_entry(const char *name) {
 void list_directory() {
   memset(menu, 0, sizeof(menu));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
-  File directory = SD.open(User.working_directory);
-  Serial.printf("Listing %s\n", User.working_directory);
+  /*
+  Removing trailing slash because SD library treats '/directory/' 
+  as a file and '/directory' as a directory for some reason
+  */
+  char path[2048] = {0};
+  int pos;
+  for (pos = 0; User.working_directory[pos] != '\0'; pos++);
+  strcpy(path, User.working_directory);
+  if (pos > 1) {
+    pos--;
+    if (path[pos] == '/') {
+      path[pos] = '\0';
+    }
+  }
+  Serial.printf("Removed trailing slash %s\n", path);
+  File directory = SD.open(path);
+  Serial.printf("Listing %s\n", path);
   if (!directory.isDirectory()) {
     //wont open non-directory / files without extension
     if (directory) {
@@ -528,11 +562,6 @@ void update_working_directory(const char *name) {
     }
   }
   Serial.printf("Total slashes: %d\n", total_slashes);
-  /*if (!total_slashes && User.working_directory[0] != '/') {
-    Serial.printf("No slashes found, assuming root\n");
-    strcpy(User.working_directory, ROOT);
-    return;
-  }*/
   if (name[0] == '\0') {
     int slashes = 0;
     for (pos = 0; User.working_directory[pos] != '\0'; pos++) {
@@ -557,10 +586,12 @@ void update_working_directory(const char *name) {
   } else {
     Serial.printf("Extending working directory\n");
     for (pos = 0; User.working_directory[pos] != '\0'; pos++);
-    if (pos > 1){
-      User.working_directory[pos] = '/';
-      pos++;
-    }
+    /*if (pos > 1){
+      if (User.working_directory[pos] != '/') {
+        User.working_directory[pos] = '/';
+        pos++;
+      }
+    }*/
     Serial.printf("Size of WD %d\n", pos);
     
     for (i = 0; name[i] != '\0'; i++) {
@@ -569,6 +600,7 @@ void update_working_directory(const char *name) {
     Serial.printf("New slash position %d\n", pos + i + 1);
     User.working_directory[pos + i] = '/';
     User.working_directory[pos + i + 1] = '\0';
+    //User.working_directory[pos + i] = '\0';
     Serial.printf("Dir check: %s\n", User.working_directory);
 
   }
@@ -743,7 +775,7 @@ void update_config(const char *entry) {
 bool is_executable(const char *entry) {
   for (size_t i = 0; i < sizeof(Funcs) / sizeof(Funcs[0]); i++) {
     if (!strcmp(entry, Funcs[i].name)) {
-      Serial.printf("Entry is executable");
+      Serial.printf("Entry is executable\n");
       return true;
     }
   }
@@ -752,7 +784,12 @@ bool is_executable(const char *entry) {
 }
 
 void execute(const char *executable) {
-
+  for (size_t i = 0; i < sizeof(Funcs) / sizeof(Funcs[0]); i++) {
+    if (!strcmp(executable, Funcs[i].name)) {
+      Funcs[i].call();
+    }
+  }
+  Serial.printf("No executable found for %s, why?\n", executable);
 }
 
 void navigate(int input) {
@@ -808,7 +845,7 @@ void navigate(int input) {
     }
     if (is_executable(menu[cursor_position])) {
       Serial.printf("Executing: %s\n", menu[cursor_position]);
-      execute(menu[cursor_position]);
+      execute(menu[cursor_position]); //could call from is_executable but doing this for readability
     } else {
       Serial.printf("Moving forward before: %s\n", User.working_directory);
       update_working_directory(menu[cursor_position]);
