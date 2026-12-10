@@ -13,6 +13,14 @@ Menu tracking
 int cursor_position = 0;
 int cursor_offset = 0;
 int menu_size = 0;
+
+/*
+Cursor modes
+*/
+#define ARROW 0
+#define HIGHLIGHT 1
+#define BOUNCE 2
+
 /*
 Configuration
 */
@@ -40,13 +48,13 @@ Pin assignments to PCM5102A
 Analog read values for input. Sensitivity is +- current value
 */
 #define ANALOG_RESOLUTION 12
-#define UP 3600
+#define UP 3640
 #define DOWN 2700
 #define SELECT 3250
 #define BACK 4095
 #define WAKE GPIO_NUM_0
 #define BUTTONS 0 //analog 0
-#define SENSITIVITY 100
+#define SENSITIVITY 75
 #define BUTTON_TIME 150
 /*
 Pin assignments for SDCard connection and setup
@@ -91,6 +99,7 @@ struct ConfigInfo {
   char working_directory[1024] = "/";
   char playing[128] = {0};
   int brightness = 2;
+  int cursor_mode = HIGHLIGHT;
   volatile uint8_t volume = 50;
 };
 
@@ -143,6 +152,12 @@ void print(const char *text, int x = 0, int y = 0, int clr = 0) {
   display.setCursor(x * CHAR_W, y * CHAR_H);
   display.println(text);
   display.display();
+}
+
+int len(const char *string) {
+  int i;
+  for (i = 0; string[i] != '\0'; i++);
+  return i;
 }
 
 /*
@@ -443,6 +458,7 @@ void wait() {
 
 int get_input() {
   int value = analogRead(BUTTONS);
+  Serial.printf("ANALOG: %d\n", value);
   if (value > UP - SENSITIVITY && value < UP + SENSITIVITY) {
     return 1;
   } else if (value > DOWN - SENSITIVITY && value < DOWN + SENSITIVITY) {
@@ -506,7 +522,7 @@ Display
 */
 
 void transition_menu() {
-  int advance_interval = 12;
+  int advance_interval = 16;
   for (int i = 0; i <= SCREEN_WIDTH; i += advance_interval) {
     if (i > 0) {
       display.fillRect(i - advance_interval, 0, advance_interval, SCREEN_HEIGHT, BLACK);
@@ -533,7 +549,16 @@ void display_menu() {
   if (on_screen_menu[0][0] != '\0') {
     cursor_position = 0;
     display.setCursor(0, cursor_position *  CHAR_H);
-    display.print(">");
+    if (User.cursor_mode == ARROW) {
+      display.print(">");
+    } else if (User.cursor_mode == HIGHLIGHT) {
+      display.setTextColor(BLACK);
+      display.fillRect(0, cursor_position * CHAR_H, (len(on_screen_menu[cursor_position]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
+      display.printf("  %s", on_screen_menu[cursor_position]);
+      display.setTextColor(WHITE);
+    }
+
+    
   }
   display.display();
 }
@@ -773,6 +798,37 @@ void reset_menu() {
 Utility
 */
 
+void calibrate() {
+  print("Press the UP button", 0, 0, 1);
+  while (1) {
+    int up = analogRead(BUTTONS);
+    if (up > 50) { //filter possible noise
+      break;
+    }
+  }
+   print("Press the DOWN button", 0, 0, 1);
+  while (1) {
+    int down = analogRead(BUTTONS);
+    if (down > 50) { //filter possible noise
+      break;
+    }
+  }
+   print("Press the FORWARD button", 0, 0, 1);
+  while (1) {
+    int forw = analogRead(BUTTONS);
+    if (forw > 50) { //filter possible noise
+      break;
+    }
+  }
+   print("Press the BACKWARD button", 0, 0, 1);
+  while (1) {
+    int back = analogRead(BUTTONS);
+    if (back > 50) { //filter possible noise
+      break;
+    }
+  }
+}
+
 void verify_menu(){
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   File directory = SD.open("/");
@@ -891,23 +947,40 @@ void navigate(int input) {
     return;
   }
   display.setCursor(0, cursor_position *  CHAR_H);
-  display.setTextColor(0);
-  display.print(">");
-  display.setTextColor(1);
-  if (input == -1) {
-    if (cursor_position < menu_size - 1) {
-      if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
-        cursor_offset++;
-        display_menu();
-      } else {
-        cursor_offset = 0;
-        cursor_position++;
-      }
-      display.setCursor(0, cursor_position *  CHAR_H);
-      display.print(">");
-      display.display();
-      Serial.printf("Moving down: %d\n", cursor_position);
-    }
+  if (User.cursor_mode == ARROW) {
+    display.setTextColor(BLACK);
+    display.print(">");
+    display.setTextColor(WHITE);
+  } else if (User.cursor_mode == HIGHLIGHT) {
+    display.setTextColor(WHITE);
+    display.fillRect(0, cursor_position * CHAR_H, (len(on_screen_menu[cursor_position]) * CHAR_W) + (2 * CHAR_H), CHAR_H, BLACK);//+2 for spaces
+    display.setTextColor(WHITE);
+    display.printf("  %s", on_screen_menu[cursor_position]);
+  }
+  if (input == -1 && cursor_position > 0) {
+    cursor_position--;
+    Serial.printf("UP: %d\n", cursor_position);
+
+    /*if (cursor_position < menu_size - 1) {
+        if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
+          cursor_offset++;
+          display_menu();
+        } else {
+          cursor_offset = 0;
+          cursor_position++;
+        }
+        display.setCursor(0, cursor_position *  CHAR_H);
+        if (User.cursor_mode == ARROW) {
+          display.print(">");
+        } else if (User.cursor_mode == HIGHLIGHT) {
+          display.setTextColor(BLACK);
+          display.fillRect(0, cursor_position * CHAR_H, (len(on_screen_menu[cursor_position]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE); //+2 for spaces
+          display.printf("  %s", on_screen_menu[cursor_position]);
+          display.setTextColor(WHITE);
+        }
+        display.display();
+        Serial.printf("Moving down: %d\n", cursor_position);
+      }*/
   } else if (input == 1) {
     if (cursor_position - 1 > -1) {
       if (cursor_offset) {
@@ -917,9 +990,14 @@ void navigate(int input) {
         cursor_position--;
       }
       display.setCursor(0, cursor_position *  CHAR_H);
-      display.print(">");
-      display.display();
-      Serial.printf("Moving up: %d\n", cursor_position);
+      if (User.cursor_mode == ARROW) {
+        display.print(">");
+      } else if (User.cursor_mode == HIGHLIGHT) {
+        display.setTextColor(BLACK);
+        display.fillRect(0, cursor_position * CHAR_H, (len(on_screen_menu[cursor_position]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
+        display.printf("  %s", on_screen_menu[cursor_position]);
+        display.setTextColor(WHITE);
+      }
 
     }
   } else if (input == 2) {
@@ -1036,6 +1114,7 @@ void setup() {
     display.fillRect(0, SCREEN_HEIGHT / 2, i, 4, WHITE);
     display.display();
   }
+  //calibrate();
   verify_menu();
   start_sleep = millis();
   start_dsleep = millis();
