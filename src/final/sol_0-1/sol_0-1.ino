@@ -122,6 +122,8 @@ struct SongInfo {
   volatile bool idle = true; //task is not touching I2S
   volatile uint32_t position = 0;
   volatile uint32_t size = 0;
+  uint32_t byte_rate = 0;
+  uint32_t duration = 0;
   uint32_t end_of_file = 0;
   uint32_t start_position = 0;
   uint16_t audio_channels = 2;
@@ -144,65 +146,6 @@ void print(const char *text, int x = 0, int y = 0, int clr = 0) {
 }
 
 /*
-User functions
-*/
-/*
-Actions
-*/
-
-int draw_progress(int old_width) {
-  if (Song.size == 0) return old_width;
-  int width = ((uint64_t)Song.position * SCREEN_WIDTH) / Song.size;
-  if (width <= old_width) {
-    return old_width;
-  }
-  display.fillRect(0, SCREEN_HEIGHT - 4, SCREEN_WIDTH, 4, BLACK);
-  display.fillRect(0, SCREEN_HEIGHT - 4, width, 4, WHITE);
-  display.display();
-  return width;
-}
-
-void draw_pause() {
-  const int bar_w = 8;
-  const int bar_h = SCREEN_HEIGHT / 3;
-  const int x = SCREEN_WIDTH / 2;
-  const int y = (SCREEN_HEIGHT - bar_h) / 2;
-  const int gap = 4;
-
-  int x1 = x - bar_w - (gap / 2);
-  int x2 = x + (gap / 2);
-
-  uint16_t color = Song.paused ? WHITE : BLACK;
-
-  display.fillRect(x1, y, bar_w, bar_h, color);
-  display.fillRect(x2, y, bar_w, bar_h, color);
-  display.display();
-}
-
-void currently_playing() {
-  if (!Song.active) {
-    print("Nothing playing", 0, 0, 1);
-    display.display();
-    wait();
-    start_sleep = millis();
-    return;
-  }
-
-  print(Song.title, 0, 0, 1);
-  display.display();
-  if (Song.paused) {
-    draw_pause();
-  }
-  int current_width = 0;
-    
-  current_width = draw_progress(current_width);
-  delay(5);
-  start_dsleep = millis();
-  start_sleep = millis();
-}
-
-
-/*
 Audio Engine
 */
 
@@ -213,6 +156,7 @@ void audio_task(void *) {
       vTaskDelay(pdMS_TO_TICKS(10));
       continue;
     }
+    Serial.printf("AUDIOTASK: Song active 1\n");
     Song.idle = false;
     size_t bytes_read = 0;
     size_t push_i2s = 0;
@@ -220,8 +164,12 @@ void audio_task(void *) {
     xSemaphoreTake(sd_mutex, portMAX_DELAY);
     if (!Song.active || !Song.file) {
       stopped = true;
+      Serial.printf("AUDIOTASK: Stopped\n");
     } else {
+      Serial.printf("AUDIOTASK: Song active 2\n");
       uint32_t pos = Song.position;
+      Serial.printf("AUDIOTASK: Positon at %u\n", pos);
+
       if (pos < Song.end_of_file) {
         uint32_t bytes_remaining = Song.end_of_file - pos;
         if (Song.audio_channels == 1) {
@@ -267,6 +215,8 @@ void audio_task(void *) {
       continue;
     }
     if (push_i2s == 0) {
+      Serial.printf("AUDIOTASK: No data for I2S, ending song\n");
+
       Song.ended = true;
       Song.active = false;
       continue;
@@ -438,6 +388,7 @@ bool open_audio(const char *path) {
     }
     if (memcmp(data, "data", 4) == 0) {
       Song.start_position = Song.file.position();
+      Song.end_of_file = Song.start_position + chunk_size;
       break;
     }
     uint32_t skip_size = chunk_size;
@@ -449,11 +400,15 @@ bool open_audio(const char *path) {
     }
     Song.file.seek(Song.file.position() + skip_size);
   }
-  Song.size = Song.file.size();
+  Song.file.seek(Song.start_position);
+  Song.position = Song.start_position; //Redundant
+  Song.byte_rate = Song.sample_rate * Song.audio_channels *(Song.byte_arrangement / 8);
+  Song.duration = Song.size / Song.byte_rate;
 
   info = AudioInfo(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
   return true;
 }
+
 
 bool play(const char *path) {
   Serial.printf("Stopping any current audio\n");
@@ -466,10 +421,10 @@ bool play(const char *path) {
   }
   Serial.printf("Printing song info\n");
   print_song_info();
-  xSemaphoreGive(sd_mutex);
+  Song.active = true;
   Song.paused = false;
   Song.ended = false;
-  Song.active = true;
+  xSemaphoreGive(sd_mutex);
   currently_playing();
   return true;
 }
@@ -550,9 +505,22 @@ void sleepy(int full_sleep) {
 Display
 */
 
+void transition_menu() {
+  int advance_interval = 12;
+  for (int i = 0; i <= SCREEN_WIDTH; i += advance_interval) {
+    if (i > 0) {
+      display.fillRect(i - advance_interval, 0, advance_interval, SCREEN_HEIGHT, BLACK);
+    }
+    display.fillRect(i, 0, 1, SCREEN_HEIGHT, WHITE);
+    display.display();
+  }
+  display.clearDisplay();
+
+}
+
 void display_menu() {
   memset(on_screen_menu, 0, sizeof(on_screen_menu));
-  display.clearDisplay();
+  transition_menu();
   int lines = SCREEN_HEIGHT / CHAR_H;
   for (int i = 0 + cursor_offset; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
     strcpy(on_screen_menu[i], menu[i + cursor_offset]);
@@ -722,6 +690,85 @@ void touch(const char *path, const char *label) {
   delay(200);
 }
 
+
+/*
+User functions
+*/
+
+void debug_song() {
+  Serial.printf("Paused %d; Active %d; Ended %d; Idle %d; Size %u;", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
+}
+
+void pause_song() {
+  Song.paused = !Song.paused;
+}
+
+void currently_playing() {
+  if (!Song.active) {
+    print("Nothing playing", 0, 0, 1);
+    display.display();
+    wait();
+    start_sleep = millis();
+    return;
+  }
+
+  print(Song.title, 0, 0, 1);
+  print("Status: Playing", 0, 1, 0);
+  if (Song.paused) {
+    print(Song.title, 0, 0, 1);
+    print("Status: Paused", 0, 1, 0);
+  }
+  debug_song();
+  while (Song.active) {
+    int val = input();
+    if (val == 2) {
+      return;
+    }
+    uint32_t current_duration = Song.position / Song.byte_rate;
+    display.setCursor(0, 2 *  CHAR_H);
+    display.printf("%u", current_duration);
+    display.display();
+  }
+  Serial.printf("Song finished\n");
+}
+
+void reset_menu() {
+  Serial.printf("Resetting menus\n");
+  print("Resetting menu", 0, 0, 1);
+  print("please make sure you", 0, 1, 0);
+  print("have formatted this", 0, 2, 0);
+  print("card in FAT32", 0, 3, 0);
+  print("Otherwise, poweroff", 0, 4, 0);
+  print("Press to cont.", 0, 6, 0);
+  display.display();
+  delay(200);
+  wait();
+  static const char *dirs[] = {
+    "/Play", "/Settings", "/Play/Library"
+  };
+  char path[2048];
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
+    snprintf(path, sizeof(path), "%s", dirs[i]);
+    make_folder(path, dirs[i]);
+ }
+  xSemaphoreGive(sd_mutex);
+
+   static const char *files[] = {
+    "/Play/Shuffle", "/Settings/Reset Menu"
+  };
+  memset(path, 0, sizeof(path));
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+    snprintf(path, sizeof(path), "%s", files[i]);
+    touch(path, files[i]);
+ }
+  xSemaphoreGive(sd_mutex);
+  write_config();
+
+}
+
+
 /*
 Utility
 */
@@ -786,42 +833,6 @@ bool read_config() {
   config_file.close();
   xSemaphoreGive(sd_mutex);
   return true;
-}
-
-void reset_menu() {
-  Serial.printf("Resetting menus\n");
-  print("Resetting menu", 0, 0, 1);
-  print("please make sure you", 0, 1, 0);
-  print("have formatted this", 0, 2, 0);
-  print("card in FAT32", 0, 3, 0);
-  print("Otherwise, poweroff", 0, 4, 0);
-  print("Press to cont.", 0, 6, 0);
-  display.display();
-  delay(200);
-  wait();
-  static const char *dirs[] = {
-    "/Play", "/Settings", "/Play/Library"
-  };
-  char path[2048];
-  xSemaphoreTake(sd_mutex, portMAX_DELAY);
-  for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
-    snprintf(path, sizeof(path), "%s", dirs[i]);
-    make_folder(path, dirs[i]);
- }
-  xSemaphoreGive(sd_mutex);
-
-   static const char *files[] = {
-    "/Play/Shuffle", "/Settings/Reset Menu"
-  };
-  memset(path, 0, sizeof(path));
-  xSemaphoreTake(sd_mutex, portMAX_DELAY);
-  for (size_t i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
-    snprintf(path, sizeof(path), "%s", files[i]);
-    touch(path, files[i]);
- }
-  xSemaphoreGive(sd_mutex);
-  write_config();
-
 }
 
 void update_config(const char *entry) {
@@ -935,6 +946,18 @@ void navigate(int input) {
       list_directory();
     }
     display_menu();
+  }
+}
+
+int input() {
+  if (millis() - start >= BUTTON_TIME) {
+    start = millis();
+    int inp = get_input();
+    if (inp == 2) {
+      list_directory();
+      display_menu();
+    }
+    return inp;
   }
 }
 
