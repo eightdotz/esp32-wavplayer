@@ -48,14 +48,14 @@ Pin assignments to PCM5102A
 Analog read values for input. Sensitivity is +- current value
 */
 #define ANALOG_RESOLUTION 12
-#define UP 3640
+#define UP 3550
 #define DOWN 2700
-#define SELECT 3250
+#define SELECT 3100
 #define BACK 4095
 #define WAKE GPIO_NUM_0
 #define BUTTONS 0 //analog 0
-#define SENSITIVITY 75
-#define BUTTON_TIME 150
+#define SENSITIVITY 150
+#define BUTTON_TIME 100
 /*
 Pin assignments for SDCard connection and setup
 Semaphore is used for SD usage during song playing
@@ -82,7 +82,7 @@ Maximum amount of songs and their character length to be loaded at once
 */
 
 #define LIST_HEIGHT 512
-#define LIST_LENGTH 128
+#define LIST_LENGTH 32
 char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
 /*
@@ -99,7 +99,7 @@ struct ConfigInfo {
   char working_directory[1024] = "/";
   char playing[128] = {0};
   int brightness = 2;
-  int cursor_mode = HIGHLIGHT;
+  int cursor_mode = ARROW;
   volatile uint8_t volume = 50;
 };
 
@@ -171,7 +171,7 @@ void audio_task(void *) {
       vTaskDelay(pdMS_TO_TICKS(10));
       continue;
     }
-    Serial.printf("AUDIOTASK: Song active 1\n");
+    printf("AUDIOTASK: Song active 1\n");
     Song.idle = false;
     size_t bytes_read = 0;
     size_t push_i2s = 0;
@@ -179,11 +179,11 @@ void audio_task(void *) {
     xSemaphoreTake(sd_mutex, portMAX_DELAY);
     if (!Song.active || !Song.file) {
       stopped = true;
-      Serial.printf("AUDIOTASK: Stopped\n");
+      printf("AUDIOTASK: Stopped\n");
     } else {
-      Serial.printf("AUDIOTASK: Song active 2\n");
+      printf("AUDIOTASK: Song active 2\n");
       uint32_t pos = Song.position;
-      Serial.printf("AUDIOTASK: Positon at %u\n", pos);
+      printf("AUDIOTASK: Positon at %u\n", pos);
 
       if (pos < Song.end_of_file) {
         uint32_t bytes_remaining = Song.end_of_file - pos;
@@ -230,7 +230,7 @@ void audio_task(void *) {
       continue;
     }
     if (push_i2s == 0) {
-      Serial.printf("AUDIOTASK: No data for I2S, ending song\n");
+      printf("AUDIOTASK: No data for I2S, ending song\n");
 
       Song.ended = true;
       Song.active = false;
@@ -308,7 +308,7 @@ void set_title(const char *title) {
 bool open_audio(const char *path) {
   Song.file = SD.open(path);
   if (!Song.file) {
-    Serial.printf("Failed to open %s", path);
+    printf("Failed to open %s", path);
     return false;
   }
   set_title(path);
@@ -317,15 +317,15 @@ bool open_audio(const char *path) {
   size_t bytes_read = Song.file.read(header, 12);
   
   if (bytes_read < 12) {
-    Serial.printf("Failed to read 12 bytes\n");
+    printf("Failed to read 12 bytes\n");
     return false; //invalid header, total file size < 12 bytes
   }
   if (memcmp(header, "RIFF", 4) != 0) {
-    Serial.printf("Invalid to chunkID\n");
+    printf("Invalid to chunkID\n");
     return false; //invalid ChunkID
   }
   if (memcmp(&header[8], "WAVE", 4) != 0) {
-    Serial.printf("Invalid to WaveID\n");
+    printf("Invalid to WaveID\n");
     return false; //invalid WaveID
   }
   bool found = false;
@@ -335,7 +335,7 @@ bool open_audio(const char *path) {
       bytes_read = Song.file.read(chunk_header, 8);
 
       if (bytes_read != 8) {
-        Serial.printf("Failed to read 8 bytes\n");
+        printf("Failed to read 8 bytes\n");
         return false; //too small again
       }
 
@@ -426,15 +426,15 @@ bool open_audio(const char *path) {
 
 
 bool play(const char *path) {
-  Serial.printf("Stopping any current audio\n");
+  printf("Stopping any current audio\n");
   end_audio();
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
-  Serial.printf("Opening file\n");
+  printf("Opening file\n");
   if (!open_audio(path)) {
-    Serial.printf("Audio failed to open\n");
+    printf("Audio failed to open\n");
     return false;
   }
-  Serial.printf("Printing song info\n");
+  printf("Printing song info\n");
   print_song_info();
   Song.active = true;
   Song.paused = false;
@@ -458,7 +458,7 @@ void wait() {
 
 int get_input() {
   int value = analogRead(BUTTONS);
-  Serial.printf("ANALOG: %d\n", value);
+  printf("ANALOG: %d\n", value);
   if (value > UP - SENSITIVITY && value < UP + SENSITIVITY) {
     return 1;
   } else if (value > DOWN - SENSITIVITY && value < DOWN + SENSITIVITY) {
@@ -542,7 +542,7 @@ void display_menu() {
     strcpy(on_screen_menu[i], menu[i + cursor_offset]);
   }
   for (int i = 0 + cursor_offset; i < lines; i++) {
-    Serial.printf("%d. %s\n", i ,on_screen_menu[i]);
+    printf("%d. %s\n", i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
   }
@@ -571,7 +571,7 @@ Filesystem
 void add_entry(const char *name) {
   int line;
   for (line = 0; menu[line][0] != '\0'; line++);
-  Serial.printf("Adding entry: %s\n", name);
+  printf("Adding entry: %s\n", name);
   strcpy(menu[line], name);
 }
 
@@ -582,7 +582,7 @@ void list_directory() {
   Removing trailing slash because SD library treats '/directory/' 
   as a file and '/directory' as a directory for some reason
   */
-  char path[2048] = {0};
+  char path[1024] = {0};
   int pos;
   for (pos = 0; User.working_directory[pos] != '\0'; pos++);
   strcpy(path, User.working_directory);
@@ -592,16 +592,16 @@ void list_directory() {
       path[pos] = '\0';
     }
   }
-  Serial.printf("Removed trailing slash %s\n", path);
+  printf("Removed trailing slash %s\n", path);
   File directory = SD.open(path);
-  Serial.printf("Listing %s\n", path);
+  printf("Listing %s\n", path);
   if (!directory.isDirectory()) {
     //wont open non-directory / files without extension
     if (directory) {
-      Serial.printf("Not a directory, movement DENIED!\n");
+      printf("Not a directory, movement DENIED!\n");
       directory.close();
     }
-    Serial.printf("File object does not exist and is not a directory\n");
+    printf("File object does not exist and is not a directory\n");
     xSemaphoreGive(sd_mutex);
     update_working_directory("");
     list_directory();
@@ -610,6 +610,11 @@ void list_directory() {
   menu_size = 0;
   File file = directory.openNextFile();
   while (file) {
+    if (strstr(file.name(), ".conf")) {
+      file.close();
+      file = directory.openNextFile();
+      continue;
+    }
     char name[128];
     strcpy(name, file.name());
     file.close();
@@ -619,7 +624,7 @@ void list_directory() {
   }
   directory.close();
   if (menu[0][0] == '\0') {
-    Serial.printf("Menu not populated\n");
+    printf("Menu not populated\n");
     print("Directory is empty", 0, 0, 1);
     wait();
     xSemaphoreGive(sd_mutex);
@@ -631,7 +636,7 @@ void list_directory() {
 }
 
 void update_working_directory(const char *name) {
-  Serial.printf("Updating working directory with %s\n", name);
+  printf("Updating working directory with %s\n", name);
   char directory[128] = {0};
   int i = 0;
   int pos;
@@ -642,30 +647,30 @@ void update_working_directory(const char *name) {
       total_slashes++;
     }
   }
-  Serial.printf("Total slashes: %d\n", total_slashes);
+  printf("Total slashes: %d\n", total_slashes);
   if (name[0] == '\0') {
     int slashes = 0;
     for (pos = 0; User.working_directory[pos] != '\0'; pos++) {
       directory[pos] = User.working_directory[pos];
-      Serial.printf("BACKWARDS: %c\n", directory[pos]);
+      printf("BACKWARDS: %c\n", directory[pos]);
       if (directory[pos] == '/') {
         slashes++;
-        Serial.printf("Found slash!\n", directory[pos]);
+        printf("Found slash!\n", directory[pos]);
         if (slashes == total_slashes - 1) {
           break;
         }
       }
     }
-    Serial.printf("size of wd %d\n", pos);
+    printf("size of wd %d\n", pos);
 
     if (pos > 1) {
       directory[pos] = '/';
     }
     directory[pos + 1] = '\0';
-    Serial.printf("Counted slashes: %d\nPost count: %s\n", slashes, directory);
+    printf("Counted slashes: %d\nPost count: %s\n", slashes, directory);
     strcpy(User.working_directory, directory);
   } else {
-    Serial.printf("Extending working directory\n");
+    printf("Extending working directory\n");
     for (pos = 0; User.working_directory[pos] != '\0'; pos++);
     /*if (pos > 1){
       if (User.working_directory[pos] != '/') {
@@ -673,23 +678,23 @@ void update_working_directory(const char *name) {
         pos++;
       }
     }*/
-    Serial.printf("Size of WD %d\n", pos);
+    printf("Size of WD %d\n", pos);
     
     for (i = 0; name[i] != '\0'; i++) {
       User.working_directory[pos + i] = name[i];
     }
-    Serial.printf("New slash position %d\n", pos + i + 1);
+    printf("New slash position %d\n", pos + i + 1);
     User.working_directory[pos + i] = '/';
     User.working_directory[pos + i + 1] = '\0';
     //User.working_directory[pos + i] = '\0';
-    Serial.printf("Dir check: %s\n", User.working_directory);
+    printf("Dir check: %s\n", User.working_directory);
 
   }
 }
 
 void make_folder(const char *path, const char *label) {
   display.clearDisplay();
-  Serial.printf("Making dir at %s\n", path);
+  printf("Making dir at %s\n", path);
   if (SD.mkdir(path)) {
     print("Created:", 0, 0, 0);
   } else {
@@ -702,7 +707,7 @@ void make_folder(const char *path, const char *label) {
 
 void touch(const char *path, const char *label) {
   display.clearDisplay();
-  Serial.printf("Making file at %s\n", path);
+  printf("Making file at %s\n", path);
   File file = SD.open(path, "w");
   if (!file) {
     print("Failed creating:", 0, 0, 1);
@@ -721,7 +726,7 @@ User functions
 */
 
 void debug_song() {
-  Serial.printf("Paused %d; Active %d; Ended %d; Idle %d; Size %u;", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
+  printf("Paused %d; Active %d; Ended %d; Idle %d; Size %u;", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
 }
 
 void pause_song() {
@@ -754,11 +759,11 @@ void currently_playing() {
     display.printf("%u", current_duration);
     display.display();
   }
-  Serial.printf("Song finished\n");
+  printf("Song finished\n");
 }
 
 void reset_menu() {
-  Serial.printf("Resetting menus\n");
+  printf("Resetting menus\n");
   print("Resetting menu", 0, 0, 1);
   print("please make sure you", 0, 1, 0);
   print("have formatted this", 0, 2, 0);
@@ -771,7 +776,7 @@ void reset_menu() {
   static const char *dirs[] = {
     "/Play", "/Settings", "/Play/Library"
   };
-  char path[2048];
+  char path[128];
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   for (size_t i = 0; i < sizeof(dirs) / sizeof(dirs[0]); i++) {
     snprintf(path, sizeof(path), "%s", dirs[i]);
@@ -832,7 +837,7 @@ void calibrate() {
 void verify_menu(){
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   File directory = SD.open("/");
-  Serial.printf("Checking /\n");
+  printf("Checking /\n");
   File file = directory.openNextFile();
   int verified = 0;
   while (file) {
@@ -844,7 +849,7 @@ void verify_menu(){
   directory.close();
   xSemaphoreGive(sd_mutex);
   if (!verified) {
-    Serial.printf("Did not find menu entries\n");
+    printf("Did not find menu entries\n");
     print("Cannot find", 0, 0, 1);
     print("Menu entries", 0, 1, 0);
     print("Resetting...", 0, 2, 0);
@@ -861,7 +866,7 @@ struct Execute Funcs[] = {
 void write_config() {
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   File config_file = SD.open(CONFIG, "w");
-  char value_to_write[1024];
+  char value_to_write[128];
   sprintf(value_to_write, "Brightness: %d\n", User.brightness);
   config_file.println(value_to_write);
   sprintf(value_to_write, "Volume: %d\n", User.volume);
@@ -892,8 +897,8 @@ bool read_config() {
 }
 
 void update_config(const char *entry) {
-  char name[128];
-  char value[128];
+  char name[64];
+  char value[64];
   int i = 0;
   for (i; entry[i] != ':'; i++) {
     name[i] = entry[i];
@@ -908,15 +913,15 @@ void update_config(const char *entry) {
   }
   //split name and value for comparison and conversion, idk why i used I and J here
   value[j] = '\0';
-  Serial.printf("Value isolated from config: %s\n", value);
+  printf("Value isolated from config: %s\n", value);
   int config_value;
   if (!strcmp(name, "Volume")) {
     config_value = atoi(value);
-    Serial.printf("Assigning value to Volume\n");
+    printf("Assigning value to Volume\n");
     User.volume = config_value;
   } else if (!strcmp(name, "Brightness")) {
     config_value = atoi(value);
-    Serial.printf("Assigning value to Brightness\n");
+    printf("Assigning value to Brightness\n");
     User.brightness = config_value;
   }
 }
@@ -924,11 +929,11 @@ void update_config(const char *entry) {
 bool is_executable(const char *entry) {
   for (size_t i = 0; i < sizeof(Funcs) / sizeof(Funcs[0]); i++) {
     if (!strcmp(entry, Funcs[i].name)) {
-      Serial.printf("Entry is executable\n");
+      printf("Entry is executable\n");
       return true;
     }
   }
-  Serial.printf("Entry is NOT executable\n");
+  printf("Entry is NOT executable\n");
   return false;
 }
 
@@ -938,10 +943,11 @@ void execute(const char *executable) {
       Funcs[i].call();
     }
   }
-  Serial.printf("No executable found for %s, why?\n", executable);
+  printf("No executable found for %s, why?\n", executable);
 }
 
 void navigate(int input) {
+  //printf("INPUT: %d",input);
   //up 1, down -1, enter 3, back 2
   if (!input) {
     return;
@@ -957,11 +963,8 @@ void navigate(int input) {
     display.setTextColor(WHITE);
     display.printf("  %s", on_screen_menu[cursor_position]);
   }
-  if (input == -1 && cursor_position > 0) {
-    cursor_position--;
-    Serial.printf("UP: %d\n", cursor_position);
-
-    /*if (cursor_position < menu_size - 1) {
+  if (input == -1) {
+    if (cursor_position < menu_size - 1) {
         if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
           cursor_offset++;
           display_menu();
@@ -979,13 +982,13 @@ void navigate(int input) {
           display.setTextColor(WHITE);
         }
         display.display();
-        Serial.printf("Moving down: %d\n", cursor_position);
-      }*/
+        printf("Moving down: %d\n", cursor_position);
+      }
   } else if (input == 1) {
+    printf("Pos %d\n", cursor_position);
     if (cursor_position - 1 > -1) {
       if (cursor_offset) {
         cursor_offset--;
-
       } else {
         cursor_position--;
       }
@@ -998,29 +1001,29 @@ void navigate(int input) {
         display.printf("  %s", on_screen_menu[cursor_position]);
         display.setTextColor(WHITE);
       }
-
+      display.display();
     }
   } else if (input == 2) {
-    Serial.printf("Moving backward before: %s\n", User.working_directory);
+    printf("Moving backward before: %s\n", User.working_directory);
     update_working_directory("");
-    Serial.printf("Moving backward after: %s\n", User.working_directory);
+    printf("Moving backward after: %s\n", User.working_directory);
     list_directory();
     display_menu();
   } else if (input == 3) {
     if (strstr(menu[cursor_position], ".wav")) {
-      char file_path[2048];
+      char file_path[1024];
       sprintf(file_path, "%s%s", User.working_directory, menu[cursor_position]);
-      Serial.printf("Playing %s\n", file_path);
+      printf("Playing %s\n", file_path);
       play(file_path);
       return;
     }
     if (is_executable(menu[cursor_position])) {
-      Serial.printf("Executing: %s\n", menu[cursor_position]);
+      printf("Executing: %s\n", menu[cursor_position]);
       execute(menu[cursor_position]); //could call from is_executable but doing this for readability
     } else {
-      Serial.printf("Moving forward before: %s\n", User.working_directory);
+      printf("Moving forward before: %s\n", User.working_directory);
       update_working_directory(menu[cursor_position]);
-      Serial.printf("Moving forward after: %s\n", User.working_directory);
+      printf("Moving forward after: %s\n", User.working_directory);
       list_directory();
     }
     display_menu();
@@ -1051,7 +1054,6 @@ void setup() {
   config.pin_data = I2S_DATA_IO;
   config.buffer_count = 8;
   config.buffer_size = 1024;
-  Serial.println("I2S");
   i2s.begin(config);
   Song.sample_rate = info.sample_rate;
 
@@ -1129,8 +1131,8 @@ void loop() {
   if (millis() - start >= BUTTON_TIME) {
     start = millis();
     int inp = get_input();
-    char val[3];
-    sprintf(val, "%d", inp);
+    //char val[3];
+    //sprintf(val, "%d", inp);
     navigate(inp);
   }
   if (millis() - start_sleep >= SLEEP_INT) {
