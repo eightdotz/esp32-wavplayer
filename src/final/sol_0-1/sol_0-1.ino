@@ -9,7 +9,7 @@
 /*
 Menu tracking
 */
-
+bool input_paused = false;
 int cursor_position = 0;
 int cursor_offset = 0;
 int menu_size = 0;
@@ -725,6 +725,94 @@ void touch(const char *path, const char *label) {
 User functions
 */
 
+void create_playlist() {
+  int name_pos = 0;
+  char name[22] = {0};
+
+  static const char alphabet[] = {
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '\0'
+  };
+  int pos = 0;
+  print("Up select, Down cont.", 0, 0, 1);
+  print("Limited to 21 char.", 0, 1 ,0);
+  display.setCursor((SCREEN_WIDTH / 2), 7 * CHAR_H);
+  display.printf("%c", alphabet[pos]);
+  if (pos > 0) {
+    display.setCursor((SCREEN_WIDTH / 2) - 2 * CHAR_W, 7 * CHAR_H);
+    display.printf("%c", alphabet[pos - 1]);
+  }
+  if (alphabet[pos + 1] != '\0') {
+    display.setCursor((SCREEN_WIDTH / 2) + 2 * CHAR_W, 7 * CHAR_H);
+    display.printf("%c", alphabet[pos + 1]);
+  }
+  input_paused = true;
+  while (1) {
+    int inp = input();
+    if (!inp) {
+      continue;
+    }
+
+    display.setTextColor(BLACK);
+    display.setCursor((SCREEN_WIDTH / 2), 7 * CHAR_H);
+    display.printf("%c", alphabet[pos]);
+    if (alphabet[pos + 1] != '\0') {
+      display.setCursor((SCREEN_WIDTH / 2) + 2 * CHAR_W, 7 * CHAR_H);
+      display.printf("%c", alphabet[pos + 1]);
+    }    
+    if (pos > 0) {
+      display.setCursor((SCREEN_WIDTH / 2) - 2 * CHAR_W, 7 * CHAR_H);
+      display.printf("%c", alphabet[pos - 1]);
+    }
+    display.setTextColor(WHITE);
+
+    if (inp == 3) {
+      if (alphabet[pos + 1] !='\0') {
+        pos++;
+      }
+    } else if (inp == 2) {
+      if (pos > 0) {
+        pos--;
+      }
+    } else if (inp == 1) {
+      if (name_pos >= 21) {
+        continue;
+      }
+      display.setCursor(0, 5 * CHAR_H);
+      if (name[0]) {
+        display.setTextColor(BLACK);
+        display.println(name);
+      }
+      name[name_pos++] = alphabet[pos];
+      name[name_pos] = '\0';
+      display.setTextColor(WHITE);
+      display.println(name);
+    } else if (inp == -1) {
+      char path[128] = {0};
+      name[name_pos] = '\0';
+      sprintf(path, "/Play/Playlist/%s", name);
+      File playlist = SD.open(path, "w");
+      playlist.printf("");
+      playlist.close();
+    }
+    if (pos > 0) {
+      display.setCursor((SCREEN_WIDTH / 2) - 2 * CHAR_W, 7 * CHAR_H);
+      display.printf("%c", alphabet[pos - 1]);
+    }
+    if (alphabet[pos + 1] != '\0') {
+      display.setCursor((SCREEN_WIDTH / 2) + 2 * CHAR_W, 7 * CHAR_H);
+      display.printf("%c", alphabet[pos + 1]);
+    }
+    display.setCursor((SCREEN_WIDTH / 2), 7 * CHAR_H);
+    display.printf("%c", alphabet[pos]);
+    display.display();
+  }
+}
+
+void add_to_playlist() {
+
+}
+
 void debug_song() {
   printf("Paused %d; Active %d; Ended %d; Idle %d; Size %u;", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
 }
@@ -774,7 +862,7 @@ void reset_menu() {
   delay(200);
   wait();
   static const char *dirs[] = {
-    "/Play", "/Settings", "/Play/Library"
+    "/Play", "/Settings", "/Play/Library", "/Play/Playlist"
   };
   char path[128];
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -785,7 +873,7 @@ void reset_menu() {
   xSemaphoreGive(sd_mutex);
 
    static const char *files[] = {
-    "/Play/Shuffle", "/Settings/Reset Menu"
+    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/"
   };
   memset(path, 0, sizeof(path));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -804,31 +892,32 @@ Utility
 */
 
 void calibrate() {
+  
   print("Press the UP button", 0, 0, 1);
   while (1) {
     int up = analogRead(BUTTONS);
-    if (up > 50) { //filter possible noise
+    if (up > 500) { //filter possible noise
       break;
     }
   }
    print("Press the DOWN button", 0, 0, 1);
   while (1) {
     int down = analogRead(BUTTONS);
-    if (down > 50) { //filter possible noise
+    if (down > 500) { //filter possible noise
       break;
     }
   }
    print("Press the FORWARD button", 0, 0, 1);
   while (1) {
     int forw = analogRead(BUTTONS);
-    if (forw > 50) { //filter possible noise
+    if (forw > 500) { //filter possible noise
       break;
     }
   }
    print("Press the BACKWARD button", 0, 0, 1);
   while (1) {
     int back = analogRead(BUTTONS);
-    if (back > 50) { //filter possible noise
+    if (back > 500) { //filter possible noise
       break;
     }
   }
@@ -861,6 +950,7 @@ void verify_menu(){
 
 struct Execute Funcs[] = {
   {"Reset Menu", reset_menu},
+  {"Playing", currently_playing}
 };
 
 void write_config() {
@@ -1034,10 +1124,7 @@ int input() {
   if (millis() - start >= BUTTON_TIME) {
     start = millis();
     int inp = get_input();
-    if (inp == 2) {
-      list_directory();
-      display_menu();
-    }
+    printf("Input: %d\n", inp);
     return inp;
   }
 }
@@ -1085,7 +1172,6 @@ void setup() {
     display.clearDisplay();
     // get current directories for navigation
   }
-
   sd_mutex = xSemaphoreCreateMutex();
   xTaskCreate(audio_task, "audio", 6144, nullptr, 5, nullptr);
 
@@ -1117,18 +1203,20 @@ void setup() {
     display.display();
   }
   //calibrate();
+
   verify_menu();
   start_sleep = millis();
   start_dsleep = millis();
   start = millis();
   update_working_directory("");
   list_directory();
+  create_playlist();
   display_menu();
 
 }
 
 void loop() {
-  if (millis() - start >= BUTTON_TIME) {
+  if (millis() - start >= BUTTON_TIME && !input_paused) {
     start = millis();
     int inp = get_input();
     //char val[3];
