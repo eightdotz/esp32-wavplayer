@@ -82,7 +82,7 @@ Maximum amount of songs and their character length to be loaded at once
 */
 
 #define LIST_HEIGHT 512
-#define LIST_LENGTH 32
+#define LIST_LENGTH 96
 char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
 /*
@@ -158,6 +158,10 @@ int len(const char *string) {
   int i;
   for (i = 0; string[i] != '\0'; i++);
   return i;
+}
+
+void toggle_input() {
+  input_paused = !input_paused;
 }
 
 /*
@@ -568,6 +572,52 @@ void display_menu() {
 Filesystem
 */
 
+void make_menu(const char *path, char new_menu[][]) {
+  memset(new_menu, 0, sizeof(new_menu));
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  /*
+  Removing trailing slash because SD library treats '/directory/' 
+  as a file and '/directory' as a directory for some reason
+  */
+  char path[1024] = {0};
+  File directory = SD.open(path);
+  printf("Making menu: Listing %s\n", path);
+  if (!directory.isDirectory()) {
+    //wont open non-directory / files without extension
+    if (directory) {
+      printf("Making menu: Not a directory, movement DENIED!\n");
+      directory.close();
+    }
+    printf("Making menu: File object does not exist and is not a directory\n");
+    xSemaphoreGive(sd_mutex);
+    return;
+  }
+
+  int pos = 0;
+
+  File file = directory.openNextFile();
+  while (file) {
+    if (strstr(file.name(), ".conf")) {
+      file.close();
+      file = directory.openNextFile();
+      continue;
+    }
+    strcpy(new_menu[pos], file.name());
+    file.close();
+    pos++;
+    file = directory.openNextFile();
+  }
+  directory.close();
+  if (new_menu[0][0] == '\0') {
+    printf("Make Menu: Menu not populated\n");
+    print("Directory is empty", 0, 0, 1);
+    wait();
+    xSemaphoreGive(sd_mutex);
+    return;
+  }
+  xSemaphoreGive(sd_mutex);
+}
+
 void add_entry(const char *name) {
   int line;
   for (line = 0; menu[line][0] != '\0'; line++);
@@ -731,11 +781,14 @@ void create_playlist() {
 
   static const char alphabet[] = {
     'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
-    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '\0'
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', '<', '\0'
   };
   int pos = 0;
-  print("Up select, Down cont.", 0, 0, 1);
-  print("Limited to 21 char.", 0, 1 ,0);
+  print("Create a new playlist", 0, 0, 1);
+  print("Up select, Down cont.", 0, 2, 0);
+  print("Limited to 21 char.", 0, 3 ,0);
+  print("(Enter none to ret.)", 0, 4 ,0);
+  print("Input name:", 0, 5, 0);
   display.setCursor((SCREEN_WIDTH / 2), 7 * CHAR_H);
   display.printf("%c", alphabet[pos]);
   if (pos > 0) {
@@ -746,7 +799,8 @@ void create_playlist() {
     display.setCursor((SCREEN_WIDTH / 2) + 2 * CHAR_W, 7 * CHAR_H);
     display.printf("%c", alphabet[pos + 1]);
   }
-  input_paused = true;
+  display.display();
+  toggle_input();
   while (1) {
     int inp = input();
     if (!inp) {
@@ -778,22 +832,49 @@ void create_playlist() {
       if (name_pos >= 21) {
         continue;
       }
-      display.setCursor(0, 5 * CHAR_H);
       if (name[0]) {
         display.setTextColor(BLACK);
+        display.setCursor(0, 6 * CHAR_H);
         display.println(name);
       }
-      name[name_pos++] = alphabet[pos];
-      name[name_pos] = '\0';
+      if (alphabet[pos] == '<') {
+        if (name_pos > 0) {
+          //display.setTextColor(BLACK);
+          //display.printf("%s", name); //make sure it erases
+          name_pos--;
+          name[name_pos] = '\0';
+        }
+      } else {
+        name[name_pos++] = alphabet[pos];
+        name[name_pos] = '\0';
+      }
       display.setTextColor(WHITE);
+      display.setCursor(0, 6 * CHAR_H);
       display.println(name);
     } else if (inp == -1) {
+      if (!name[0]) {
+        print("Exiting..", 0, 0, 1);
+        delay(500);
+        toggle_input();
+        return;
+      }
+      print("Saving playlist..", 0, 0, 1);
       char path[128] = {0};
       name[name_pos] = '\0';
       sprintf(path, "/Play/Playlist/%s", name);
+      xSemaphoreTake(sd_mutex, portMAX_DELAY);
       File playlist = SD.open(path, "w");
       playlist.printf("");
       playlist.close();
+      xSemaphoreGive(sd_mutex);
+      delay(500);
+      print("You can now add", 0, 0, 1);
+      print("songs to this", 0, 1, 0);
+      print("playlist.", 0, 2, 0);
+      print("Enter to cont.", 0, 4, 0);
+      wait();
+      toggle_input();
+      return;
     }
     if (pos > 0) {
       display.setCursor((SCREEN_WIDTH / 2) - 2 * CHAR_W, 7 * CHAR_H);
@@ -810,6 +891,12 @@ void create_playlist() {
 }
 
 void add_to_playlist() {
+
+  char playlist_menu[256][22] = {0};
+  make_menu("/Play/Playlist", playlist_menu);
+
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  xSemaphoreGive(sd_mutex);
 
 }
 
@@ -1127,6 +1214,7 @@ int input() {
     printf("Input: %d\n", inp);
     return inp;
   }
+  return 0;
 }
 
 void setup() {
