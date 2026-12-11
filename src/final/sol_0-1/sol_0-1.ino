@@ -48,10 +48,10 @@ Pin assignments to PCM5102A
 Analog read values for input. Sensitivity is +- current value
 */
 #define ANALOG_RESOLUTION 12
-#define UP 3550
-#define DOWN 2700
-#define SELECT 3100
-#define BACK 4095
+int UP = 3550
+int DOWN = 2700
+int SELECT = 3100
+int BACK = 4095
 #define WAKE GPIO_NUM_0
 #define BUTTONS 0 //analog 0
 #define SENSITIVITY 150
@@ -572,14 +572,13 @@ void display_menu() {
 Filesystem
 */
 
-void make_menu(const char *path, char new_menu[][]) {
+void make_menu(const char *path, char new_menu[][22]) {
   memset(new_menu, 0, sizeof(new_menu));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   /*
   Removing trailing slash because SD library treats '/directory/' 
   as a file and '/directory' as a directory for some reason
   */
-  char path[1024] = {0};
   File directory = SD.open(path);
   printf("Making menu: Listing %s\n", path);
   if (!directory.isDirectory()) {
@@ -979,35 +978,112 @@ Utility
 */
 
 void calibrate() {
-  
-  print("Press the UP button", 0, 0, 1);
+  int up_samples = 0;
+  int down_samples = 0;
+  int forw_samples = 0;
+  int back_samples = 0;
+
+  int threshhold = 300;
+  int sample_amount = 100;
+  print("Hold the UP button", 0, 0, 1);
   while (1) {
     int up = analogRead(BUTTONS);
-    if (up > 500) { //filter possible noise
+    if (up > threshhold) { //filter possible noise
+      for (int i = 0; i < sample_amount; i++) {
+        print("Hold the UP button", 0, 0, 1);
+        display.setCursor(0, 3 * CHAR_H);
+        display.printf("Collected %d / %d", i, sample_amount);
+        display.display();
+        if (up < threshhold) {
+          print("Keep holding", 0, 0, 1);
+          display.display();
+          i--;
+          continue;
+        } 
+        up_samples += up;
+      }
       break;
     }
   }
-   print("Press the DOWN button", 0, 0, 1);
+   print("Hold the DOWN button", 0, 0, 1);
   while (1) {
     int down = analogRead(BUTTONS);
-    if (down > 500) { //filter possible noise
+    if (down > threshhold) { //filter possible noise
+      for (int i = 0; i < sample_amount; i++) {
+        print("Hold the DOWN button", 0, 0, 1);
+        display.setCursor(0, 3 * CHAR_H);
+        display.printf("Collected %d / %d", i, sample_amount);
+        display.display();
+        if (down < threshhold) {
+          print("Keep holding", 0, 0, 1);
+          display.display();
+          i--;
+          continue;
+        } 
+        down_samples += down;
+      }
       break;
     }
   }
-   print("Press the FORWARD button", 0, 0, 1);
+   print("Hold the RIGHT button", 0, 0, 1);
   while (1) {
     int forw = analogRead(BUTTONS);
-    if (forw > 500) { //filter possible noise
+    if (forw > threshhold) { //filter possible noise
+      for (int i = 0; i < sample_amount; i++) {
+        print("Hold the RIGHT button", 0, 0, 1);
+        display.setCursor(0, 3 * CHAR_H);
+        display.printf("Collected %d / %d", i, sample_amount);
+        display.display();
+        if (forw < threshhold) {
+          print("Keep holding", 0, 0, 1);
+          display.display();
+          i--;
+          continue;
+        } 
+        forw_samples += forw;
+      }
       break;
     }
   }
-   print("Press the BACKWARD button", 0, 0, 1);
+   print("Hold the LEFT button", 0, 0, 1);
   while (1) {
     int back = analogRead(BUTTONS);
-    if (back > 500) { //filter possible noise
+    if (back > threshhold) { //filter possible noise
+      for (int i = 0; i < sample_amount; i++) {
+        print("Hold the LEFT button", 0, 0, 1);
+        display.setCursor(0, 3 * CHAR_H);
+        display.printf("Collected %d / %d", i, sample_amount);
+        display.display();
+        if (back < threshhold) {
+          print("Keep holding", 0, 0, 1);
+          display.display();
+          i--;
+          continue;
+        } 
+        back_samples += back;
+      }
       break;
     }
   }
+  up_samples = up_samples / sample_amount;
+  down_samples = down_samples / sample_amount;
+  forw_samples = forw_samples / sample_amount;
+  back_samples = back_samples / sample_amount;
+  print("Averages:", 0, 0, 1);
+  display.setCursor(0, 2 * CHAR_H);
+  display.printf("Up: %d", up_samples);
+  display.setCursor(0, 3 * CHAR_H);
+  display.printf("Down: %d", down_samples);
+  display.setCursor(0, 4 * CHAR_H);
+  display.printf("Select: %d", forw_samples);
+  display.setCursor(0, 5 * CHAR_H);
+  display.printf("Back: %d", back_samples);
+  print("Enter to cont.", 0, 7, 0);
+  display.display();
+  wait();
+  File file = SD.open("/input.conf", "w");
+  file.printf("%d\r\n%d\r\n%d\r\n%d\r\n", up_samples, down_samples, forw_samples, back_samples);
+  file.close();
 }
 
 void verify_menu(){
@@ -1040,6 +1116,15 @@ struct Execute Funcs[] = {
   {"Playing", currently_playing}
 };
 
+void freadlines(File *file, char list[][128]) {
+  int i = 0;
+  while (config_file.avaliable()) {
+    int len = config_file.readBytesUntil('\n', list[i], sizeof(list[i]) - 1);
+    list[len] = '\0';
+    i++;
+  }
+}
+
 void write_config() {
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   File config_file = SD.open(CONFIG, "w");
@@ -1059,16 +1144,31 @@ bool read_config() {
   if (!config_file) {
     return false;
   }
-
-  char line[128];
-
-  while (config_file.available()) {
-    int len = config_file.readBytesUntil('\n', line, sizeof(line) - 1);
-    line[len] = '\0';
-    update_config(line);
+  char config[8][64] = 0;
+  freadlines(config_file, config);
+  for (int i = 0; config_file[i][0] != '\0'; i++;) {
+    update_config(config_file[i]);
   }
-
   config_file.close();
+  memset(config, 0, sizeof(config));
+  File input_file = SD.open(INPUT);
+  if (!input_file) {
+    return false;
+  }
+  freadlines(input_file, config);
+  //updating button values
+  for (int i = 0; config_file[i][0] != '\0'; i++;) {
+    if (i == 0) {
+      UP = atoi(value);
+    } else if (i == 1) {
+      DOWN = atoi(value);
+    } else if (i == 2) {
+      SELECT = atoi(value);
+    } else if (i == 3) {
+      BACK = atoi(value);
+    }
+    break;
+  }
   xSemaphoreGive(sd_mutex);
   return true;
 }
@@ -1076,22 +1176,25 @@ bool read_config() {
 void update_config(const char *entry) {
   char name[64];
   char value[64];
-  int i = 0;
-  for (i; entry[i] != ':'; i++) {
-    name[i] = entry[i];
+  
+  int name_pos = 0;
+  for (name_pos; entry[name_pos] != ':'; name_pos++) {
+    name[name_pos] = entry[name_pos];
   }
-  name[i++] = '\0';
-  i++;
-  int j = 0;
-  while (entry[i] != '\0') {
-    value[j] = entry[i];
-    j++;
-    i++;
+  name[name_pos++] = '\0';
+  name_pos++;
+  
+  int value_name_offset = 0;
+  while (entry[name_pos] != '\0') {
+    value[value_name_offset] = entry[name_pos];
+    value_name_offset++;
+    name_pos++;
   }
-  //split name and value for comparison and conversion, idk why i used I and J here
-  value[j] = '\0';
+
+  value[value_name_offset] = '\0';
   printf("Value isolated from config: %s\n", value);
   int config_value;
+  
   if (!strcmp(name, "Volume")) {
     config_value = atoi(value);
     printf("Assigning value to Volume\n");
@@ -1265,6 +1368,7 @@ void setup() {
 
   if (!read_config()) {
     write_config();
+    calibrate();
     read_config();
   }
   static const char names[] = {
@@ -1290,15 +1394,14 @@ void setup() {
     display.fillRect(0, SCREEN_HEIGHT / 2, i, 4, WHITE);
     display.display();
   }
-  //calibrate();
-
   verify_menu();
   start_sleep = millis();
   start_dsleep = millis();
   start = millis();
   update_working_directory("");
   list_directory();
-  create_playlist();
+  //create_playlist();
+  calibrate();
   display_menu();
 
 }
