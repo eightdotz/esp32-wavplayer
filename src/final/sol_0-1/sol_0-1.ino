@@ -6,6 +6,9 @@
 #include <FS.h>
 #include "AudioTools.h"
 
+#define FIRMWARE_TITLE "SOL"
+#define FIRMWARE_VERSION "0.0.0"
+
 /*
 Menu tracking
 */
@@ -964,13 +967,6 @@ void currently_playing() {
     start_sleep = millis();
     return;
   }
-
-  print(Song.title, 0, 0, 1);
-  print("Status: Playing", 0, 1, 0);
-  if (Song.paused) {
-    print(Song.title, 0, 0, 1);
-    print("Status: Paused", 0, 1, 0);
-  }
   debug_song();
   uint32_t current_duration = 0;
   while (Song.active) {
@@ -978,13 +974,16 @@ void currently_playing() {
     if (val == 2) {
       return;
     }
+    print(Song.title, 0, 0, 1);
+    print("Status: Playing", 0, 1, 0);
+    if (Song.paused) {
+      print(Song.title, 0, 0, 1);
+      print("Status: Paused", 0, 1, 0);
+    }
     display.setCursor(0, 2 *  CHAR_H);
-    display.setTextColor(BLACK);
-    display.printf("%u", current_duration);
     current_duration = Song.position / Song.byte_rate;
-    display.setTextColor(WHITE);
     display.printf("%u", current_duration);
-    display.display();ZZZZZZ
+    display.display();
   }
   printf("CURRENTLY_PLAYING: Song finished\n");
 }
@@ -1012,7 +1011,7 @@ void reset_menu() {
   xSemaphoreGive(sd_mutex);
 
    static const char *files[] = {
-    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/"
+    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/Reset Settings", "/Settings/Reset All", "/Settings/Restart"
   };
   memset(path, 0, sizeof(path));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -1025,7 +1024,101 @@ void reset_menu() {
 
 }
 
+void reset_settings() {
+  print("Clearing settings", 0, 0, 1);
+  print("Restarting after.", 0, 1, 0);
+  print("Press to cont.", 0, 2, 0);
+  display.display();
+  delay(500);
+  wait();
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  if (!SD.remove("/settings.conf")) {
+    print("Failed to remove", 0, 0, 1);
+    print("/settings.conf", 0, 1, 0);
+    display.display();
+    delay(500);
+    wait();
+  }
+  
+  if (!SD.remove("/input.conf")) {
+    print("Failed to remove", 0, 0, 1);
+    print("/settings.conf", 0, 1, 0);
+    display.display();
+    delay(500);
+    wait();
+  }
+  xSemaphoreGive(sd_mutex);
+  restart();
+}
 
+void reset_all() {
+  reset_menu();
+  reset_settings();
+}
+
+void restart() {
+  print("Restarting..", 0, 0, 1);
+  display.display();
+  delay(200);
+  display.clearDisplay();
+  display.display();
+  delay(100);
+  ESP.restart();
+}
+
+void hardware_info() {
+  uint64_t total_space = SD.cardSize() / (1024 * 1024);
+  uint64_t used_space = SD.usedBytes() / (1024 * 1024);
+  uint64_t free_space = total_space - used_space;
+  display.clearDisplay();
+  display.setCursor(0, 0);
+  display.printf("FW: %s-%s", FIRMWARE_TITLE, FIRMWARE_VERSION);
+  display.setCursor(0, 1 * CHAR_H);
+  display.printf("SD Card:");
+  display.setCursor(0, 2 * CHAR_H);
+  display.printf("Total: %lluMB", total_space);
+  display.setCursor(0, 3 * CHAR_H);
+  display.printf("Used: %lluMB", used_space);
+  display.setCursor(0, 4 * CHAR_H);
+  display.printf("Free: %lluMB", free_space);
+  print("(1) Press to cont.", 0, 7, 0);
+  display.display();
+  wait();
+  display.clearDisplay();
+
+  display.setCursor(0, 0);
+  display.printf("CPU Model: %s", ESP.getChipModel());
+  display.setCursor(0, 1 * CHAR_H);
+  display.printf("CPU Core Count: %d", ESP.getChipCores());
+  display.setCursor(0, 2 * CHAR_H);
+  display.printf("CPU Freq: %uMhz", ESP.getCpuFreqMHz());
+  print("(2) Press to cont.", 0, 7, 0);
+  display.display();
+  wait();
+  display.clearDisplay();
+
+  display.setCursor(0, 0);
+  display.printf("Memory total: %uKB", ESP.getHeapSize() / 1024);
+  display.setCursor(0, 1 * CHAR_H);
+  display.printf("Memory used: %uKB", (ESP.getHeapSize() - ESP.getFreeHeap()) / 1024);
+  display.setCursor(0, 2 * CHAR_H);
+  display.printf("Memory free: %uKB", ESP.getFreeHeap() / 1024);
+  display.setCursor(0, 3 * CHAR_H);
+  display.printf("Largest block: %uKB", ESP.getMaxAllocHeap() / 1024);
+  print("(3) Press to cont.", 0, 7, 0);
+  display.display();
+  wait();
+  display.clearDisplay();
+
+  display.setCursor(0, 0);
+  display.printf("Flash total: %uKB", ESP.getFlashChipSize() / 1024);
+  display.setCursor(0, 1 * CHAR_H);
+  display.printf("Flash free: %uKB", ESP.getFreeSketchSpace());
+  print("(4) Press to exit.", 0, 7, 0);
+  display.display();
+  wait();  
+
+}
 /*
 Utility
 */
@@ -1180,6 +1273,10 @@ void calibrate() {
       break;
     }
   }
+  while (analogRead(BUTTONS) > threshhold) {
+    print("Release button", 0, 0, 1);
+    display.display();
+  }
   print("Hold the LEFT button", 0, 0, 1);
   display.display();
   while (1) {
@@ -1255,6 +1352,10 @@ void verify_menu(){
 
 struct Execute Funcs[] = {
   {"Reset Menu", reset_menu},
+  {"Reset Settings", reset_settings},
+  {"Reset All", reset_all},
+  {"Hardware Info", hardware_info},
+  {"Restart", restart},
   {"Playing", currently_playing}
 };
 
@@ -1488,6 +1589,59 @@ int input() {
   return 0;
 }
 
+void stat() {
+  char buffer[1024];
+  vTaskGetRunTimeStats(buffer);
+  printf("%s", buffer);
+}
+
+void first_start() {
+  print("It looks like this", 0, 0, 1);
+  print("is your first time", 0, 1, 0);
+  print("turning on your Wav", 0, 2, 0);
+  print("player!", 0, 3, 0);
+  print("Lets get you set up.", 0, 4, 0);
+  print("Press to cont.", 0, 6, 0);
+  display.display();
+  delay(500);
+  wait();
+  print("***Note:", 0, 0, 1);
+  print("The Wav Player only", 0, 1, 0);
+  print("supports 16bit, 24bit", 0, 2, 0);
+  print("and 32bit Wav files", 0, 3, 0);
+  print("Press to cont.", 0, 5, 0);
+  display.display();
+  delay(500);
+  wait();
+  print("Next we will", 0, 0, 1);
+  print("calibrate your input", 0, 1, 0);
+  print("This also serves to", 0, 2, 0);
+  print("map your inputs, and", 0, 3, 0);
+  print("can be redone in", 0, 4, 0);
+  print("in settings", 0, 5, 0);
+  print("or when a new SD card", 0, 6, 0);
+  print("is inserted (press cont)", 0, 7, 0);
+  display.display();
+  delay(500);
+  wait();
+  print("***Note:", 0, 0, 1);
+  print("If you press many", 0, 1, 0);
+  print("buttons or press", 0, 2, 0);
+  print("different buttons", 0, 3, 0);
+  print("during a single", 0, 4, 0);
+  print("calibation,", 0, 5, 0);
+  print("input will not work", 0, 6, 0);
+  print("Press to cont.", 0, 7, 0);
+  display.display();
+  delay(500);
+  wait();
+  delay(500);
+  write_config();
+  calibrate();
+  read_config();
+}
+
+
 void setup() {
   Serial.begin(115200);
   analogReadResolution(ANALOG_RESOLUTION);
@@ -1549,12 +1703,7 @@ void setup() {
   printf("SETUP: Created SD mutex and audio task\n");
 
   if (!read_config()) {
-    printf("SETUP: read config failed, writing config\n");
-    write_config();
-    printf("SETUP: calibrating\n");
-    calibrate();
-    printf("SETUP: reading newly written config\n");
-    read_config();
+    first_start();
   }
   printf("SETUP: Configuration populated, continuing to startup\n");
 
@@ -1588,6 +1737,7 @@ void setup() {
   start_sleep = millis();
   start_dsleep = millis();
   start = millis();
+  stat();
   printf("SETUP: Entering userspace\n");
   update_working_directory("");
   list_directory();
