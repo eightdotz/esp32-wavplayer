@@ -87,8 +87,8 @@ Maximum amount of songs and their character length to be loaded at once
 
 #define LIST_HEIGHT 512
 #define LIST_LENGTH 96
-char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
-char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
+static char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
+static char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
 /*
 Audio buffer declaration for mono and stereo
 */
@@ -127,6 +127,7 @@ Using volatile for most up to date song status
 struct SongInfo {
   File file;
   char title[128];
+  char path[256];
   uint32_t sample_rate = 44100;
   int byte_arrangement = 16;
   volatile bool paused = false;
@@ -281,7 +282,11 @@ void print_song_info() {
   printf("PRINT_SONG_INFO: Name: %s\n%uHz\nBytes: %d\nChannels: %d\n", Song.title, Song.sample_rate, Song.byte_arrangement, Song.audio_channels);
 }
 
-void set_title(const char *title) {
+void set_song_path(const char *path) {
+  strcpy(Song.path, path);
+}
+
+void set_song_title(const char *title) {
  int total_slashes = 0;
   for (int i = 0; title[i] != '\0'; i++) {
     if (title[i] == '/') {
@@ -314,7 +319,8 @@ bool open_audio(const char *path) {
     printf("OPEN_AUDIO: Failed to open %s", path);
     return false;
   }
-  set_title(path);
+  set_song_path(path);
+  set_song_title(path);
   uint8_t header[12];
   uint8_t format[24];
   size_t bytes_read = Song.file.read(header, 12);
@@ -426,7 +432,6 @@ bool open_audio(const char *path) {
   info = AudioInfo(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
   return true;
 }
-
 
 bool play(const char *path) {
   printf("PLAY: Stopping any current audio\n");
@@ -592,8 +597,10 @@ void display_custom_menu(const char custom_menu[][96], int custom_cursor) {
 Filesystem
 */
 
-void custom_menu_from_dir(const char *path, char new_menu[][96]) {
-  memset(new_menu, 0, sizeof(new_menu));
+void custom_menu_from_dir(const char *path, char new_menu[][96], bool set_array_to_null) {
+  if (set_array_to_null) {
+    memset(new_menu, 0, sizeof(new_menu));
+  }
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   /*
   Removing trailing slash because SD library treats '/directory/' 
@@ -621,6 +628,7 @@ void custom_menu_from_dir(const char *path, char new_menu[][96]) {
       file = directory.openNextFile();
       continue;
     }
+    printf("CUSTOM_MENU_FROM_DIR: Adding %s\n", file.name());
     strcpy(new_menu[pos], file.name());
     file.close();
     pos++;
@@ -823,7 +831,7 @@ void touch(const char *path, const char *label) {
 User functions
 */
 
-void create_playlist() {
+bool create_playlist() {
   int name_pos = 0;
   char name[22] = {0};
 
@@ -854,7 +862,6 @@ void create_playlist() {
     if (!inp) {
       continue;
     }
-
     display.setTextColor(BLACK);
     display.setCursor((SCREEN_WIDTH / 2), 7 * CHAR_H);
     display.printf("%c", alphabet[pos]);
@@ -904,7 +911,7 @@ void create_playlist() {
         print("Exiting..", 0, 0, 1);
         delay(500);
         toggle_input();
-        return;
+        return false;
       }
       print("Saving playlist..", 0, 0, 1);
       char path[128] = {0};
@@ -922,7 +929,7 @@ void create_playlist() {
       print("Enter to cont.", 0, 4, 0);
       wait();
       toggle_input();
-      return;
+      return true;
     }
     if (pos > 0) {
       display.setCursor((SCREEN_WIDTH / 2) - 2 * CHAR_W, 7 * CHAR_H);
@@ -939,15 +946,51 @@ void create_playlist() {
 }
 
 void add_to_playlist() {
-  char playlist_menu[256][96] = {0};
-  custom_menu_from_dir("/Play/Playlist", playlist_menu);
+  print_big_daddy_alloc(256 * 96);
+  char (*playlist_menu)[96] = (char (*)[96])malloc(256 * 96); //allocate to heap
+  clear_menu_array(playlist_menu, 256 * 96);
+  char selected_playlist[128];
+  custom_menu_from_dir("/Play/Playlist", playlist_menu, true);
+  if (playlist_menu[0][0] == '\0') {
+    printf("ADD_TO_PLAYLIST: Playlist menu is empty\n");
+    print("No playlists found", 0, 0, 1);
+    print("Creating new playlist", 0, 1, 0);
+    print("Enter to cont.", 0, 3, 0);
+    display.display();
+    delay(100);
+    wait();
+    if (!create_playlist()) {
+      print("No playlist created", 0, 0, 1);
+      print("Returning..", 0, 1, 0);
+      display.display();
+      delay(1000);
+    }
+  }
   int pos;
+  display_custom_menu(playlist_menu, pos);
   while (1) {
-    custom_navigate(playlist_menu, pos, input());
-    display_custom_menu(playlist_menu, pos);
+    int inp = input();
+    if (inp == -1 || inp == 1) {
+      pos = custom_navigate(playlist_menu, pos, inp);
+    } else if (inp == 3) {
+      break;
+    } else if (inp == 2) {
+      return;
+    }
   }
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  File playlist = SD.open(selected_playlist, "a");
+  if (!playlist) {
+    printf("Playlist file not found at %s\n", selected_playlist);
+    print("FOF", 0, 0, 1);
+    playlist.close();
+    xSemaphoreGive(sd_mutex);
+    return;
+  }
+  playlist.println(Song.path);
+  playlist.close();
   xSemaphoreGive(sd_mutex);
+  free(playlist_menu);
 
 }
 
@@ -1011,7 +1054,7 @@ void reset_menu() {
   xSemaphoreGive(sd_mutex);
 
    static const char *files[] = {
-    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/Reset Settings", "/Settings/Reset All", "/Settings/Restart"
+    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/Reset Settings", "/Settings/Reset All", "/Settings/Restart", "/Settings/Create Playlist",
   };
   memset(path, 0, sizeof(path));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -1119,16 +1162,29 @@ void hardware_info() {
   wait();  
 
 }
+
 /*
 Utility
 */
 
-void custom_navigate(const char custom_menu[][96], int custom_cursor, int input) {
+void clear_menu_array(char array[][96], int size) {
+  memset(array, 0, size);
+}
+
+void print_big_daddy_alloc(int bytes) {
+  uint32_t heapsize = ESP.getFreeHeap();
+  uint32_t blocksize = ESP.getMaxAllocHeap();
+  uint32_t stacksize = uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t);
+  printf("ALLOC: Heap free: %uKB, memory about to be allocated: %uKB\nALLOC: Difference is %u bytes\nALLOC: Largest aval block in heap: %uKB\nALLOC: Difference is %u\nALLOC: Free memory in stack: %uKB\nALLOC: Difference is %u bytes\n", heapsize / 1024, (uint32_t) bytes / 1024, heapsize - ((uint32_t) bytes / 1024), blocksize / 1024, blocksize - ((uint32_t) bytes / 1024), stacksize / 1024, stacksize - ((uint32_t) bytes / 1024));
+}
+
+int custom_navigate(const char custom_menu[][96], int custom_cursor, int input) {
   //printf("INPUT: %d",input);
   //up 1, down -1, enter 3, back 2
   if (!input) {
-    return;
+    return custom_cursor;
   }
+  printf("CUSTOM_NAVIGATE: Input %d\n", input);
   display.setCursor(0, custom_cursor *  CHAR_H);
   if (User.cursor_mode == ARROW) {
     display.setTextColor(BLACK);
@@ -1141,10 +1197,9 @@ void custom_navigate(const char custom_menu[][96], int custom_cursor, int input)
     display.printf("  %s", custom_menu[custom_cursor]);
   }
   if (input == -1) {
-    if (custom_cursor < menu_size - 1) {
+    if (custom_menu[custom_cursor + 1][0] != '\0') {
         if (custom_cursor * CHAR_H > SCREEN_HEIGHT) {
           cursor_offset++;
-          display_menu();
         } else {
           cursor_offset = 0;
           custom_cursor++;
@@ -1162,7 +1217,6 @@ void custom_navigate(const char custom_menu[][96], int custom_cursor, int input)
         printf("CUSTOM_NAVIGATE: Moving down: %d\n", custom_cursor);
       }
   } else if (input == 1) {
-    printf("CUSTOM_NAVIGATE: Pos %d\n", custom_cursor);
     if (custom_cursor - 1 > -1) {
       if (cursor_offset) {
         cursor_offset--;
@@ -1181,6 +1235,8 @@ void custom_navigate(const char custom_menu[][96], int custom_cursor, int input)
       display.display();
     }
   }
+  printf("CUSTOM_NAVIGATE: Pos %d\n", custom_cursor);
+  return custom_cursor;
 }
 
 void calibrate() {
@@ -1641,7 +1697,6 @@ void first_start() {
   read_config();
 }
 
-
 void setup() {
   Serial.begin(115200);
   analogReadResolution(ANALOG_RESOLUTION);
@@ -1737,7 +1792,8 @@ void setup() {
   start_sleep = millis();
   start_dsleep = millis();
   start = millis();
-  stat();
+  stat();  
+  add_to_playlist();
   printf("SETUP: Entering userspace\n");
   update_working_directory("");
   list_directory();
