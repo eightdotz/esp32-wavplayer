@@ -89,6 +89,7 @@ Maximum amount of songs and their character length to be loaded at once
 #define LIST_LENGTH 96
 static char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 static char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
+static char next_song[96] = {0};
 /*
 Audio buffer declaration for mono and stereo
 */
@@ -166,6 +167,18 @@ int len(const char *string) {
 
 void toggle_input() {
   input_paused = !input_paused;
+}
+
+void volume_up() {
+  if (User.volume < 100) {
+    User.volume++;
+  }
+}
+
+void volume_down() {
+  if (User.volume > 0) {
+    User.volume--;
+  }
 }
 
 /*
@@ -479,28 +492,18 @@ int get_input() {
   return 0;
 }
 
-void exec(const char *name) {
-  xSemaphoreTake(sd_mutex, portMAX_DELAY);
-  File file = SD.open(name);//make a complete file path
-  if (file.isDirectory()) {
-    update_working_directory(name);
-  } else {
-    //execute
-  }
-  file.close();
-  xSemaphoreGive(sd_mutex);
-  return;
-}
-
 /*
 Power
 */
 
 void poweroff() {
+  printf("POWEROFF: Powering off!\n");
   end_audio();
   display.clearDisplay();
   display.display();
+  printf("POWEROFF: Screen cleared!\n");
   esp_deep_sleep_enable_gpio_wakeup(BIT(WAKE), ESP_GPIO_WAKEUP_GPIO_HIGH);
+  printf("POWEROFF: Starting deep sleep.\n");
   esp_deep_sleep_start();
 }
 
@@ -831,6 +834,60 @@ void touch(const char *path, const char *label) {
 User functions
 */
 
+void volume_menu() {
+  int old_volume = User.volume;
+  print("Up/Down for volume", 0, 0, 1);
+  print("Adjustment", 0, 1, 0);
+  print("Right/Left for", 0, 2, 0);
+  print("Save/Exit", 0,3 ,0);
+  display.setCursor(SCREEN_WIDTH / 2, 5 * CHAR_H);
+  display.printf("%d", User.volume);
+  display.display();
+  toggle_input();
+  while (1) {
+    int inp = input();
+    if (!inp) {
+      continue;
+    }
+    display.setTextColor(BLACK);
+    display.setCursor(SCREEN_WIDTH / 2, 5 * CHAR_H);
+    display.printf("%d", User.volume);
+
+    if (inp == 3) {
+      break;
+    } else if (inp == 2) {
+      User.volume = old_volume;
+      print("Changes not saved", 0, 0, 1);
+      display.display();
+      delay(300);
+      return;
+    } else if (inp == 1) {
+      volume_up();
+    } else if (inp == -1) {
+      volume_down();
+    }
+    display.setTextColor(WHITE);
+    display.setCursor(SCREEN_WIDTH / 2, 5 * CHAR_H);
+    display.printf("%d", User.volume);
+    display.display();
+  }
+  display.setTextColor(WHITE);
+  print("Changes saved.", 0, 0, 1);
+  display.display();
+  delay(200);
+  write_config();
+  toggle_input();
+}
+
+void create_playlist_wrapper() {
+  if (!create_playlist()){ 
+    print("Playlist not created", 0, 0, 1);
+    display.display();
+    delay(100);
+    wait();
+  }
+}
+
 bool create_playlist() {
   int name_pos = 0;
   char name[22] = {0};
@@ -914,6 +971,8 @@ bool create_playlist() {
         return false;
       }
       print("Saving playlist..", 0, 0, 1);
+      display.display();
+      delay(100);
       char path[128] = {0};
       name[name_pos] = '\0';
       sprintf(path, "/Play/Playlist/%s", name);
@@ -922,11 +981,12 @@ bool create_playlist() {
       playlist.printf("");
       playlist.close();
       xSemaphoreGive(sd_mutex);
-      delay(500);
+      delay(100);
       print("You can now add", 0, 0, 1);
       print("songs to this", 0, 1, 0);
       print("playlist.", 0, 2, 0);
       print("Enter to cont.", 0, 4, 0);
+      display.display();
       wait();
       toggle_input();
       return true;
@@ -951,6 +1011,7 @@ void add_to_playlist() {
   clear_menu_array(playlist_menu, 256 * 96);
   char selected_playlist[128];
   custom_menu_from_dir("/Play/Playlist", playlist_menu, true);
+  printf("ADD_TO_PLAYLIST: Created custom menu\n");
   if (playlist_menu[0][0] == '\0') {
     printf("ADD_TO_PLAYLIST: Playlist menu is empty\n");
     print("No playlists found", 0, 0, 1);
@@ -973,6 +1034,8 @@ void add_to_playlist() {
     if (inp == -1 || inp == 1) {
       pos = custom_navigate(playlist_menu, pos, inp);
     } else if (inp == 3) {
+      printf("ADD_TO_PLAYLIST: Selected playlist\n");
+      sprintf(selected_playlist, "/Play/Playlist/%s", playlist_menu[pos]);
       break;
     } else if (inp == 2) {
       return;
@@ -980,22 +1043,67 @@ void add_to_playlist() {
   }
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   File playlist = SD.open(selected_playlist, "a");
+  printf("ADD_TO_PLAYLIST: Opened playlist file\n");
   if (!playlist) {
-    printf("Playlist file not found at %s\n", selected_playlist);
+    printf("ADD_TO_PLAYLIST: Playlist file not found at %s\n", selected_playlist);
     print("FOF", 0, 0, 1);
     playlist.close();
     xSemaphoreGive(sd_mutex);
     return;
   }
   playlist.println(Song.path);
+  printf("ADD_TO_PLAYLIST: Added song to file line\n");
   playlist.close();
+  printf("ADD_TO_PLAYLIST: Playlist closed\n");
+  xSemaphoreGive(sd_mutex);
+  free(playlist_menu);
+  printf("ADD_TO_PLAYLIST: Playlist menu free'd\n");
+
+}
+
+void delete_playlist() {
+  print_big_daddy_alloc(256 * 96);
+  char (*playlist_menu)[96] = (char (*)[96])malloc(256 * 96); //allocate to heap
+  clear_menu_array(playlist_menu, 256 * 96);
+  char selected_playlist[128];
+  custom_menu_from_dir("/Play/Playlist", playlist_menu, true);
+  if (playlist_menu[0][0] == '\0') {
+    printf("DELETE_PLAYLIST: Playlist menu is empty\n");
+    print("No playlists found", 0, 0, 1);
+    print("Enter to cont.", 0, 2, 0);
+    display.display();
+    delay(100);
+    wait();
+    return;
+  }
+  int pos;
+  display_custom_menu(playlist_menu, pos);
+  while (1) {
+    int inp = input();
+    if (inp == -1 || inp == 1) {
+      pos = custom_navigate(playlist_menu, pos, inp);
+    } else if (inp == 3) {
+      printf("DELTE_PLAYLIST: Selected %s", playlist_menu[pos]);
+      sprintf(selected_playlist, "/Play/Playlist/%s", playlist_menu[pos]);
+      break;
+    } else if (inp == 2) {
+      return;
+    }
+  }
+  xSemaphoreTake(sd_mutex, portMAX_DELAY);
+  if (!SD.remove(selected_playlist)) {
+    printf("Playlist file not found at %s\n", selected_playlist);
+    print("FOF", 0, 0, 1);
+    xSemaphoreGive(sd_mutex);
+    return;
+  }
   xSemaphoreGive(sd_mutex);
   free(playlist_menu);
 
 }
 
 void debug_song() {
-  printf("DEBUG_SONG: Paused %d; Active %d; Ended %d; Idle %d; Size %u;", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
+  printf("DEBUG_SONG: Paused %d; Active %d; Ended %d; Idle %d; Size %u;\n", Song.paused, Song.active, Song.ended, Song.idle, Song.size);
 }
 
 void pause_song() {
@@ -1012,11 +1120,32 @@ void currently_playing() {
   }
   debug_song();
   uint32_t current_duration = 0;
+  toggle_input();
   while (Song.active) {
     int val = input();
     if (val == 2) {
       return;
+    } else if (val == -1) {
+      char actions[32][96] = {"Add to Playlist", "Add to queue", "Add to next up", "Delete file"};
+      int pos = 0;
+      display_custom_menu(actions, pos);
+      while (1) {
+        int inp = input();
+        if (inp == -1 || inp == 1) {
+          pos = custom_navigate(actions, pos, inp);
+        } else if (inp == 3) {
+          break;
+        } else if (inp == 2) {
+          pos = -1;
+          break;
+        }
+      }
+      if (pos != -1) {
+        printf("CURRENTLY_PLAYING: Executing %s\n", actions[pos]);
+        execute(actions[pos]);
+      }
     }
+  
     print(Song.title, 0, 0, 1);
     print("Status: Playing", 0, 1, 0);
     if (Song.paused) {
@@ -1029,6 +1158,7 @@ void currently_playing() {
     display.display();
   }
   printf("CURRENTLY_PLAYING: Song finished\n");
+  toggle_input();
 }
 
 void reset_menu() {
@@ -1054,7 +1184,9 @@ void reset_menu() {
   xSemaphoreGive(sd_mutex);
 
    static const char *files[] = {
-    "/Play/Shuffle", "/Settings/Reset Menu", "/Settings/Hardware Info", "/Settings/Reset Settings", "/Settings/Reset All", "/Settings/Restart", "/Settings/Create Playlist",
+    "/Power Off", 
+    "/Play/Shuffle", "/Play/Create Playlist", "/Play/Delete Playlist",
+    "/Settings/Hardware Info", "/Settings/Volume", "/Settings/Reset Menu", "/Settings/Reset Settings", "/Settings/Reset All", "/Settings/Restart"
   };
   memset(path, 0, sizeof(path));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
@@ -1100,6 +1232,7 @@ void reset_all() {
 }
 
 void restart() {
+  printf("Restarting device\n");
   print("Restarting..", 0, 0, 1);
   display.display();
   delay(200);
@@ -1166,6 +1299,28 @@ void hardware_info() {
 /*
 Utility
 */
+
+void queue_next_song(const char* path) {
+  char current_entry[96];
+  File file = SD.open(path, 'r');
+  bool found = false;
+  while (file.available()) {
+    int len = file.readBytesUntil('\n', current_entry, sizeof(current_entry) - 1);
+    if (current_entry[0] == '\n' || current_entry[0] == '\r') {
+      continue;
+    }
+    current_entry[len] = '\0';
+    if (next_song[0] == '\0') {
+      strcpy(next_song, current_entry);
+      return;
+    } else if (strstr(current_entry, current_song) == 0) {
+      len = file.readBytesUntil('\n', next_song, sizeof(next_song) - 1); //read next line
+      next_song[len] = '\0';
+      return
+    }
+  }
+
+}
 
 void clear_menu_array(char array[][96], int size) {
   memset(array, 0, size);
@@ -1412,7 +1567,17 @@ struct Execute Funcs[] = {
   {"Reset All", reset_all},
   {"Hardware Info", hardware_info},
   {"Restart", restart},
-  {"Playing", currently_playing}
+  {"Playing", currently_playing},
+  {"Create Playlist", create_playlist_wrapper}, //Execute doesnt accept bools
+  {"Delete Playlist", delete_playlist}, 
+  {"Power Off", poweroff},
+  {"Volume", volume_menu},
+  //do NOT display these functions.
+  {"Toggle Loop", NULL},
+  {"Add to Playlist", add_to_playlist}, 
+  {"Add to queue", NULL}, 
+  {"Add to next up", NULL}, 
+  {"Delete file", NULL}
 };
 
 void freadlines(File file, char list[][96]) {
@@ -1547,6 +1712,7 @@ void execute(const char *executable) {
   for (size_t i = 0; i < sizeof(Funcs) / sizeof(Funcs[0]); i++) {
     if (!strcmp(executable, Funcs[i].name)) {
       Funcs[i].call();
+      return;
     }
   }
   printf("EXECUTE: No executable found for %s, why?\n", executable);
@@ -1626,12 +1792,14 @@ void navigate(int input) {
     if (is_executable(menu[cursor_position])) {
       printf("NAVIGATE: Executing: %s\n", menu[cursor_position]);
       execute(menu[cursor_position]); //could call from is_executable but doing this for readability
+      printf("NAVIGATE: Finished execution.\n");
     } else {
       printf("NAVIGATE: Moving forward before: %s\n", User.working_directory);
       update_working_directory(menu[cursor_position]);
       printf("NAVIGATE: Moving forward after: %s\n", User.working_directory);
       list_directory();
     }
+    printf("NAVIGATE: Displaying menu\n");
     display_menu();
   }
 }
@@ -1793,7 +1961,6 @@ void setup() {
   start_dsleep = millis();
   start = millis();
   stat();  
-  add_to_playlist();
   printf("SETUP: Entering userspace\n");
   update_working_directory("");
   list_directory();
@@ -1801,13 +1968,22 @@ void setup() {
 
 }
 
-void loop() {
+/*
+instead of acting during an open window, use millis to wait and keep the window open until the next input.
+makes for more resposive input as well as better control over timing as there is no 'missing the window'
+*/
+
+void loop() { 
   if (millis() - start >= BUTTON_TIME && !input_paused) {
     start = millis();
-    int inp = get_input();
-    //char val[3];
-    //sprintf(val, "%d", inp);
+    int inp = get_input(); 
     navigate(inp);
+  } else if (millis() - start >= BUTTON_TIME && input_paused) {
+    start = millis();
+    int inp = get_input();
+    if (inp != 0) {
+      printf("Input blocked!");
+    }
   }
   if (millis() - start_sleep >= SLEEP_INT && !DEBUG) {
     sleepy(1);
