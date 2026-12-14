@@ -86,10 +86,10 @@ Maximum amount of songs and their character length to be loaded at once
 */
 
 #define LIST_HEIGHT 512
-#define LIST_LENGTH 96
+#define LIST_LENGTH 96 //may not be enough for paths
 static char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 static char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
-static char next_song[96] = {0};
+static char next_song[LIST_LENGTH] = {0};
 /*
 Audio buffer declaration for mono and stereo
 */
@@ -573,7 +573,7 @@ void display_menu() {
   display.display();
 }
 
-void display_custom_menu(const char custom_menu[][96], int custom_cursor) {
+void display_custom_menu(const char custom_menu[][LIST_LENGTH], int custom_cursor) {
   transition_menu();
   int lines = SCREEN_HEIGHT / CHAR_H;
   for (int i = 0 + cursor_offset; i < lines && custom_menu[i][0] != '\0'; i++) {
@@ -600,7 +600,7 @@ void display_custom_menu(const char custom_menu[][96], int custom_cursor) {
 Filesystem
 */
 
-void custom_menu_from_dir(const char *path, char new_menu[][96], bool set_array_to_null) {
+void custom_menu_from_dir(const char *path, char new_menu[][LIST_LENGTH], bool set_array_to_null) {
   if (set_array_to_null) {
     memset(new_menu, 0, sizeof(new_menu));
   }
@@ -648,7 +648,7 @@ void custom_menu_from_dir(const char *path, char new_menu[][96], bool set_array_
   xSemaphoreGive(sd_mutex);
 }
 
-void custom_menu_from_file(const char *path, char new_menu[][96]) { //new_menu needs to match the array size of freadlines
+void custom_menu_from_file(const char *path, char new_menu[][LIST_LENGTH]) { //new_menu needs to match the array size of freadlines
   memset(new_menu, 0, sizeof(new_menu));
   xSemaphoreTake(sd_mutex, portMAX_DELAY);
   /*
@@ -1006,9 +1006,9 @@ bool create_playlist() {
 }
 
 void add_to_playlist() {
-  print_big_daddy_alloc(256 * 96);
-  char (*playlist_menu)[96] = (char (*)[96])malloc(256 * 96); //allocate to heap
-  clear_menu_array(playlist_menu, 256 * 96);
+  print_big_daddy_alloc(256 * LIST_LENGTH);
+  char (*playlist_menu)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH); //allocate to heap
+  clear_menu_array(playlist_menu, 256 * LIST_LENGTH);
   char selected_playlist[128];
   custom_menu_from_dir("/Play/Playlist", playlist_menu, true);
   printf("ADD_TO_PLAYLIST: Created custom menu\n");
@@ -1062,9 +1062,9 @@ void add_to_playlist() {
 }
 
 void delete_playlist() {
-  print_big_daddy_alloc(256 * 96);
-  char (*playlist_menu)[96] = (char (*)[96])malloc(256 * 96); //allocate to heap
-  clear_menu_array(playlist_menu, 256 * 96);
+  print_big_daddy_alloc(256 * LIST_LENGTH);
+  char (*playlist_menu)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH); //allocate to heap
+  clear_menu_array(playlist_menu, 256 * LIST_LENGTH);
   char selected_playlist[128];
   custom_menu_from_dir("/Play/Playlist", playlist_menu, true);
   if (playlist_menu[0][0] == '\0') {
@@ -1126,7 +1126,7 @@ void currently_playing() {
     if (val == 2) {
       return;
     } else if (val == -1) {
-      char actions[32][96] = {"Add to Playlist", "Add to queue", "Add to next up", "Delete file"};
+      char actions[32][LIST_LENGTH] = {"Add to Playlist", "Add to queue", "Add to next up", "Delete file"};
       int pos = 0;
       display_custom_menu(actions, pos);
       while (1) {
@@ -1300,9 +1300,50 @@ void hardware_info() {
 Utility
 */
 
+int find_avaliable_array_position(char array[][LIST_LENGTH]) {
+  int i;
+  for (i = 0; array[i][0] == '\0'; i++) {
+    if (i > sizeof(array) / LIST_LENGTH) {
+      printf("FIND_AVALIABLE_ARRAY_POSITION: Array is too small! May need to increase total size!\n")
+      return -1; //larger than the amount of entries in the first dimension
+    }
+  }
+  printf("FIND_AVALIABLE_ARRAY_POSITION: Found position at %d\n", i);
+  return i;
+}
+
+void generate_queue() {
+  File directory = SD.open(path);
+  if (!directory) {
+    printf("GENERATE_QUEUE: File not found?\n");
+  }
+  if (!directory.isDirectory()) {
+    printf("GENERATE_QUEUE: File is not directory.\n");
+  }
+}
+
+void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], char path[LIST_LENGTH]) {
+  printf("RECURSIVE_DIRECTORY_SEARCH: Searching %s", path);
+  while (1) {
+    File entry = directory.openNextFile();
+    if (!entry) {
+      printf("Nothing to search\n");
+      break;
+    }
+    if (entry.isDirectory()) {
+      printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s", entry.name());
+      char new_path[LIST_LENGTH];
+      sprintf(new_path, "%s/%s", path, entry.name());
+      recursive_directory_search(directory, queue_array, new_path);
+    } else {
+      
+    }
+  }
+}
+
 void queue_next_song(const char* path) {
-  char current_entry[96];
-  File file = SD.open(path, 'r');
+  char current_entry[LIST_LENGTH];
+  File file = SD.open(path, "r");
   bool found = false;
   while (file.available()) {
     int len = file.readBytesUntil('\n', current_entry, sizeof(current_entry) - 1);
@@ -1313,16 +1354,16 @@ void queue_next_song(const char* path) {
     if (next_song[0] == '\0') {
       strcpy(next_song, current_entry);
       return;
-    } else if (strstr(current_entry, current_song) == 0) {
+    } else if (strstr(current_entry, Song.path) == 0) { //entries are stored as full paths
       len = file.readBytesUntil('\n', next_song, sizeof(next_song) - 1); //read next line
       next_song[len] = '\0';
-      return
+      return;
     }
   }
 
 }
 
-void clear_menu_array(char array[][96], int size) {
+void clear_menu_array(char array[][LIST_LENGTH], int size) {
   memset(array, 0, size);
 }
 
@@ -1333,7 +1374,7 @@ void print_big_daddy_alloc(int bytes) {
   printf("ALLOC: Heap free: %uKB, memory about to be allocated: %uKB\nALLOC: Difference is %u bytes\nALLOC: Largest aval block in heap: %uKB\nALLOC: Difference is %u\nALLOC: Free memory in stack: %uKB\nALLOC: Difference is %u bytes\n", heapsize / 1024, (uint32_t) bytes / 1024, heapsize - ((uint32_t) bytes / 1024), blocksize / 1024, blocksize - ((uint32_t) bytes / 1024), stacksize / 1024, stacksize - ((uint32_t) bytes / 1024));
 }
 
-int custom_navigate(const char custom_menu[][96], int custom_cursor, int input) {
+int custom_navigate(const char custom_menu[][LIST_LENGTH], int custom_cursor, int input) {
   //printf("INPUT: %d",input);
   //up 1, down -1, enter 3, back 2
   if (!input) {
@@ -1580,7 +1621,7 @@ struct Execute Funcs[] = {
   {"Delete file", NULL}
 };
 
-void freadlines(File file, char list[][96]) {
+void freadlines(File file, char list[][LIST_LENGTH]) {
   int i = 0;
   while (file.available()) {
     int len = file.readBytesUntil('\n', list[i], sizeof(list[i]) - 1);
@@ -1617,7 +1658,7 @@ bool read_config() {
     xSemaphoreGive(sd_mutex);
     return false;
   }
-  char config[8][96] = {0};
+  char config[8][LIST_LENGTH] = {0};
   freadlines(config_file, config);
   for (int i = 0; config[i][0] != '\0'; i++) {
     printf("READ_CONFIG: Updating line %d with %s\n", i, config[i]);
