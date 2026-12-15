@@ -161,7 +161,7 @@ Im not sure why this is
 void freadlines(File file, char list[][LIST_LENGTH]);
 void clear_menu_array(char array[][LIST_LENGTH], int size);
 int custom_navigate(const char custom_menu[][LIST_LENGTH], int custom_cursor, int input);
-void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], char path[LIST_LENGTH]);
+void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], int array_size, char path[LIST_LENGTH]);
 
 void print(const char *text, int x = 0, int y = 0, int clr = 0) {
   if (clr) display.clearDisplay();
@@ -1310,15 +1310,21 @@ void hardware_info() {
 Utility
 */
 
-int find_avaliable_array_position(char array[][LIST_LENGTH]) {
+void pick_random_song() {
+  
+}
+
+int find_avaliable_array_position(char array[][LIST_LENGTH], int array_size) {
   int i;
-  for (i = 0; array[i][0] == '\0'; i++) {
-    if (i > sizeof(array) / LIST_LENGTH) {
+  for (i = 0; array[i][0] != '\0'; i++) {
+
+    if (i > array_size / LIST_LENGTH) {
       printf("FIND_AVALIABLE_ARRAY_POSITION: Array is too small! May need to increase total size!\n");
+      printf("FIND_AVALIABLE_ARRAY_POSITION: Array height is %d, current position is %d\n", array_size / LIST_LENGTH, i);
       return -1; //larger than the amount of entries in the first dimension
     }
   }
-  printf("FIND_AVALIABLE_ARRAY_POSITION: Found position at %d\n", i);
+  printf("FIND_AVALIABLE_ARRAY_POSITION: Found position at %d out of %d\n", i, array_size / LIST_LENGTH);
   return i;
 }
 
@@ -1333,17 +1339,18 @@ void generate_queue(char path[LIST_LENGTH]) {
   }
   print_big_daddy_alloc(256 * LIST_LENGTH);
   char (*queue_array)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH);
-  recursive_directory_search(directory, queue_array, path);
+  clear_menu_array(queue_array, 256 * LIST_LENGTH);
+  recursive_directory_search(directory, queue_array, 256 * LIST_LENGTH, path);
   File queue_file = SD.open("/queue.conf", "w");
   for (int i = 0; queue_array[i][0] != '\0'; i++) {
-    printf("GENERATE_QUEUE: Writing %s to file", queue_array[i]);
+    printf("GENERATE_QUEUE: Writing %s to file\n", queue_array[i]);
     queue_file.println(queue_array[i]);
   }
   xSemaphoreGive(sd_mutex);
 }
 
-void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], char path[LIST_LENGTH]) {
-  printf("RECURSIVE_DIRECTORY_SEARCH: Searching %s", path);
+void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], int array_size, char path[LIST_LENGTH]) {
+  printf("RECURSIVE_DIRECTORY_SEARCH: Searching %s\n", path);
   while (1) {
     File entry = directory.openNextFile();
     if (!entry) {
@@ -1353,11 +1360,13 @@ void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH],
     char new_path[LIST_LENGTH];
     sprintf(new_path, "%s/%s", path, entry.name());
     if (entry.isDirectory()) {
-      printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s", entry.name());
-      recursive_directory_search(directory, queue_array, new_path);
-    } else if (strstr(".wav", entry.name())) {
+      printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s\n", entry.name());
+      recursive_directory_search(entry, queue_array, array_size, new_path);
+    } else if (strstr(entry.name(), ".wav")) {
       printf("RECURSIVE_DIRECTORY_SEARCH: Copying %s to queue array\n", new_path);
-      strcpy(queue_array[find_avaliable_array_position(queue_array)], new_path);
+      strcpy(queue_array[find_avaliable_array_position(queue_array, array_size)], new_path);
+    } else {
+      printf("RECURSIVE_DIRECTORY_SEARCH: Non WAV file found %s\n", new_path);
     }
   }
 }
