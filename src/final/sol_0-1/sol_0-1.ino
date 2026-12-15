@@ -236,7 +236,7 @@ size_t convert_to_stereo_24(size_t *bytes_read, uint32_t bytes_to_read) {
 }
 
 size_t convert_to_stereo_32(size_t *bytes_read, uint32_t bytes_to_read) {
-  bytes_to_read -= bytes_to_read % 4; //round to odd number this time, multiple of 3
+  bytes_to_read -= bytes_to_read % 8; //round to odd number this time, multiple of 3
   *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
   size_t frame_count = *bytes_read / 4;
   uint32_t *mono_samples = (uint32_t *)mono_buffer;
@@ -251,7 +251,7 @@ size_t convert_to_stereo_32(size_t *bytes_read, uint32_t bytes_to_read) {
 }
 
 size_t convert_to_stereo_32_float(size_t *bytes_read, uint32_t bytes_to_read) {
-  bytes_to_read -= bytes_to_read % 4; //round to odd number this time, multiple of 3
+  bytes_to_read -= bytes_to_read % 8; //round to odd number this time, multiple of 3
   *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
   size_t frame_count = *bytes_read / 4;
   uint32_t *mono_samples = (uint32_t *)mono_buffer;
@@ -262,7 +262,34 @@ size_t convert_to_stereo_32_float(size_t *bytes_read, uint32_t bytes_to_read) {
     stereo_samples[2 * frame] = mono_samples[frame];
     stereo_samples[2 * frame + 1] = mono_samples[frame];
   }
-  return frame_count * 8; //
+  size_t stereo_bytes = frame_count * 8;
+  convert_float_to_int32(stereo_bytes);
+  return stereo_bytes;
+}
+
+void convert_float_to_int32(size_t stereo_bytes) {
+  float *samples = (float *)audio_buffer;
+  uint8_t *output = (uint8_t *)audio_buffer;
+
+  size_t sample_count = stereo_bytes / 4;
+
+  for (size_t i = 0; i < sample_count; i++) {
+    float sample = samples[i];
+    int32_t converted;
+
+    if (sample != sample) {
+      //not a number
+      converted = 0;
+    } else if (sample >= 1.0f) { //if it exceeds float bounds the max we can convert it too is the negative and positive limits of a signed 32 bit int
+      converted = 2147483647;
+    } else if (sample <= -1.0f) {
+      converted = (-2147483647 - 1); //negative infinity
+    } else {
+      converted = (int32_t)(sample * 2147483647.0);
+    }
+
+    memcpy(&output[i * 4], &converted, 4);//i * 4 is scaling to the next 4 byte interval, the result is that starting byte
+  }
 }
 
 void audio_task(void *) {
@@ -319,9 +346,12 @@ void audio_task(void *) {
               stereo_bytes = convert_to_stereo_32(&bytes_read, bytes_to_read);
             }
           } else { //Stereo
-            bytes_to_read -= bytes_to_read % 4; //a stereo frame is DOUBLE THE SIZE of mono DO NOT FORGET
+            bytes_to_read -= bytes_to_read % 8; //a stereo frame is DOUBLE THE SIZE of mono DO NOT FORGET
             bytes_read = Song.file.read(audio_buffer, bytes_to_read);
             stereo_bytes = bytes_read;
+            if (Song.format == 3) {
+              convert_float_to_int32(stereo_bytes);
+            }
           }
         }
       }
@@ -376,7 +406,7 @@ Audio Operations
 */
 
 void print_song_info() {
-  printf("PRINT_SONG_INFO: Name: %s\n%uHz\nBytes: %d\nChannels: %d\n", Song.title, Song.sample_rate, Song.byte_arrangement, Song.audio_channels);
+  printf("PRINT_SONG_INFO: Name: %s\n%uHz\nBytes: %d\nChannels: %d\nFormat: %d\n", Song.title, Song.sample_rate, Song.byte_arrangement, Song.audio_channels, Song.format);
 }
 
 void set_song_path(const char *path) {
@@ -529,7 +559,7 @@ bool open_audio(const char *path) {
   Song.byte_rate = Song.sample_rate * Song.audio_channels *(Song.byte_arrangement / 8);
   Song.duration = Song.size / Song.byte_rate;
 
-  info = AudioInfo(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
+  info = AudioInfo(Song.sample_rate, 2, Song.byte_arrangement); //audio channels are always stereo
   update_i2s_config();
   return true;
 }
