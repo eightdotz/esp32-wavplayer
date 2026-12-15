@@ -88,16 +88,16 @@ Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
 Maximum amount of songs and their character length to be loaded at once
 */
 
-#define LIST_HEIGHT 512
-#define LIST_LENGTH 96 //may not be enough for paths
+#define LIST_HEIGHT 1024
+#define LIST_LENGTH 128 //may not be enough for paths
 static char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 static char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
 static char next_song[LIST_LENGTH] = {0};
 /*
 Audio buffer declaration for mono and stereo
 */
-alignas(4) static uint8_t audio_buffer[4096];
-alignas(4) static uint8_t mono_buffer[2048];
+alignas(4) static uint8_t audio_buffer[8192];
+alignas(4) static uint8_t mono_buffer[4096];
 
 /*
 User
@@ -132,6 +132,7 @@ struct SongInfo {
   File file;
   char title[128];
   char path[256];
+  uint32_t format = 1;
   uint32_t sample_rate = 44100;
   int byte_arrangement = 16;
   volatile bool paused = false;
@@ -198,6 +199,72 @@ void volume_down() {
 Audio Engine
 */
 
+size_t convert_to_stereo_16(size_t *bytes_read, uint32_t bytes_to_read) {
+  bytes_to_read = bytes_to_read & ~1U; //avoiding reading half a sample by rounding to even number if odd
+  *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
+  size_t frame_count = *bytes_read / 2;
+  int16_t *mono_samples = (int16_t *)mono_buffer;
+  int16_t *stereo_samples = (int16_t *)audio_buffer;
+  for (size_t frame = 0; frame < frame_count; frame++) {
+    //Because stereo is read alternating L/R frames, we duplicate the same mono sample into the next stereo sample on the right side
+    stereo_samples[2 * frame] = mono_samples[frame];
+    stereo_samples[2 * frame + 1] = mono_samples[frame]; // right side
+  }
+  return frame_count * 4; //
+}
+
+size_t convert_to_stereo_24(size_t *bytes_read, uint32_t bytes_to_read) {
+  bytes_to_read -= bytes_to_read % 3; //round to odd number this time, multiple of 3
+  *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
+  size_t frame_count = *bytes_read / 3;
+  uint8_t *mono_samples = (uint8_t *)mono_buffer;
+  uint8_t *stereo_samples = (uint8_t *)audio_buffer;
+  for (size_t frame = 0; frame < frame_count; frame++) {
+    //Because stereo is read alternating L/R frames, we duplicate the same mono sample into the next stereo sample on the right side
+    size_t mono_offset = frame * 3;
+    size_t stereo_offset = frame * 6;
+    //Left
+    stereo_samples[stereo_offset] = mono_samples[mono_offset];
+    stereo_samples[stereo_offset + 1] = mono_samples[mono_offset + 1];
+    stereo_samples[stereo_offset + 2] = mono_samples[mono_offset + 2];
+    //Right
+    stereo_samples[stereo_offset + 3] = mono_samples[mono_offset];
+    stereo_samples[stereo_offset + 4] = mono_samples[mono_offset + 1];
+    stereo_samples[stereo_offset + 5] = mono_samples[mono_offset + 2];
+  }
+  return frame_count * 6; //stereo is double MONO DONT FORGET
+}
+
+size_t convert_to_stereo_32(size_t *bytes_read, uint32_t bytes_to_read) {
+  bytes_to_read -= bytes_to_read % 4; //round to odd number this time, multiple of 3
+  *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
+  size_t frame_count = *bytes_read / 4;
+  uint32_t *mono_samples = (uint32_t *)mono_buffer;
+  uint32_t *stereo_samples = (uint32_t *)audio_buffer;
+  for (size_t frame = 0; frame < frame_count; frame++) {
+    //Because stereo is read alternating L/R frames, we duplicate the same mono sample into the next stereo sample on the right side
+    //Left
+    stereo_samples[2 * frame] = mono_samples[frame];
+    stereo_samples[2 * frame + 1] = mono_samples[frame];
+  }
+  return frame_count * 8; //
+}
+
+size_t convert_to_stereo_32_float(size_t *bytes_read, uint32_t bytes_to_read) {
+  bytes_to_read -= bytes_to_read % 4; //round to odd number this time, multiple of 3
+  *bytes_read = Song.file.read(mono_buffer, bytes_to_read);
+  size_t frame_count = *bytes_read / 4;
+  uint32_t *mono_samples = (uint32_t *)mono_buffer;
+  uint32_t *stereo_samples = (uint32_t *)audio_buffer;
+  for (size_t frame = 0; frame < frame_count; frame++) {
+    //Because stereo is read alternating L/R frames, we duplicate the same mono sample into the next stereo sample on the right side
+    //Left
+    stereo_samples[2 * frame] = mono_samples[frame];
+    stereo_samples[2 * frame + 1] = mono_samples[frame];
+  }
+  return frame_count * 8; //
+}
+
 void audio_task(void *) {
   while (1) {
     if (!Song.active || Song.paused) {
@@ -205,11 +272,13 @@ void audio_task(void *) {
       vTaskDelay(pdMS_TO_TICKS(10));
       continue;
     }
+
     Song.idle = false;
     size_t bytes_read = 0;
-    size_t push_i2s = 0;
+    size_t stereo_bytes = 0;
     bool stopped = false;
     xSemaphoreTake(sd_mutex, portMAX_DELAY);
+
     if (!Song.active || !Song.file) {
       stopped = true;
       printf("AUDIO_TASK: Stopped\n");
@@ -217,41 +286,43 @@ void audio_task(void *) {
       uint32_t pos = Song.position;
       if (pos < Song.end_of_file) {
         uint32_t bytes_remaining = Song.end_of_file - pos;
-        if (Song.audio_channels == 1) {
-          uint32_t bytes_to_read;
-          if (bytes_remaining < sizeof(mono_buffer)) {
-            bytes_to_read = bytes_remaining;
-          } else {
-            bytes_to_read = sizeof(mono_buffer);
-          }
-          bytes_to_read = bytes_to_read & ~1U; //avoiding reading half a sample by setting the lowest bit to 0
-          if (bytes_to_read) {
-            bytes_read = Song.file.read(mono_buffer, bytes_to_read);
-          } else {
-            bytes_read = 0;
-          }
-          size_t frames = bytes_read / 2;
-          int16_t *src = (int16_t *)mono_buffer;
-          int16_t *dst = (int16_t *)audio_buffer;
-          for (size_t i = 0; i < frames; i++) {
-            dst[2 * i] = src[i];
-            dst[2 * i + 1] = src[i];
-          }
-          push_i2s = frames * 4;
-        } else { //Stereo
-          uint32_t bytes_to_read;
-          if (bytes_remaining < sizeof(audio_buffer)) {
-            bytes_to_read = bytes_remaining;
-          } else {
-            bytes_to_read = sizeof(audio_buffer);
-          }
-          bytes_to_read = bytes_to_read & ~3U;
-          if (bytes_to_read) {
+        uint32_t bytes_to_read;
+        if (bytes_remaining < sizeof(mono_buffer)) {
+          bytes_to_read = bytes_remaining;
+        } else {
+          bytes_to_read = sizeof(mono_buffer);
+        }
+        if (!bytes_to_read) {
+          bytes_read = 0;
+        }
+        if (Song.byte_arrangement == 16) {
+          if (Song.audio_channels == 1) {
+            stereo_bytes = convert_to_stereo_16(&bytes_read, bytes_to_read);
+          } else { //Stereo
+            bytes_to_read = bytes_to_read & ~3U; //round lowest 2 bits if odd
             bytes_read = Song.file.read(audio_buffer, bytes_to_read);
-          } else {
-            bytes_read = 0;
+            stereo_bytes = bytes_read & ~3U;
           }
-          push_i2s = bytes_read & ~3U;
+        } else if (Song.byte_arrangement == 24) {
+          if (Song.audio_channels == 1) {
+            stereo_bytes = convert_to_stereo_24(&bytes_read, bytes_to_read);
+          } else { //Stereo
+            bytes_to_read -= bytes_to_read % 6; //a stereo frame is DOUBLE THE SIZE of mono DO NOT FORGET
+            bytes_read = Song.file.read(audio_buffer, bytes_to_read);
+            stereo_bytes = bytes_read;
+          }
+        } else if (Song.byte_arrangement == 32) {
+          if (Song.audio_channels == 1) {
+            if (Song.format == 3) {
+              stereo_bytes = convert_to_stereo_32_float(&bytes_read, bytes_to_read);
+            } else {
+              stereo_bytes = convert_to_stereo_32(&bytes_read, bytes_to_read);
+            }
+          } else { //Stereo
+            bytes_to_read -= bytes_to_read % 4; //a stereo frame is DOUBLE THE SIZE of mono DO NOT FORGET
+            bytes_read = Song.file.read(audio_buffer, bytes_to_read);
+            stereo_bytes = bytes_read;
+          }
         }
       }
     }
@@ -259,7 +330,7 @@ void audio_task(void *) {
     if (stopped) {
       continue;
     }
-    if (push_i2s == 0) {
+    if (stereo_bytes == 0) {
       printf("AUDIO_TASK: No data for I2S, ending song\n");
 
       Song.ended = true;
@@ -267,13 +338,13 @@ void audio_task(void *) {
       continue;
     }
     //volume adjustment
-    int16_t *samples = (int16_t *)audio_buffer;
-    size_t samples_count = push_i2s / sizeof(int16_t);
+    /*int16_t *samples = (int16_t *)audio_buffer;
+    size_t samples_count = stereo_bytes / sizeof(int16_t);
     float gain = User.volume / 100.0f;
 
     for (size_t i = 0; i < samples_count; i++) {
       samples[i] = (int16_t)(samples[i] * gain);
-    }
+    }*/
   /* when 32bit is ready
     int32_t *samples = (int32_t *)audio_buffer;
     float gain = volume / 100.0f;
@@ -282,7 +353,7 @@ void audio_task(void *) {
       samples[i] = (int32_t)((double)samples[i] * gain);
     }
   */
-    size_t written = i2s.write(audio_buffer, push_i2s);
+    size_t written = i2s.write(audio_buffer, stereo_bytes);
     Song.position += bytes_read;
 
   }
@@ -409,6 +480,9 @@ bool open_audio(const char *path) {
   if (!found) {
       return false;
   }
+  Song.format = 
+      (uint32_t)format[0]
+    | ((uint32_t)format[1] << 8);
   Song.audio_channels = 
       (uint32_t)format[2]
     | ((uint32_t)format[3] << 8);
