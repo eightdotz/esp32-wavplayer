@@ -56,6 +56,9 @@ int UP = 3550;
 int DOWN = 2700;
 int SELECT = 3100;
 int BACK = 4095;
+int VOLUME_UP = 0;
+int VOLUME_DOWN = 0;
+int VOLUME_PAUSE = 0;
 #define WAKE GPIO_NUM_0
 #define BUTTONS 0 //analog 0
 #define SENSITIVITY 150
@@ -235,16 +238,16 @@ void audio_task(void *) {
             dst[2 * i + 1] = src[i];
           }
           push_i2s = frames * 4;
-        } else {
+        } else { //Stereo
           uint32_t bytes_to_read;
-          if (bytes_remaining < sizeof(mono_buffer)) {
+          if (bytes_remaining < sizeof(audio_buffer)) {
             bytes_to_read = bytes_remaining;
           } else {
-            bytes_to_read = sizeof(mono_buffer);
+            bytes_to_read = sizeof(audio_buffer);
           }
           bytes_to_read = bytes_to_read & ~3U;
           if (bytes_to_read) {
-            bytes_read = Song.file.read(mono_buffer, bytes_to_read);
+            bytes_read = Song.file.read(audio_buffer, bytes_to_read);
           } else {
             bytes_read = 0;
           }
@@ -279,9 +282,9 @@ void audio_task(void *) {
       samples[i] = (int32_t)((double)samples[i] * gain);
     }
   */
-
-    i2s.write(audio_buffer, push_i2s);
+    size_t written = i2s.write(audio_buffer, push_i2s);
     Song.position += bytes_read;
+
   }
 }
 
@@ -453,6 +456,7 @@ bool open_audio(const char *path) {
   Song.duration = Song.size / Song.byte_rate;
 
   info = AudioInfo(Song.sample_rate, Song.audio_channels, Song.byte_arrangement);
+  update_i2s_config();
   return true;
 }
 
@@ -470,6 +474,7 @@ bool play(const char *path) {
   Song.active = true;
   Song.paused = false;
   Song.ended = false;
+  queue_next_song("/queue.conf");
   xSemaphoreGive(sd_mutex);
   currently_playing();
   return true;
@@ -866,10 +871,12 @@ void volume_menu() {
     if (inp == 3) {
       break;
     } else if (inp == 2) {
+      display.setTextColor(WHITE);
       User.volume = old_volume;
       print("Changes not saved", 0, 0, 1);
       display.display();
       delay(300);
+      toggle_input();
       return;
     } else if (inp == 1) {
       volume_up();
@@ -1129,11 +1136,13 @@ void currently_playing() {
     return;
   }
   debug_song();
+  uint32_t previous_second = -1;
   uint32_t current_duration = 0;
   toggle_input();
   while (Song.active) {
     int val = input();
     if (val == 2) {
+      toggle_input();
       return;
     } else if (val == -1) {
       char actions[32][LIST_LENGTH] = {"Add to Playlist", "Add to queue", "Add to next up", "Delete file"};
@@ -1155,20 +1164,27 @@ void currently_playing() {
         execute(actions[pos]);
       }
     }
-  
-    print(Song.title, 0, 0, 1);
-    print("Status: Playing", 0, 1, 0);
-    if (Song.paused) {
-      print(Song.title, 0, 0, 1);
-      print("Status: Paused", 0, 1, 0);
-    }
-    display.setCursor(0, 2 *  CHAR_H);
     current_duration = Song.position / Song.byte_rate;
-    display.printf("%u", current_duration);
-    display.display();
+    if (previous_second != current_duration) {
+      print(Song.title, 0, 0, 1);
+      print("Status: Playing", 0, 1, 0);
+      if (Song.paused) {
+        print(Song.title, 0, 0, 1);
+        print("Status: Paused", 0, 1, 0);
+      }
+      display.setCursor(0, 2 *  CHAR_H);
+      previous_second = current_duration;
+      uint32_t hour = (current_duration / 60) / 60;
+      uint32_t minute = (current_duration / 60) - (hour * 60);
+      uint32_t second = current_duration - (minute * 60);
+
+      display.printf("%u:%u:%u", hour, minute, second);
+      display.display();
+    }
   }
   printf("CURRENTLY_PLAYING: Song finished\n");
-  toggle_input();
+  printf("CURRENTLY_PLAYING: Playing next in queue\n");
+  play(next_song);
 }
 
 void reset_menu() {
@@ -1310,6 +1326,18 @@ void hardware_info() {
 Utility
 */
 
+void update_i2s_config() {
+  auto config = i2s.defaultConfig(TX_MODE);
+  config.copyFrom(info);
+  config.pin_bck = I2S_BCK_IO;
+  config.pin_ws = I2S_LRCK_IO;
+  config.pin_data = I2S_DATA_IO;
+  config.buffer_count = 8;
+  config.buffer_size = 1024;
+  i2s.end();
+  i2s.begin(config);
+}
+
 void pick_random_song() {
   
 }
@@ -1381,15 +1409,20 @@ void queue_next_song(const char* path) {
       continue;
     }
     current_entry[len] = '\0';
-    if (next_song[0] == '\0') {
+    if (next_song[0] == '\0' && !strstr(Song.path, current_entry)) {
       strcpy(next_song, current_entry);
-      return;
+      printf("QUEUE_NEXT_SONG: Next song is %s\n", next_song);
+      break;
     } else if (strstr(current_entry, Song.path) == 0) { //entries are stored as full paths
       len = file.readBytesUntil('\n', next_song, sizeof(next_song) - 1); //read next line
       next_song[len] = '\0';
-      return;
+      printf("QUEUE_NEXT_SONG: Next song is %s\n", next_song);
+      break;
+    } else {
+      printf("QUEUE_NEXT_SONG: Error, next song conditions not satisfied. Path: %s Current: %s Next: %s Entry: %s\n", path, Song.path, next_song, current_entry);
     }
   }
+  file.close();
 }
 
 void clear_menu_array(char array[][LIST_LENGTH], int size) {
@@ -1857,6 +1890,7 @@ void navigate(int input) {
       sprintf(file_path, "%s%s", User.working_directory, menu[cursor_position]);
       printf("NAVIGATE: Playing %s\n", file_path);
       play(file_path);
+      display_menu();
       return;
     }
     if (is_executable(menu[cursor_position])) {
