@@ -667,10 +667,10 @@ void display_menu() {
   memset(on_screen_menu, 0, sizeof(on_screen_menu));
   transition_menu();
   int lines = SCREEN_HEIGHT / CHAR_H;
-  for (int i = 0 + cursor_offset; i <= lines && menu[i + cursor_offset][0] != '\0'; i++) {
-    strcpy(on_screen_menu[i], menu[i + cursor_offset]);
+  for (int i = 0; i <= lines && menu[i][0] != '\0'; i++) {
+    strcpy(on_screen_menu[i], menu[i]);
   }
-  for (int i = 0 + cursor_offset; i < lines; i++) {
+  for (int i = 0; i < lines; i++) {
     printf("DISPLAY_MENU: %d. %s\n", i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
@@ -686,8 +686,6 @@ void display_menu() {
       display.printf("  %s", on_screen_menu[cursor_position]);
       display.setTextColor(WHITE);
     }
-
-    
   }
   display.display();
 }
