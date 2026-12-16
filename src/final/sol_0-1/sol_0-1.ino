@@ -668,14 +668,14 @@ void display_menu() {
   transition_menu();
   int lines = SCREEN_HEIGHT / CHAR_H;
   for (int i = 0; i <= lines && menu[i][0] != '\0'; i++) {
-    strcpy(on_screen_menu[i], menu[i]);
+    strcpy(on_screen_menu[i], menu[i + cursor_offset]);
   }
   for (int i = 0; i < lines; i++) {
     printf("DISPLAY_MENU: %d. %s\n", i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
   }
-  if (on_screen_menu[0][0] != '\0') {
+  if (on_screen_menu[0][0] != '\0' && !cursor_offset) {
     cursor_position = 0;
     display.setCursor(0, cursor_position *  CHAR_H);
     if (User.cursor_mode == ARROW) {
@@ -1941,9 +1941,10 @@ void navigate(int input) {
     display.printf("  %s", on_screen_menu[cursor_position]);
   }
   if (input == -1) {
-    if (cursor_position < menu_size - 1) {
+    if (cursor_position - cursor_offset < menu_size - 1) {
         if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
           cursor_offset++;
+          printf("NAVIGATE: Cursor offset is %d\n", cursor_offset);
           display_menu();
         } else {
           cursor_offset = 0;
@@ -1966,6 +1967,8 @@ void navigate(int input) {
     if (cursor_position - 1 > -1) {
       if (cursor_offset) {
         cursor_offset--;
+        printf("NAVIGATE: Cursor offset is %d\n", cursor_offset);
+        display_menu()
       } else {
         cursor_position--;
       }
@@ -1984,6 +1987,7 @@ void navigate(int input) {
     printf("NAVIGATE: Moving backward before: %s\n", User.working_directory);
     update_working_directory("");
     printf("NAVIGATE: Moving backward after: %s\n", User.working_directory);
+    cursor_offset = 0;
     list_directory();
     display_menu();
   } else if (input == 3) {
@@ -1995,6 +1999,7 @@ void navigate(int input) {
       display_menu();
       return;
     }
+    cursor_offset = 0;
     if (is_executable(menu[cursor_position])) {
       printf("NAVIGATE: Executing: %s\n", menu[cursor_position]);
       execute(menu[cursor_position]); //could call from is_executable but doing this for readability
