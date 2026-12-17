@@ -89,7 +89,7 @@ Maximum amount of songs and their character length to be loaded at once
 */
 
 #define LIST_HEIGHT 1024
-#define LIST_LENGTH 128 //may not be enough for paths
+#define LIST_LENGTH 120 //may not be enough for paths
 static char menu[LIST_HEIGHT][LIST_LENGTH] = {0};
 static char on_screen_menu[SCREEN_HEIGHT / CHAR_H][LIST_LENGTH] = {0};
 static char next_song[LIST_LENGTH] = {0};
@@ -164,7 +164,7 @@ Im not sure why this is
 
 void freadlines(File file, char list[][LIST_LENGTH]);
 void clear_menu_array(char array[][LIST_LENGTH], int size);
-int custom_navigate(const char custom_menu[][LIST_LENGTH], int custom_cursor, int input);
+void custom_navigate(const char custom_menu[][LIST_LENGTH], int *custom_cursor, int *custom_offset, int input);
 void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], int array_size, char path[LIST_LENGTH]);
 
 void print(const char *text, int x = 0, int y = 0, int clr = 0) {
@@ -663,20 +663,23 @@ void transition_menu() {
 
 }
 
-void display_menu() {
+void display_menu(bool transition=true) {
   memset(on_screen_menu, 0, sizeof(on_screen_menu));
-  transition_menu();
+  if (!transition) {
+    display.clearDisplay();
+  } else {
+    transition_menu();
+  }
   int lines = SCREEN_HEIGHT / CHAR_H;
-  for (int i = 0; i <= lines && menu[i][0] != '\0'; i++) {
+  for (int i = 0; i < lines && menu[i + cursor_offset][0] != '\0'; i++) {
     strcpy(on_screen_menu[i], menu[i + cursor_offset]);
   }
   for (int i = 0; i < lines; i++) {
-    printf("DISPLAY_MENU: %d. %s\n", i ,on_screen_menu[i]);
+    printf("DISPLAY_MENU: OFST%d INDX%d. %s\n", cursor_offset, i ,on_screen_menu[i]);
     display.setCursor(2 * CHAR_W, i *  CHAR_H);
     display.print(on_screen_menu[i]);
   }
-  if (on_screen_menu[0][0] != '\0' && !cursor_offset) {
-    cursor_position = 0;
+  if (on_screen_menu[0][0] != '\0') {
     display.setCursor(0, cursor_position *  CHAR_H);
     if (User.cursor_mode == ARROW) {
       display.print(">");
@@ -690,23 +693,31 @@ void display_menu() {
   display.display();
 }
 
-void display_custom_menu(const char custom_menu[][LIST_LENGTH], int custom_cursor) {
-  transition_menu();
-  int lines = SCREEN_HEIGHT / CHAR_H;
-  for (int i = 0 + cursor_offset; i < lines && custom_menu[i][0] != '\0'; i++) {
-    printf("DISPLAY_CUSTOM_MENU: %d. %s\n", i ,custom_menu[i]);
-    display.setCursor(2 * CHAR_W, i *  CHAR_H);
-    display.print(custom_menu[i]);
+void display_custom_menu(const char custom_menu[][LIST_LENGTH], int custom_cursor, int custom_offset, bool transition=true) {
+  memset(on_screen_menu, 0, sizeof(on_screen_menu));
+  if (!transition) {
+    display.clearDisplay();
+  } else {
+    transition_menu();
   }
-  if (custom_menu[0][0] != '\0') {
-    custom_cursor = 0;
+  int lines = SCREEN_HEIGHT / CHAR_H;
+  printf("DISPLAY_CUSTOM_MENU: Populating on screen menu\n");
+  for (int i = 0; i < lines && custom_menu[i + custom_offset][0] != '\0'; i++) {
+    strcpy(on_screen_menu[i], custom_menu[i + custom_offset]);
+  }
+  for (int i = 0; i < lines; i++) {
+    printf("DISPLAY_CUSTOM_MENU: OFST%d INDX%d. %s\n", custom_offset, i ,on_screen_menu[i]);
+    display.setCursor(2 * CHAR_W, i *  CHAR_H);
+    display.print(on_screen_menu[i]);
+  }
+  if (on_screen_menu[0][0] != '\0') {
     display.setCursor(0, custom_cursor *  CHAR_H);
     if (User.cursor_mode == ARROW) {
       display.print(">");
     } else if (User.cursor_mode == HIGHLIGHT) {
       display.setTextColor(BLACK);
-      display.fillRect(0, custom_cursor * CHAR_H, (len(custom_menu[custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
-      display.printf("  %s", custom_menu[custom_cursor]);
+      display.fillRect(0, custom_cursor * CHAR_H, (len(on_screen_menu[custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
+      display.printf("  %s", on_screen_menu[custom_cursor]);
       display.setTextColor(WHITE);
     }
   }
@@ -757,8 +768,6 @@ void custom_menu_from_dir(const char *path, char new_menu[][LIST_LENGTH], bool s
   directory.close();
   if (new_menu[0][0] == '\0') {
     printf("CUSTOM_MENU_FROM_DIR: Menu not populated\n");
-    print("Directory is empty", 0, 0, 1);
-    wait();
     xSemaphoreGive(sd_mutex);
     return;
   }
@@ -796,9 +805,26 @@ void custom_menu_from_file(const char *path, char new_menu[][LIST_LENGTH]) { //n
 
 void add_entry(const char *name) {
   int line;
+  int max_size = sizeof(menu) / LIST_LENGTH;
   for (line = 0; menu[line][0] != '\0'; line++);
   printf("ADD_ENTRY: Adding entry: %s\n", name);
   strcpy(menu[line], name);
+  if (line > max_size) {
+    printf("***WARNING*** ADD_ENTRY: EXCEEDED THE SIZE OF MENU ARRAY %d/%d\n", line, max_size);
+    print("The amount of files", 0, 0, 1);
+    print("in this dir exceeds", 0, 1, 0);
+    print("the maximum that", 0, 2, 0);
+    print("can be displayed.", 0, 3, 0);
+    print("Please split into", 0, 4, 0);
+    print("seperate folders.", 0, 5, 0);
+    print("Entries will be", 0, 6, 0);
+    print("reduced.", 0, 7 ,0);
+    display.display();
+    delay(100);
+    wait();
+    return;
+  }
+  printf("ADD_ENTRY: Added entry %d of %d\n", line, max_size);
 }
 
 void list_directory() {
@@ -1125,7 +1151,9 @@ bool create_playlist() {
 }
 
 void add_to_playlist() {
-  print_big_daddy_alloc(256 * LIST_LENGTH);
+  if (!print_big_daddy_alloc(256 * LIST_LENGTH)) {  
+    return;
+  }
   char (*playlist_menu)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH); //allocate to heap
   clear_menu_array(playlist_menu, 256 * LIST_LENGTH);
   char selected_playlist[128];
@@ -1146,12 +1174,13 @@ void add_to_playlist() {
       delay(1000);
     }
   }
-  int pos;
-  display_custom_menu(playlist_menu, pos);
+  int pos = 0;
+  int offset = 0;
+  display_custom_menu(playlist_menu, offset, pos);
   while (1) {
     int inp = input();
     if (inp == -1 || inp == 1) {
-      pos = custom_navigate(playlist_menu, pos, inp);
+      custom_navigate(playlist_menu, &pos, &offset, inp);
     } else if (inp == 3) {
       printf("ADD_TO_PLAYLIST: Selected playlist\n");
       sprintf(selected_playlist, "/Play/Playlist/%s", playlist_menu[pos]);
@@ -1181,7 +1210,9 @@ void add_to_playlist() {
 }
 
 void delete_playlist() {
-  print_big_daddy_alloc(256 * LIST_LENGTH);
+  if (!print_big_daddy_alloc(256 * LIST_LENGTH)) {
+    return;
+  }
   char (*playlist_menu)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH); //allocate to heap
   clear_menu_array(playlist_menu, 256 * LIST_LENGTH);
   char selected_playlist[128];
@@ -1190,17 +1221,21 @@ void delete_playlist() {
     printf("DELETE_PLAYLIST: Playlist menu is empty\n");
     print("No playlists found", 0, 0, 1);
     print("Enter to cont.", 0, 2, 0);
+    free(playlist_menu);
     display.display();
     delay(100);
     wait();
     return;
   }
-  int pos;
-  display_custom_menu(playlist_menu, pos);
+  int pos = 0;
+  int offset = 0;
+  printf("Displaying custom menu\n");
+  display_custom_menu(playlist_menu, pos, offset);
   while (1) {
     int inp = input();
     if (inp == -1 || inp == 1) {
-      pos = custom_navigate(playlist_menu, pos, inp);
+      printf("Navigating\n");
+      custom_navigate(playlist_menu, &pos, &offset, inp);
     } else if (inp == 3) {
       printf("DELTE_PLAYLIST: Selected %s", playlist_menu[pos]);
       sprintf(selected_playlist, "/Play/Playlist/%s", playlist_menu[pos]);
@@ -1213,7 +1248,9 @@ void delete_playlist() {
   if (!SD.remove(selected_playlist)) {
     printf("Playlist file not found at %s\n", selected_playlist);
     print("FOF", 0, 0, 1);
+    display.display();
     xSemaphoreGive(sd_mutex);
+    free(playlist_menu);
     return;
   }
   xSemaphoreGive(sd_mutex);
@@ -1249,11 +1286,12 @@ void currently_playing() {
     } else if (val == -1) {
       char actions[32][LIST_LENGTH] = {"Add to Playlist", "Add to queue", "Add to next up", "Delete file"};
       int pos = 0;
-      display_custom_menu(actions, pos);
+      int offset = 0;
+      display_custom_menu(actions, pos, offset);
       while (1) {
         int inp = input();
         if (inp == -1 || inp == 1) {
-          pos = custom_navigate(actions, pos, inp);
+          custom_navigate(actions, &pos, &offset, inp);
         } else if (inp == 3) {
           break;
         } else if (inp == 2) {
@@ -1428,6 +1466,45 @@ void hardware_info() {
 Utility
 */
 
+bool directory_size_check(char path[LIST_LENGTH]) {
+  int dir_size = 0;
+  printf("DIRECTORY_SIZE_CHECK: Searching %s\n", path);
+  while (1) {
+    File entry = directory.openNextFile();
+    if (!entry) {
+      printf("DIRECTORY_SIZE_CHECK: Nothing to search\n");
+      break;
+    }
+    char new_path[LIST_LENGTH];
+    sprintf(new_path, "%s/%s", path, entry.name());
+    if (entry.isDirectory()) {
+      printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s\n", entry.name());
+      recursive_directory_search(entry, queue_array, array_size, new_path);
+      dir_size++;
+    } else {
+      dir_size++;
+  }
+  char 
+  sprintf();
+  printf("DIRECTORY_SIZE_CHECK: Size of %s is %d/%d", entry.name(), dir_size, LIST_HEIGHT);
+  if (dir_size > LIST_HEIGHT) {
+    printf("***WARNING*** DIRECTORY_SIZE_CHECK: DIRECTORY IS LARGER THAN WHAT THE MENU ARRAY CAN HOLD\n");
+    print("Found a directory", 0, 0, 1);
+    print("that is too large", 0, 1, 0);
+    print("to be indexed fully.", 0, 2, 0);
+    print("You can fix", 0, 3, 0);
+    print("this in settings", 0, 4, 0);
+    print("with 'Split Folder'", 0, 5, 0);
+    print("", 0, 6, 0);
+    print(" ", 0, 7, 0);
+
+  }
+}
+
+bool path_length_check() {
+  
+}
+
 void update_i2s_config() {
   auto config = i2s.defaultConfig(TX_MODE);
   config.copyFrom(info);
@@ -1484,7 +1561,7 @@ void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH],
   while (1) {
     File entry = directory.openNextFile();
     if (!entry) {
-      printf("Nothing to search\n");
+      printf("RECURSIVE_DIRECTORY_SEARCH: Nothing to search\n");
       break;
     }
     char new_path[LIST_LENGTH];
@@ -1531,72 +1608,36 @@ void clear_menu_array(char array[][LIST_LENGTH], int size) {
   memset(array, 0, size);
 }
 
-void print_big_daddy_alloc(int bytes) {
+bool print_big_daddy_alloc(int bytes) {
   uint32_t heapsize = ESP.getFreeHeap();
   uint32_t blocksize = ESP.getMaxAllocHeap();
   uint32_t stacksize = uxTaskGetStackHighWaterMark(NULL) * sizeof(StackType_t);
-  printf("ALLOC: Heap free: %uKB, memory about to be allocated: %uKB\nALLOC: Difference is %u bytes\nALLOC: Largest aval block in heap: %uKB\nALLOC: Difference is %u\nALLOC: Free memory in stack: %uKB\nALLOC: Difference is %u bytes\n", heapsize / 1024, (uint32_t) bytes / 1024, heapsize - ((uint32_t) bytes / 1024), blocksize / 1024, blocksize - ((uint32_t) bytes / 1024), stacksize / 1024, stacksize - ((uint32_t) bytes / 1024));
-}
-
-int custom_navigate(const char custom_menu[][LIST_LENGTH], int custom_cursor, int input) {
-  //printf("INPUT: %d",input);
-  //up 1, down -1, enter 3, back 2
-  if (!input) {
-    return custom_cursor;
+  if (bytes > heapsize) {
+    printf("***FATAL*** ALLOC: ALLOCATION IS LARGER THAN AVAL HEAP MEMORY\n");
+    printf("ALLOC: Memory about to be allocated: %uKB\nALLOC: Avaliable heap memory: %uKB\nALLOC: Difference is %u\n",(uint32_t) bytes / 1024, heapsize / 1024, (heapsize - (uint32_t) bytes));
+    print("FATAL: Allocation is", 0, 0, 1);
+    print("larger than aval", 0, 1, 0);
+    print("memory.", 0, 2, 0);
+    print("Aborting function.", 0, 4, 0);
+    display.display();
+    delay(100);
+    wait();
+    return false;
   }
-  printf("CUSTOM_NAVIGATE: Input %d\n", input);
-  display.setCursor(0, custom_cursor *  CHAR_H);
-  if (User.cursor_mode == ARROW) {
-    display.setTextColor(BLACK);
-    display.print(">");
-    display.setTextColor(WHITE);
-  } else if (User.cursor_mode == HIGHLIGHT) {
-    display.setTextColor(WHITE);
-    display.fillRect(0, custom_cursor * CHAR_H, (len(custom_menu[custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, BLACK);//+2 for spaces
-    display.setTextColor(WHITE);
-    display.printf("  %s", custom_menu[custom_cursor]);
+  if (bytes > blocksize) {
+    printf("***FATAL*** ALLOC: ALLOCATION IS LARGER THAN LARGEST FREE BLOCK IN HEAP\n");
+    printf("ALLOC: Memory about to be allocated: %uKB\nALLOC: Largest aval block in heap: %uKB\nALLOC: Difference is %u\n",(uint32_t) bytes / 1024, blocksize / 1024, (blocksize - (uint32_t) bytes));
+    print("FATAL: Allocation is", 0, 0, 1);
+    print("larger than", 0, 1, 0);
+    print("largest block.", 0, 2, 0);
+    print("Aborting function.", 0, 4, 0);
+    display.display();
+    delay(100);
+    wait();
+    return false;
   }
-  if (input == -1) {
-    if (custom_menu[custom_cursor + 1][0] != '\0') {
-        if (custom_cursor * CHAR_H > SCREEN_HEIGHT) {
-          cursor_offset++;
-        } else {
-          cursor_offset = 0;
-          custom_cursor++;
-        }
-        display.setCursor(0, custom_cursor *  CHAR_H);
-        if (User.cursor_mode == ARROW) {
-          display.print(">");
-        } else if (User.cursor_mode == HIGHLIGHT) {
-          display.setTextColor(BLACK);
-          display.fillRect(0, custom_cursor * CHAR_H, (len(custom_menu[custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE); //+2 for spaces
-          display.printf("  %s", custom_menu[custom_cursor]);
-          display.setTextColor(WHITE);
-        }
-        display.display();
-        printf("CUSTOM_NAVIGATE: Moving down: %d\n", custom_cursor);
-      }
-  } else if (input == 1) {
-    if (custom_cursor - 1 > -1) {
-      if (cursor_offset) {
-        cursor_offset--;
-      } else {
-        custom_cursor--;
-      }
-      display.setCursor(0, custom_cursor *  CHAR_H);
-      if (User.cursor_mode == ARROW) {
-        display.print(">");
-      } else if (User.cursor_mode == HIGHLIGHT) {
-        display.setTextColor(BLACK);
-        display.fillRect(0, custom_cursor * CHAR_H, (len(custom_menu[custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
-        display.printf("  %s", custom_menu[custom_cursor]);
-        display.setTextColor(WHITE);
-      }
-      display.display();
-    }
-  }
-  printf("CUSTOM_NAVIGATE: Pos %d\n", custom_cursor);
-  return custom_cursor;
+  printf("ALLOC: Heap free: %uKB, memory about to be allocated: %uKB\nALLOC: Difference is %u bytes\nALLOC: Largest aval block in heap: %uKB\nALLOC: Difference is %u\nALLOC: Free memory in stack: %uKB\nALLOC: Difference is %u bytes\n", heapsize / 1024, (uint32_t) bytes / 1024, (heapsize - (uint32_t) bytes), blocksize / 1024, (blocksize - (uint32_t) bytes), stacksize / 1024, (stacksize - (uint32_t) bytes));
+  return true;
 }
 
 void calibrate() {
@@ -1923,6 +1964,69 @@ void execute(const char *executable) {
   printf("EXECUTE: No executable found for %s, why?\n", executable);
 }
 
+void custom_navigate(const char custom_menu[][LIST_LENGTH], int *custom_cursor, int *custom_offset, int input) {
+  //printf("INPUT: %d",input);
+  //up 1, down -1, enter 3, back 2
+  if (!input) {
+    return;
+  }
+  display.setCursor(0, *custom_cursor *  CHAR_H);
+  if (User.cursor_mode == ARROW) {
+    display.setTextColor(BLACK);
+    display.print(">");
+    display.setTextColor(WHITE);
+  } else if (User.cursor_mode == HIGHLIGHT) {
+    display.setTextColor(WHITE);
+    display.fillRect(0, *custom_cursor * CHAR_H, (len(on_screen_menu[*custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, BLACK);//+2 for spaces
+    display.setTextColor(WHITE);
+    display.printf("  %s", on_screen_menu[*custom_cursor]);
+  }
+  if (input == -1) {
+    if (*custom_cursor + *custom_offset < menu_size - 1) {
+        if (((*custom_cursor + 1) * CHAR_H) > SCREEN_HEIGHT - CHAR_H) {
+          *custom_offset++;
+          printf("NAVIGATE: Cursor offset is %d\n", *custom_offset);
+          display_custom_menu(on_screen_menu, *custom_cursor, *custom_offset, false);
+        } else {
+          *custom_offset = 0;
+          *custom_cursor++;
+        }
+        display.setCursor(0, *custom_cursor *  CHAR_H);
+        if (User.cursor_mode == ARROW) {
+          display.print(">");
+        } else if (User.cursor_mode == HIGHLIGHT) {
+          display.setTextColor(BLACK);
+          display.fillRect(0, *custom_cursor * CHAR_H, (len(on_screen_menu[*custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE); //+2 for spaces
+          display.printf("  %s", on_screen_menu[*custom_cursor]);
+          display.setTextColor(WHITE);
+        }
+        display.display();
+        printf("NAVIGATE: Moving down: %d\n", *custom_cursor);
+      }
+  } else if (input == 1) {
+    printf("NAVIGATE: Pos %d\n", *custom_cursor);
+    if (*custom_cursor - 1 > -1) {
+      if (*custom_offset) {
+        *custom_offset--;
+        printf("NAVIGATE: Cursor offset is %d\n", *custom_offset);
+        display_custom_menu(on_screen_menu, *custom_cursor, *custom_offset, false);
+      } else {
+        *custom_cursor--;
+      }
+      display.setCursor(0, *custom_cursor *  CHAR_H);
+      if (User.cursor_mode == ARROW) {
+        display.print(">");
+      } else if (User.cursor_mode == HIGHLIGHT) {
+        display.setTextColor(BLACK);
+        display.fillRect(0, *custom_cursor * CHAR_H, (len(on_screen_menu[*custom_cursor]) * CHAR_W) + (2 * CHAR_H), CHAR_H, WHITE);//+2 for spaces
+        display.printf("  %s", on_screen_menu[*custom_cursor]);
+        display.setTextColor(WHITE);
+      }
+      display.display();
+    }
+  }
+}
+
 void navigate(int input) {
   //printf("INPUT: %d",input);
   //up 1, down -1, enter 3, back 2
@@ -1941,11 +2045,11 @@ void navigate(int input) {
     display.printf("  %s", on_screen_menu[cursor_position]);
   }
   if (input == -1) {
-    if (cursor_position - cursor_offset < menu_size - 1) {
-        if (cursor_position * CHAR_H > SCREEN_HEIGHT) {
+    if (cursor_position + cursor_offset < menu_size - 1) {
+        if (((cursor_position + 1) * CHAR_H) > SCREEN_HEIGHT - CHAR_H) {
           cursor_offset++;
           printf("NAVIGATE: Cursor offset is %d\n", cursor_offset);
-          display_menu();
+          display_menu(false);
         } else {
           cursor_offset = 0;
           cursor_position++;
@@ -1968,7 +2072,7 @@ void navigate(int input) {
       if (cursor_offset) {
         cursor_offset--;
         printf("NAVIGATE: Cursor offset is %d\n", cursor_offset);
-        display_menu()
+        display_menu(false);
       } else {
         cursor_position--;
       }
@@ -1988,29 +2092,32 @@ void navigate(int input) {
     update_working_directory("");
     printf("NAVIGATE: Moving backward after: %s\n", User.working_directory);
     cursor_offset = 0;
+    cursor_position = 0;
     list_directory();
     display_menu();
   } else if (input == 3) {
-    if (strstr(menu[cursor_position], ".wav")) {
+    if (strstr(menu[cursor_position + cursor_offset], ".wav")) {
       char file_path[1024];
-      sprintf(file_path, "%s%s", User.working_directory, menu[cursor_position]);
+      sprintf(file_path, "%s%s", User.working_directory, menu[cursor_position + cursor_offset]);
       printf("NAVIGATE: Playing %s\n", file_path);
       play(file_path);
       display_menu();
       return;
     }
-    cursor_offset = 0;
-    if (is_executable(menu[cursor_position])) {
-      printf("NAVIGATE: Executing: %s\n", menu[cursor_position]);
+    
+    if (is_executable(menu[cursor_position + cursor_offset])) {
+      printf("NAVIGATE: Executing: %s\n", menu[cursor_position + cursor_offset]);
       execute(menu[cursor_position]); //could call from is_executable but doing this for readability
       printf("NAVIGATE: Finished execution.\n");
     } else {
       printf("NAVIGATE: Moving forward before: %s\n", User.working_directory);
-      update_working_directory(menu[cursor_position]);
+      update_working_directory(menu[cursor_position + cursor_offset]);
       printf("NAVIGATE: Moving forward after: %s\n", User.working_directory);
       list_directory();
     }
     printf("NAVIGATE: Displaying menu\n");
+    cursor_position = 0;
+    cursor_offset = 0;
     display_menu();
   }
 }
