@@ -1467,10 +1467,16 @@ Utility
 */
 
 bool directory_size_check(char path[LIST_LENGTH]) {
+  File directory = SD.open(path);
+  if (!directory) {
+    printf("DIRECTORY_SIZE_CHECK: File not found?\n");
+    return false;
+  }
   int dir_size = 0;
   printf("DIRECTORY_SIZE_CHECK: Searching %s\n", path);
+  File entry;
   while (1) {
-    File entry = directory.openNextFile();
+    entry = directory.openNextFile();
     if (!entry) {
       printf("DIRECTORY_SIZE_CHECK: Nothing to search\n");
       break;
@@ -1479,13 +1485,14 @@ bool directory_size_check(char path[LIST_LENGTH]) {
     sprintf(new_path, "%s/%s", path, entry.name());
     if (entry.isDirectory()) {
       printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s\n", entry.name());
-      recursive_directory_search(entry, queue_array, array_size, new_path);
+      directory_size_check(new_path);
       dir_size++;
     } else {
       dir_size++;
+    }
   }
-  char 
-  sprintf();
+  char dir_size_string[64];
+  sprintf(dir_size_string, "Dir size: %d", dir_size);
   printf("DIRECTORY_SIZE_CHECK: Size of %s is %d/%d", entry.name(), dir_size, LIST_HEIGHT);
   if (dir_size > LIST_HEIGHT) {
     printf("***WARNING*** DIRECTORY_SIZE_CHECK: DIRECTORY IS LARGER THAN WHAT THE MENU ARRAY CAN HOLD\n");
@@ -1495,9 +1502,8 @@ bool directory_size_check(char path[LIST_LENGTH]) {
     print("You can fix", 0, 3, 0);
     print("this in settings", 0, 4, 0);
     print("with 'Split Folder'", 0, 5, 0);
-    print("", 0, 6, 0);
-    print(" ", 0, 7, 0);
-
+    print(entry.name(), 0, 6, 0);
+    print(dir_size_string, 0, 7, 0);
   }
 }
 
