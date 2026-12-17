@@ -1466,26 +1466,97 @@ void hardware_info() {
 Utility
 */
 
-bool directory_size_check(char path[LIST_LENGTH]) {
+void copy_to(File file, const char path[LIST_LENGTH]) {
+  
+}
+
+void split_directory(const char path[LIST_LENGTH]) {
+  File directory = SD.open(path);
+  while (1) {
+    File entry = directory.openNextFile();
+    if (!entry) {
+      entry.close();
+      break;
+    }
+    if (strstr(entry.name(), ".wav")) {
+      printf("SPLIT_DIRECTORY: Copying %s to queue array\n", new_path);
+      strcpy(queue_array[find_avaliable_array_position(queue_array, array_size)], new_path);
+    }
+  }
+}
+
+void move_file() {
+
+}
+
+void move_directory() {
+
+}
+
+bool search_for(char *path, char *name, char *return_path) {
   File directory = SD.open(path);
   if (!directory) {
-    printf("DIRECTORY_SIZE_CHECK: File not found?\n");
+    printf("SEARCH_FOR: File not found?\n");
+    directory.close();
     return false;
   }
   int dir_size = 0;
-  printf("DIRECTORY_SIZE_CHECK: Searching %s\n", path);
+  printf("SEARCH_FOR: Searching %s\n", path);
   File entry;
+  char new_path[LIST_LENGTH];
   while (1) {
     entry = directory.openNextFile();
     if (!entry) {
-      printf("DIRECTORY_SIZE_CHECK: Nothing to search\n");
+      printf("SEARCH_FOR: Nothing to search\n");
+      entry.close();
       break;
     }
-    char new_path[LIST_LENGTH];
-    sprintf(new_path, "%s/%s", path, entry.name());
+    if (!strcmp("/", path)) {
+      // avoid '//'
+      sprintf(new_path, "/%s", entry.name());
+    } else {
+      sprintf(new_path, "%s/%s", path, entry.name());
+    }
     if (entry.isDirectory()) {
-      printf("RECURSIVE_DIRECTORY_SEARCH: Directory found at %s\n", entry.name());
-      directory_size_check(new_path);
+      printf("SEARCH_FOR: Directory found at %s\n", entry.name());
+      search_for(new_path, name, *return_path);
+      dir_size++;
+    } else if (strstr(entry.name(), name)){
+      strcpy(return_path, new_path);
+      return true;
+    }
+  }
+  directory.close();
+  return false;
+}
+
+bool verify_directory_bounds(char path[LIST_LENGTH]) {
+  File directory = SD.open(path);
+  if (!directory) {
+    printf("VERIFY_DIRECTORY_BOUNDS: File not found?\n");
+    directory.close();
+    return false;
+  }
+  int dir_size = 0;
+  printf("VERIFY_DIRECTORY_BOUNDS: Searching %s\n", path);
+  File entry;
+  char new_path[LIST_LENGTH];
+  while (1) {
+    entry = directory.openNextFile();
+    if (!entry) {
+      printf("VERIFY_DIRECTORY_BOUNDS: Nothing to search\n");
+      entry.close();
+      break;
+    }
+    if (!strcmp("/", path)) {
+      // avoid '//'
+      sprintf(new_path, "/%s", entry.name());
+    } else {
+      sprintf(new_path, "%s/%s", path, entry.name());
+    }
+    if (entry.isDirectory()) {
+      printf("VERIFY_DIRECTORY_BOUNDS: Directory found at %s\n", entry.name());
+      verify_directory_bounds(new_path);
       dir_size++;
     } else {
       dir_size++;
@@ -1493,7 +1564,7 @@ bool directory_size_check(char path[LIST_LENGTH]) {
   }
   char dir_size_string[64];
   sprintf(dir_size_string, "Dir size: %d", dir_size);
-  printf("DIRECTORY_SIZE_CHECK: Size of %s is %d/%d", entry.name(), dir_size, LIST_HEIGHT);
+  printf("DIRECTORY_SIZE_CHECK: Size of %s is %d/%d\n", directory.name(), dir_size, LIST_HEIGHT);
   if (dir_size > LIST_HEIGHT) {
     printf("***WARNING*** DIRECTORY_SIZE_CHECK: DIRECTORY IS LARGER THAN WHAT THE MENU ARRAY CAN HOLD\n");
     print("Found a directory", 0, 0, 1);
@@ -1502,9 +1573,13 @@ bool directory_size_check(char path[LIST_LENGTH]) {
     print("You can fix", 0, 3, 0);
     print("this in settings", 0, 4, 0);
     print("with 'Split Folder'", 0, 5, 0);
-    print(entry.name(), 0, 6, 0);
+    print(directory.name(), 0, 6, 0);
     print(dir_size_string, 0, 7, 0);
+    display.display();
+    wait();
   }
+  directory.close();
+  return true;
 }
 
 bool path_length_check() {
@@ -1546,11 +1621,15 @@ void generate_queue(char path[LIST_LENGTH]) {
   File directory = SD.open(path);
   if (!directory) {
     printf("GENERATE_QUEUE: File not found?\n");
+    directory.close();
+    return;
   }
   if (!directory.isDirectory()) {
     printf("GENERATE_QUEUE: File is not directory.\n");
   }
-  print_big_daddy_alloc(256 * LIST_LENGTH);
+  if (!print_big_daddy_alloc(256 * LIST_LENGTH)) {
+    return;
+  }
   char (*queue_array)[LIST_LENGTH] = (char (*)[LIST_LENGTH])malloc(256 * LIST_LENGTH);
   clear_menu_array(queue_array, 256 * LIST_LENGTH);
   recursive_directory_search(directory, queue_array, 256 * LIST_LENGTH, path);
@@ -1559,7 +1638,10 @@ void generate_queue(char path[LIST_LENGTH]) {
     printf("GENERATE_QUEUE: Writing %s to file\n", queue_array[i]);
     queue_file.println(queue_array[i]);
   }
+  queue_file.close();
+  directory.close();
   xSemaphoreGive(sd_mutex);
+  free(queue_array);
 }
 
 void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH], int array_size, char path[LIST_LENGTH]) {
@@ -1568,6 +1650,7 @@ void recursive_directory_search(File directory, char queue_array[][LIST_LENGTH],
     File entry = directory.openNextFile();
     if (!entry) {
       printf("RECURSIVE_DIRECTORY_SEARCH: Nothing to search\n");
+      entry.close();
       break;
     }
     char new_path[LIST_LENGTH];
@@ -2280,6 +2363,8 @@ void setup() {
   printf("SETUP: Displayed loading bar\n");
   printf("SETUP: Verifying menu\n");
   verify_menu();
+  printf("SETUP: Verifying directory sizes\n");
+  verify_directory_bounds("/");
   printf("SETUP: Menu verified, setting sleep millis\n");
   start_sleep = millis();
   start_dsleep = millis();
