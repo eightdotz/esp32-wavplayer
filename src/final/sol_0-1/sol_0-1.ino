@@ -1466,6 +1466,7 @@ void hardware_info() {
 Utility
 */
 
+// PROTOTYPING //
 void copy_to(File file, const char path[LIST_LENGTH]) {
   printf("COPY_TO: Copying %s to %s\n", file.name(), path);
   char file_buffer[2048];
@@ -1476,8 +1477,8 @@ void copy_to(File file, const char path[LIST_LENGTH]) {
   sprintf(name, "%s/%s", path, file.name());
   printf("COPY_TO: New file %s\n", name);
   File new_file = SD.open(name, FILE_WRITE);
-  sprintf(bytes_to_display, "%dKB", bytes_read / 1024)
-  while (bytes_read = file.read(buffer) >= 0) {
+  sprintf(bytes_to_display, "%dKB", bytes_read / 1024);
+  while (bytes_read = file.readBytes(file_buffer, sizeof(file_buffer)) >= 0) {
     printf("COPY_TO: %s written\n", bytes_read);
     print("Copying:", 0, 0, 1);
     print(file.name(), 0, 1, 0);
@@ -1487,13 +1488,13 @@ void copy_to(File file, const char path[LIST_LENGTH]) {
     display.setTextColor(BLACK);
     print(bytes_to_display, 0, 4 ,0);
     display.setTextColor(WHITE);
-    new_file.write(file_buffer);
+    //new_file.write((uint_8) file_buffer);
   }
   new_file.close();
   printf("COPY_TO: File copied.\n");
 }
 
-void split_directory(const char path[LIST_LENGTH]) {
+void split_directory(const char path[LIST_LENGTH], const char new_path[LIST_LENGTH]) {
   File directory = SD.open(path);
   while (1) {
     File entry = directory.openNextFile();
@@ -1503,9 +1504,10 @@ void split_directory(const char path[LIST_LENGTH]) {
     }
     if (strstr(entry.name(), ".wav")) {
       printf("SPLIT_DIRECTORY: Copying %s to queue array\n", new_path);
-      strcpy(queue_array[find_avaliable_array_position(queue_array, array_size)], new_path);
+      copy_to(entry, new_path);
     }
   }
+  directory.close();
 }
 
 void move_file() {
@@ -1542,7 +1544,7 @@ bool search_for(char *path, char *name, char *return_path) {
     }
     if (entry.isDirectory()) {
       printf("SEARCH_FOR: Directory found at %s\n", entry.name());
-      search_for(new_path, name, *return_path);
+      search_for(new_path, name, return_path);
       dir_size++;
     } else if (strstr(entry.name(), name)){
       strcpy(return_path, new_path);
@@ -1551,6 +1553,66 @@ bool search_for(char *path, char *name, char *return_path) {
   }
   directory.close();
   return false;
+}
+// PROTOTYPING //
+
+
+bool path_length_check(char path[LIST_LENGTH]) {
+  File directory = SD.open(path);
+  if (!directory) {
+    printf("PATH_LENGTH_CHECK: File not found?\n");
+    directory.close();
+    return false;
+  }
+  printf("PATH_LENGTH_CHECK: Searching %s\n", path);
+  int char_size = 0;
+  File entry;
+  char new_path[LIST_LENGTH];
+  char name[LIST_LENGTH];
+  while (1) {
+    entry = directory.openNextFile();
+    if (!entry) {
+      printf("PATH_LENGTH_CHECK: Nothing to search\n");
+      entry.close();
+      break;
+    }
+
+    strcpy(name, entry.name());
+    int final_size = sizeof(name) + sizeof(path) > LIST_LENGTH;
+    if (final_size > LIST_LENGTH) {
+      break;
+    }
+    if (!strcmp("/", path)) {
+      // avoid '//'
+      sprintf(new_path, "/%s", name);
+    } else {
+      sprintf(new_path, "%s/%s", path, name);
+    }
+    if (entry.isDirectory()) {
+      printf("PATH_LENGTH_CHECK: Directory found at %s\n", name);
+      path_length_check(new_path);
+    }
+  }
+  char char_size_string[64];
+  sprintf(char_size_string, "Dir size: %d", final_size);
+  printf("PATH_LENGTH_CHECK: Size of %s is %d/%d\n", name, final_size, LIST_LENGTH);
+  if (final_size > LIST_LENGTH) {
+    printf("***WARNING*** PATH_LENGTH_CHECK: PATH LENGTH IS LARGER THAN WHAT THE MENU ARRAY CAN HOLD\n");
+    print("Found a path", 0, 0, 1);
+    print("that is too long", 0, 1, 0);
+    print("to be accessed.", 0, 2, 0);
+    print("You can fix", 0, 3, 0);
+    print("this by moving", 0, 4, 0);
+    print("files closer to '/'", 0, 5, 0);
+    print(name, 0, 6, 0);
+    print(final_size, 0, 7, 0);
+    display.display();
+    wait();
+    directory.close();
+    return false;
+  }
+  directory.close();
+  return true;
 }
 
 bool verify_directory_bounds(char path[LIST_LENGTH]) {
@@ -1600,14 +1662,13 @@ bool verify_directory_bounds(char path[LIST_LENGTH]) {
     print(dir_size_string, 0, 7, 0);
     display.display();
     wait();
+    directory.close();
+    return false;
   }
   directory.close();
   return true;
 }
 
-bool path_length_check() {
-  
-}
 
 void update_i2s_config() {
   auto config = i2s.defaultConfig(TX_MODE);
