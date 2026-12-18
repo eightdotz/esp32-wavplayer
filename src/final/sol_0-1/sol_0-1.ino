@@ -1467,7 +1467,30 @@ Utility
 */
 
 void copy_to(File file, const char path[LIST_LENGTH]) {
-  
+  printf("COPY_TO: Copying %s to %s\n", file.name(), path);
+  char file_buffer[2048];
+  int bytes_read = 0;
+  char bytes_to_display[22];
+  char name[LIST_LENGTH];
+
+  sprintf(name, "%s/%s", path, file.name());
+  printf("COPY_TO: New file %s\n", name);
+  File new_file = SD.open(name, FILE_WRITE);
+  sprintf(bytes_to_display, "%dKB", bytes_read / 1024)
+  while (bytes_read = file.read(buffer) >= 0) {
+    printf("COPY_TO: %s written\n", bytes_read);
+    print("Copying:", 0, 0, 1);
+    print(file.name(), 0, 1, 0);
+    print("Bytes written:", 0, 3 ,0);
+    print(bytes_to_display, 0, 4 ,0);
+    display.display();
+    display.setTextColor(BLACK);
+    print(bytes_to_display, 0, 4 ,0);
+    display.setTextColor(WHITE);
+    new_file.write(file_buffer);
+  }
+  new_file.close();
+  printf("COPY_TO: File copied.\n");
 }
 
 void split_directory(const char path[LIST_LENGTH]) {
