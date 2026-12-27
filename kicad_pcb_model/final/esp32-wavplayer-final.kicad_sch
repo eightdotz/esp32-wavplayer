@@ -11754,6 +11754,16 @@
 		)
 		(uuid "0f4b6fc2-e599-4b3e-a1b6-0cbcb3100455")
 	)
+	(label "VAUD"
+		(at 173.99 97.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "117f5b1c-770f-4eca-86eb-bf5f8443f58b")
+	)
 	(label "UARTRX"
 		(at 80.01 138.43 0)
 		(effects
@@ -12043,16 +12053,6 @@
 			(justify left bottom)
 		)
 		(uuid "8a2547c9-b0ab-48e4-8483-083239c99db4")
-	)
-	(label "GPIO10"
-		(at 173.99 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8bfa5c6d-e3ab-4eee-9711-7407c73004e0")
 	)
 	(label "GPIO9"
 		(at 137.16 31.75 180)
